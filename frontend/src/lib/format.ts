@@ -12,6 +12,7 @@ export function methodLabel(exp: {
   differentialPrivacy?: boolean;
   balanceClasses?: boolean;
   dpConfig?: { epsilon?: number } | null;
+  configSnapshot?: { hospitalDatasetIds?: string[] } | null;
 }): string {
   const method =
     exp.trainingMethod === 'fedavg' ? 'FedAvg'
@@ -19,7 +20,9 @@ export function methodLabel(exp: {
     : exp.trainingMethod === 'centralized' ? 'Centralized'
     : exp.trainingMethod || '—';
   const parts = [method];
-  if (exp.partitionType && exp.partitionType !== 'none') {
+  if (exp.configSnapshot?.hospitalDatasetIds?.length === 4) {
+    parts.push('4 hospital CSVs');
+  } else if (exp.partitionType && exp.partitionType !== 'none') {
     parts.push(exp.partitionType === 'non_iid' ? 'Non-IID' : 'IID');
   }
   if (exp.differentialPrivacy) {

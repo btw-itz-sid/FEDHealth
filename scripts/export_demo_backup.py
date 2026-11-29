@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def export(evidence_path: Path, dataset_path: Path, output: Path) -> Path:
+def export(evidence_path: Path, dataset_path: Path, output: Path, hospital_dir: Path | None = None) -> Path:
     evidence = json.loads(evidence_path.read_text(encoding='utf-8-sig'))
     experiment = evidence['experiment']
     model_id = evidence['model']['modelId']
@@ -23,7 +23,24 @@ def export(evidence_path: Path, dataset_path: Path, output: Path) -> Path:
     metadata = json.loads((model_dir / 'metadata.json').read_text())
     if metadata['model_id'] != model_id or metadata['status'] != 'ready':
         raise ValueError('Model metadata does not match the rehearsal')
-    frame = pd.read_csv(dataset_path)
+    separate = metadata.get('training_config', {}).get('hospital_data_mode') == 'separate_csv_simulation'
+    hospital_files = []
+    if separate:
+        if hospital_dir is None:
+            raise ValueError('Separate hospital evidence requires --hospital-dir with the original four CSVs')
+        for source in metadata['training_config']['hospital_sources']:
+            path = hospital_dir / Path(source['source_name']).name
+            frame = pd.read_csv(path)
+            for column in metadata['preprocessing']['zero_to_nan_columns']:
+                frame[column] = frame[column].replace(0, float('nan'))
+            digest = hashlib.sha256(pd.util.hash_pandas_object(frame).values.tobytes()).hexdigest()[:16]
+            if digest != source['source_fingerprint']:
+                raise ValueError('Hospital CSV fingerprint does not match the recorded source')
+            hospital_files.append(path)
+        frame = pd.concat([pd.read_csv(path) for path in hospital_files], ignore_index=True)
+    else:
+        frame = pd.read_csv(dataset_path)
+    original_frame = frame.copy()
     for column in metadata['preprocessing']['zero_to_nan_columns']:
         frame[column] = frame[column].replace(0, float('nan'))
     fingerprint = hashlib.sha256(pd.util.hash_pandas_object(frame).values.tobytes()).hexdigest()[:16]
@@ -46,13 +63,16 @@ def export(evidence_path: Path, dataset_path: Path, output: Path) -> Path:
         raise FileExistsError('Choose a new output path; existing backups are never overwritten')
     output.mkdir(parents=True)
     shutil.copy2(evidence_path, output / 'recorded-evidence.json')
-    shutil.copy2(dataset_path, output / 'public-training-data.csv')
+    original_frame.to_csv(output / 'public-training-data.csv', index=False)
+    for path in hospital_files:
+        shutil.copy2(path, output / path.name)
     target_model = output / 'models' / model_id
     target_model.mkdir(parents=True)
     for filename in ('pipeline.joblib', 'metadata.json'):
         shutil.copy2(model_dir / filename, target_model / filename)
     esc = lambda value: html.escape(str(value))
     metrics = experiment['finalMetrics']
+    scope = ('Four disjoint public-data CSVs are assigned to Hospital A–D. Each hospital has its own train/validation/test split. Fixed demo preprocessing constants and per-hospital class weights avoid pooled preprocessing fitting. The client simulation and evaluation still run in one process, and the app stores all uploaded CSVs.' if separate else 'One public PIMA dataset is partitioned into logical clients in one Python process. Preprocessing is fitted on pooled training records.')
     content = [f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FedHealth saved evidence</title>
 <style>body{{font:16px/1.6 system-ui,sans-serif;color:#21383e;background:#f6f7f5;margin:0}}main{{max-width:1100px;margin:40px auto;padding:0 24px}}section,details{{background:white;border:1px solid #d9dfda;border-radius:10px;padding:22px;margin:18px 0}}h1,h2{{line-height:1.2}}h1{{font-size:32px}}h2{{font-size:21px}}p{{max-width:850px}}summary{{cursor:pointer;font-weight:600}}code{{overflow-wrap:anywhere}}.table{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}}th,td{{text-align:left;padding:10px;border-bottom:1px solid #e5e9e6;white-space:nowrap}}a{{color:#24574e}}</style>
 <main><p>FEDHEALTH / OFFLINE EVIDENCE</p><h1>Four hospitals. One recorded training run.</h1>
@@ -61,8 +81,13 @@ def export(evidence_path: Path, dataset_path: Path, output: Path) -> Path:
 <p>{len(evidence['rounds'])} rounds; {experiment['numClients']} simulated hospitals. Maximum averaging reconstruction error: {max_error:.3g}.</p>
 <p>Final test accuracy: {metrics['accuracy']:.2%}; recall: {metrics['recall']:.2%}. Training / validation / test records: {metrics['num_train_samples']} / {metrics['num_validation_samples']} / {metrics['num_test_samples']}.</p>
 <p>New global parameter = previous parameter + sum(client records / total training records x client parameter change).</p></section>
-<section><h2>Research scope</h2><p>One public PIMA dataset is partitioned into logical clients in one Python process. Preprocessing is fitted on pooled training records. The aggregator receives parameter updates and sample counts, not patient rows. This is not remote-hospital isolation, secure aggregation or a certified privacy guarantee. Predictions have no established clinical validity.</p>
+<section><h2>Research scope</h2><p>{esc(scope)} The aggregator receives parameter updates and sample counts, not patient rows. This is not remote-hospital isolation, secure aggregation or a certified privacy guarantee. Predictions have no established clinical validity.</p>
 <p>Dataset fingerprint: <code>{esc(fingerprint)}</code>. Matching CSV and model files are included; credentials and database accounts are excluded.</p></section>''']
+    if separate:
+        content.append('<section><h2>Hospital source files</h2><div class="table"><table><thead><tr><th>Hospital</th><th>CSV</th><th>Total</th><th>Train</th><th>Validation</th><th>Test</th></tr></thead><tbody>')
+        for source in experiment['finalMetrics']['clients']:
+            content.append('<tr>' + ''.join(f'<td>{esc(source[key])}</td>' for key in ('hospital_name','source_name','source_records','num_samples','num_validation_samples','num_test_samples')) + '</tr>')
+        content.append('</tbody></table></div></section>')
     for number, row in enumerate(evidence['rounds']):
         trace = row['evalMetrics']['federation_trace']
         clients = trace['client_updates']
@@ -95,5 +120,6 @@ if __name__ == '__main__':
     parser.add_argument('--evidence', type=Path, required=True)
     parser.add_argument('--dataset', type=Path, default=ROOT / 'data/diabetes.csv')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--hospital-dir', type=Path)
     args = parser.parse_args()
-    print(export(args.evidence, args.dataset, args.output))
+    print(export(args.evidence, args.dataset, args.output, args.hospital_dir))

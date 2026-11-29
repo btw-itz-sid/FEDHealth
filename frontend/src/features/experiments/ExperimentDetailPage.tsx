@@ -75,6 +75,7 @@ export default function ExperimentDetailPage() {
   const roundSplit = optimized ? 'Training' : hasValidation ? 'Validation' : 'Test (legacy protocol)';
   const isFederated = experiment.trainingMethod !== 'centralized';
   const isLocal = experiment.trainingMethod === 'local_only';
+  const separateHospitals = m?.hospital_data_mode === 'separate_csv_simulation';
   const clients: any[] = m?.clients || [];
   const lastRoundClients: any[] = rounds[rounds.length - 1]?.clientMetrics || [];
 
@@ -88,7 +89,7 @@ export default function ExperimentDetailPage() {
   }));
 
   const clientSeries = clients.map((c) => ({
-    client: `Client ${c.client_id + 1}`,
+    client: c.hospital_name ?? `Client ${c.client_id + 1}`,
     'No diabetes': c.class_distribution?.['0'] ?? 0,
     Diabetes: c.class_distribution?.['1'] ?? 0,
   }));
@@ -123,6 +124,8 @@ export default function ExperimentDetailPage() {
 
       <PageHeader eyebrow="Research / Experiment evidence" title={experiment.name} description={methodLabel(experiment)} actions={<><span className={`badge ${statusBadge(experiment.status)}`}>{experiment.status}</span>{experiment.status==='queued'&&<button onClick={cancel} disabled={cancelling} className="btn-secondary">{cancelling?'Cancelling…':'Cancel run'}</button>}{experiment.status==='completed'&&<><button onClick={exportCsv} className="btn-secondary"><Icon name="download" size={15}/>Round CSV</button><button onClick={exportJson} className="btn-secondary">Export JSON</button></>}</>} />
       <div className="segmented mb-7" aria-label="Experiment sections"><button onClick={()=>setTab('summary')} aria-pressed={tab==='summary'}>Results & configuration</button><button onClick={()=>setTab('rounds')} aria-pressed={tab==='rounds'} disabled={!rounds.length}>Round evidence</button><button onClick={()=>setTab('clients')} aria-pressed={tab==='clients'} disabled={!clients.length}>Hospital distribution</button></div>
+      {separateHospitals && <section className="card mb-6" aria-label="Four hospital data sources"><h2 className="text-lg font-semibold">Four hospital datasets → one shared model</h2><p className="text-sm text-[var(--color-text-secondary)] mt-2 mb-4">Separate demo CSVs, independently split within each hospital. Shared fixed preprocessing; no pooled fitting. Simulated on this machine, with CSVs stored by the app.</p><div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead><tr>{['Hospital','Source','Total records','Train','Validation','Test'].map(label => <th key={label} className="p-2 font-medium">{label}</th>)}</tr></thead><tbody>{clients.map(c => <tr key={c.client_id} className="border-t border-[var(--color-border)]"><td className="p-2 font-medium">{c.hospital_name}</td><td className="p-2">{c.source_name}<span className="block font-mono text-xs text-[var(--color-text-muted)]">{c.source_fingerprint}</span></td><td className="p-2">{c.source_records}</td><td className="p-2">{c.num_samples}</td><td className="p-2">{c.num_validation_samples}</td><td className="p-2">{c.num_test_samples}</td></tr>)}</tbody></table></div><p className="text-sm mt-4">1. Send identical global weights to A–D. 2. Train on each hospital’s training rows. 3. Send deltas + training counts to FedAvg. 4. Broadcast the weighted global model and repeat.</p></section>}
+
       {actionError&&<div className="form-feedback" role="alert">{actionError}</div>}
 
       {m && tab === 'summary' && (
@@ -234,13 +237,13 @@ export default function ExperimentDetailPage() {
 
 
       {tab === 'rounds' && experiment.trainingMethod === 'fedavg' && experiment.status === 'completed' && (
-        <FederationRoundInspector rounds={rounds} />
+        <FederationRoundInspector rounds={rounds} separateHospitals={separateHospitals} />
       )}
 
       {tab === 'summary' && m?.evaluation_manifest && (
         <details className="card mb-6 text-sm">
           <summary className="cursor-pointer font-semibold">Reproducibility: evaluation split manifest</summary>
-          <p className="text-xs text-[var(--color-text-muted)] mt-3">Compare these counts and SHA-256 hashes across methods with the same dataset and seed. Preprocessing fits only training rows. Hashes describe positional split membership, not patient records.</p>
+          <p className="text-xs text-[var(--color-text-muted)] mt-3">Compare these counts and SHA-256 hashes across methods with the same dataset and seed. {separateHospitals ? 'Preprocessing uses fixed demo constants; no records are used to fit statistics.' : 'Preprocessing fits only training rows.'} Hashes describe positional split membership, not patient records.</p>
           <pre className="overflow-x-auto bg-[var(--color-surface-secondary)] rounded-lg p-3 mt-3 text-xs">{JSON.stringify(m.evaluation_manifest, null, 2)}</pre>
         </details>
       )}
@@ -288,7 +291,7 @@ export default function ExperimentDetailPage() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 mb-6">
           <div className="card">
             <h2 className="text-sm font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">Client data distribution</h2>
-            <p className="text-xs text-[var(--color-text-muted)] mb-3">How the training data was split across simulated hospitals.</p>
+            <p className="text-xs text-[var(--color-text-muted)] mb-3">{separateHospitals ? 'Each hospital trains only on its assigned CSV’s training split.' : 'How the training data was split across simulated hospitals.'}</p>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={clientSeries}>

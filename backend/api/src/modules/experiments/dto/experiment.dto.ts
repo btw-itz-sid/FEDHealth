@@ -11,6 +11,10 @@ import {
   ValidateNested,
   MaxLength,
   MinLength,
+  IsArray,
+  ArrayMinSize,
+  ArrayMaxSize,
+  ArrayUnique,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -53,6 +57,15 @@ export class CreateExperimentDto {
   @ApiProperty()
   @IsUUID()
   datasetId: string;
+
+  @ApiPropertyOptional({ description: 'Exactly four distinct datasets in Hospital A–D order', type: [String] })
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(4)
+  @ArrayMaxSize(4)
+  @ArrayUnique()
+  @IsUUID('all', { each: true })
+  hospitalDatasetIds?: string[];
 
   @ApiProperty({ enum: TrainingMethod, example: TrainingMethod.CENTRALIZED })
   @IsEnum(TrainingMethod)

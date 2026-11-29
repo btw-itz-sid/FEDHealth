@@ -44,6 +44,8 @@ class TrainResponse(BaseModel):
 
 class FederatedTrainRequest(BaseModel):
     """Request to run a federated (FedAvg) or local-only simulation."""
+    hospital_dataset_paths: Optional[list[str]] = Field(None, min_length=4, max_length=4)
+    hospital_names: Optional[list[str]] = Field(None, min_length=4, max_length=4)
     dataset_path: Optional[str] = Field(
         None,
         description="Dataset filename in data/uploads or data/. Defaults to diabetes.csv",

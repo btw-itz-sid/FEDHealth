@@ -43,7 +43,7 @@ function illustration(): TraceRound[] {
 
 const format = (value: number) => value.toFixed(6);
 
-export default function FederationRoundInspector({ rounds, illustrative = false }: { rounds: TraceRound[]; illustrative?: boolean }) {
+export default function FederationRoundInspector({ rounds, illustrative = false, separateHospitals = false }: { rounds: TraceRound[]; illustrative?: boolean; separateHospitals?: boolean }) {
   const [selectedRound, setSelectedRound] = useState(1);
   const [parameter, setParameter] = useState('Glucose');
   const available = illustrative ? illustration() : rounds.filter((r) => r.evalMetrics?.federation_trace);
@@ -109,7 +109,7 @@ export default function FederationRoundInspector({ rounds, illustrative = false 
           <tbody>
             {trace.client_updates.map((client) => (
               <tr key={client.client_id} className="border-b border-[var(--color-border)]">
-                <td className="p-2 font-medium">Hospital {client.client_id + 1}</td>
+                <td className="p-2 font-medium">Hospital {separateHospitals ? 'ABCD'[client.client_id] : client.client_id + 1}</td>
                 <td className="p-2">{client.num_samples}</td>
                 <td className="p-2 font-mono">{client.num_samples}/{trace.total_train_samples}</td>
                 {!trace.updates_privatized && <td className="p-2 font-mono">{format(trace.global_before[index] + client.delta[index])}</td>}
@@ -121,7 +121,7 @@ export default function FederationRoundInspector({ rounds, illustrative = false 
         </table>
       </div>
       <div className={`rounded-lg p-3 text-sm ${verified ? 'border border-[var(--color-border)] text-[var(--color-primary-700)]' : 'border border-[var(--color-error)] text-[var(--color-error)]'}`} role="status">
-        <b>{verified ? 'All 9 parameters verified' : 'Trace mismatch detected'}.</b> Recalculated in your browser using sample counts and deltas. Maximum absolute error: {maxError.toExponential(2)}.
+        <b>{verified ? `All ${trace.parameter_order.length} parameters verified` : 'Trace mismatch detected'}.</b> Recalculated in your browser using sample counts and deltas. Maximum absolute error: {maxError.toExponential(2)}.
       </div>
       <details className="text-sm">
         <summary className="cursor-pointer font-medium">Inspect one hospital’s complete aggregation payload</summary>
@@ -131,7 +131,7 @@ export default function FederationRoundInspector({ rounds, illustrative = false 
         }, null, 2)}</pre>
         <p className="text-xs text-[var(--color-text-muted)] mt-2">Delta order: {trace.parameter_order.join(', ')}. {trace.parameter_bytes_per_vector} bytes describes the float64 parameter vector; JSON, counts, diagnostics and network overhead are additional.</p>
       </details>
-      <p className="text-xs text-[var(--color-text-muted)]">Patient records are excluded from the aggregator input. This public-data simulator uses one process and pooled training preprocessing. Shared updates may still leak information. {trace.updates_privatized && 'Only the clipped, noisy updates are shown here; seeded noise is an educational mechanism, not a certified privacy guarantee.'}</p>
+      <p className="text-xs text-[var(--color-text-muted)]">Patient records are excluded from the aggregator input. This public-data simulator uses one process and {separateHospitals ? 'fixed shared preprocessing rules; the app stores the four uploaded CSVs' : 'pooled training preprocessing'}. Shared updates may still leak information. {trace.updates_privatized && 'Only the clipped, noisy updates are shown here; seeded noise is an educational mechanism, not a certified privacy guarantee.'}</p>
     </section>
   );
 }

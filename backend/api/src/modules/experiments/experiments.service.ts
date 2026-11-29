@@ -53,6 +53,23 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
   }
 
   async create(dto: CreateExperimentDto, userId: string) {
+    if (dto.hospitalDatasetIds) {
+      if (dto.hospitalDatasetIds.length !== 4 || new Set(dto.hospitalDatasetIds).size !== 4) {
+        throw new BadRequestException('Assign four distinct datasets to Hospital A–D');
+      }
+      if (dto.trainingMethod !== TrainingMethod.FEDAVG || dto.optimizeModel || dto.numClients !== 4 || dto.partitionType !== PartitionType.IID) {
+        throw new BadRequestException('Four separate hospital datasets require FedAvg, four clients and fixed settings without repartitioning');
+      }
+      if (dto.datasetId !== dto.hospitalDatasetIds[0]) {
+        throw new BadRequestException('The primary dataset must match Hospital A');
+      }
+      for (const id of dto.hospitalDatasetIds) {
+        const source = await this.datasetRepository.findOne({ where: { id } });
+        if (!source || source.status !== DatasetStatus.VALID) {
+          throw new BadRequestException('Every hospital needs an available validated dataset');
+        }
+      }
+    }
     const dataset = await this.datasetRepository.findOne({ where: { id: dto.datasetId } });
     if (!dataset) {
       throw new BadRequestException('Dataset not found');
@@ -145,7 +162,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     } finally { this.working = false; if (continueQueue) this.scheduleWork(); }
   }
 
-  private buildTrainingRequest(experiment: Experiment, datasetFile: string) {
+  private buildTrainingRequest(experiment: Experiment, datasetFile: string, hospitalSources?: { path: string; name: string }[]) {
     const common = {
       dataset_path: datasetFile,
       random_seed: experiment.randomSeed,
@@ -165,6 +182,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
       endpoint: '/api/v1/ml/train/federated',
       body: {
         ...common,
+        ...(hospitalSources ? { hospital_dataset_paths: hospitalSources.map(s => s.path), hospital_names: hospitalSources.map(s => s.name) } : {}),
         training_method: experiment.trainingMethod,
         partition_type: experiment.partitionType,
         num_clients: experiment.numClients,
@@ -201,7 +219,17 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     });
 
     try {
-      const { endpoint, body } = this.buildTrainingRequest(experiment, datasetFile);
+      let hospitalSources: { path: string; name: string }[] | undefined;
+      const sourceIds = experiment.configSnapshot?.hospitalDatasetIds;
+      if (sourceIds) {
+        hospitalSources = [];
+        for (const id of sourceIds) {
+          const source = await this.datasetRepository.findOne({ where: { id } });
+          if (!source || source.status !== DatasetStatus.VALID) throw new Error('A hospital dataset is no longer valid or available');
+          hospitalSources.push({ path: basename(source.filepath), name: source.name });
+        }
+      }
+      const { endpoint, body } = this.buildTrainingRequest(experiment, datasetFile, hospitalSources);
       const response = await fetch(`${this.mlServiceUrl}${endpoint}`, {
         method: 'POST',
         ...mlRequestOptions(this.configService, 3600000),

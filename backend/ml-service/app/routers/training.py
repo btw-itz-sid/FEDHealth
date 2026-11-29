@@ -117,11 +117,16 @@ def train_federated_model(request: FederatedTrainRequest):
     This synchronous route runs in FastAPI's thread pool so training does not
     block the event loop used by health checks and prediction requests.
     """
-    df = _load_validated_dataset(request.dataset_path)
+    hospitals = [_load_validated_dataset(path) for path in request.hospital_dataset_paths] if request.hospital_dataset_paths else None
+    df = hospitals[0] if hospitals else _load_validated_dataset(request.dataset_path)
+    if hospitals and sum(map(len, hospitals)) > int(os.getenv("MAX_TRAINING_ROWS", "10000")):
+        raise HTTPException(status_code=400, detail="Combined hospital records exceed this deployment's training row limit")
 
     try:
         result = train_federated(
             df=df,
+            hospital_datasets=hospitals,
+            hospital_names=request.hospital_names,
             training_method=request.training_method,
             partition_type=request.partition_type,
             num_clients=request.num_clients,

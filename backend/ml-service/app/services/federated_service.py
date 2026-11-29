@@ -9,11 +9,11 @@ Simulated federated training of a logistic regression model on PIMA:
 - Optional class balancing: per-sample weights that up-weight the minority class
 
 Simulation assumptions (documented for the research report):
-- Imputer medians and scaler statistics are fit on the pooled training split
-  and shared with all clients. A real deployment would need federated
-  statistics or a fixed clinical normalisation.
-- Class-balancing weights come from the pooled training prevalence, like a
-  published population prior, so every method optimises the same objective.
+- Single-CSV mode fits imputer/scaler statistics on the pooled training split.
+  Separate-hospital mode uses fixed educational constants shared by every client;
+  these constants have no established clinical validity.
+- Separate-hospital mode computes class weights only from each client's training
+  labels; legacy single-CSV comparisons use pooled training prevalence.
 - Validation monitors rounds; test is evaluated only after the final round.
 - Clients are logical partitions in one process, not isolated remote hospitals.
 - Seeded clipping/noise is educational and does not certify differential privacy.
@@ -213,6 +213,8 @@ def train_federated(
     experiment_id: Optional[str] = None,
     experiment_name: Optional[str] = None,
     optimize: bool = False,
+    hospital_datasets: Optional[list[pd.DataFrame]] = None,
+    hospital_names: Optional[list[str]] = None,
 ) -> dict[str, Any]:
     if num_clients < 2 or num_rounds < 1 or local_epochs < 1 or batch_size < 1:
         raise ValueError("Use at least two clients and positive rounds, epochs and batch size")
@@ -231,13 +233,59 @@ def train_federated(
     started = time.time()
     rng = np.random.default_rng(random_seed)
 
+    source_profiles = None
+    hospital_partitions = None
+    if hospital_datasets is not None:
+        if len(hospital_datasets) != 4 or num_clients != 4:
+            raise ValueError("Four-hospital mode requires exactly four datasets and four clients")
+        if hospital_names is not None and len(hospital_names) != 4:
+            raise ValueError("Provide exactly four hospital source names")
+        if training_method != "fedavg" or optimize or partition_type != "iid":
+            raise ValueError("Separate hospital datasets require fixed FedAvg settings without repartitioning or tuning")
+        from .dataset_service import validate_dataset
+        frames = []
+        source_profiles = []
+        local_splits = []
+        offset = 0
+        for cid, frame in enumerate(hospital_datasets):
+            validation = validate_dataset(frame)
+            if not validation.is_valid:
+                raise ValueError(f"Hospital {cid + 1}: {validation.errors}")
+            frame = frame[PIMA_FEATURE_COLUMNS + [PIMA_TARGET_COLUMN]].reset_index(drop=True)
+            if frame[PIMA_TARGET_COLUMN].value_counts().min() < 20:
+                raise ValueError(f"Hospital {cid + 1} needs at least 20 records per Outcome class")
+            local_split = make_evaluation_split(frame[PIMA_TARGET_COLUMN].to_numpy(), test_size, random_seed)
+            local_splits.append(EvaluationSplit(local_split.train + offset, local_split.validation + offset, local_split.test + offset))
+            source_profiles.append({
+                "hospital_name": f"Hospital {'ABCD'[cid]}",
+                "source_name": hospital_names[cid] if hospital_names else f"hospital_{'abcd'[cid]}.csv",
+                "source_fingerprint": compute_dataset_fingerprint(preprocess_pima(frame)),
+                "source_records": len(frame),
+                "num_validation_samples": len(local_split.validation),
+                "num_test_samples": len(local_split.test),
+                "evaluation_manifest": local_split.manifest(),
+            })
+            frames.append(frame)
+            offset += len(frame)
+        df = pd.concat(frames, ignore_index=True)
+        # Check features as well as labels: a changed label must not hide an overlapping record.
+        if preprocess_pima(df).duplicated(subset=PIMA_FEATURE_COLUMNS).any():
+            raise ValueError("Hospital datasets contain overlapping measurements; remove duplicate records across sources")
+        split = EvaluationSplit(*(np.concatenate([getattr(s, key) for s in local_splits]) for key in ("train", "validation", "test")))
+        hospital_partitions = []
+        train_offset = 0
+        for s in local_splits:
+            hospital_partitions.append(np.arange(train_offset, train_offset + len(s.train)))
+            train_offset += len(s.train)
+
     df = preprocess_pima(df)
     dataset_fingerprint = compute_dataset_fingerprint(df)
     X = df[PIMA_FEATURE_COLUMNS].values.astype(np.float64)
     y = df[PIMA_TARGET_COLUMN].values.astype(np.int32)
 
     # Hold test out before any preprocessing, partitioning or round evaluation.
-    split = make_evaluation_split(y, test_size, random_seed)
+    if hospital_datasets is None:
+        split = make_evaluation_split(y, test_size, random_seed)
     optimization = None
     decision_threshold = 0.5
     feature_map = None
@@ -263,8 +311,16 @@ def train_federated(
     if len(y_train) < num_clients * MIN_CLIENT_SAMPLES:
         raise ValueError(f"Need at least {MIN_CLIENT_SAMPLES} training samples per client; use fewer clients")
 
-    imputer = SimpleImputer(strategy="median").fit(X_train)
-    scaler = StandardScaler().fit(imputer.transform(X_train))
+    if hospital_datasets is not None:
+        # Published demo constants, not learned from any hospital's records.
+        # Common coordinates are necessary for averaging model parameters.
+        centers = np.array([0., 100., 70., 20., 100., 25., .5, 40.])
+        scales = np.array([5., 50., 30., 20., 100., 15., .5, 20.])
+        imputer = SimpleImputer(strategy="median").fit(centers.reshape(1, -1))
+        scaler = StandardScaler().fit(np.stack([centers - scales, centers + scales]))
+    else:
+        imputer = SimpleImputer(strategy="median").fit(X_train)
+        scaler = StandardScaler().fit(imputer.transform(X_train))
     X_train = scaler.transform(imputer.transform(X_train))
     X_test = scaler.transform(imputer.transform(X_test))
     if len(y_validation):
@@ -276,7 +332,9 @@ def train_federated(
             X_validation = feature_map.transform(X_validation)
         parameter_names += [f"RBF feature {i + 1}" for i in range(feature_map.n_components)]
 
-    if partition_type == "non_iid":
+    if hospital_partitions is not None:
+        partitions = hospital_partitions
+    elif partition_type == "non_iid":
         partitions = partition_non_iid(y_train, num_clients, rng)
     else:
         partitions = partition_iid(y_train, num_clients, rng)
@@ -284,14 +342,18 @@ def train_federated(
 
     if balance_classes:
         # Same formula as sklearn's class_weight="balanced" on the training split
-        class_weights = len(y_train) / (2 * np.bincount(y_train, minlength=2))
-        client_sample_weights = [class_weights[cy] for _, cy in clients]
+        if hospital_datasets is not None:
+            client_sample_weights = [len(cy) / (2 * np.bincount(cy, minlength=2))[cy] for _, cy in clients]
+        else:
+            class_weights = len(y_train) / (2 * np.bincount(y_train, minlength=2))
+            client_sample_weights = [class_weights[cy] for _, cy in clients]
     else:
         client_sample_weights = [None for _ in clients]
 
     client_profiles = [
         {
             "client_id": cid,
+            **(source_profiles[cid] if source_profiles else {}),
             "num_samples": int(len(cy)),
             "class_distribution": {
                 "0": int((cy == 0).sum()),
@@ -420,6 +482,13 @@ def train_federated(
     final_metrics["num_test_samples"] = int(len(y_test))
     final_metrics["evaluation_protocol"] = OPTIMIZATION_PROTOCOL if optimize else EVALUATION_PROTOCOL
     final_metrics["evaluation_manifest"] = split.manifest()
+    if source_profiles:
+        final_metrics["hospital_data_mode"] = "separate_csv_simulation"
+        final_metrics["evaluation_protocol"] = "per_hospital_stratified_v1"
+        final_metrics["evaluation_manifest"].update(
+            protocol="per_hospital_stratified_v1", preprocessing_fit_split="none_fixed_constants",
+            hospitals=source_profiles,
+        )
     final_metrics["validation_metrics"] = {
         key: value for key, value in rounds[-1]["eval_metrics"].items()
         if key not in ("federation_trace", "privacy")
@@ -465,13 +534,16 @@ def train_federated(
         "dp_delta": dp_delta if dp_enabled else None,
         "dp_clip_norm": dp_clip_norm if dp_enabled else None,
         "balance_classes": balance_classes,
-        "evaluation_protocol": OPTIMIZATION_PROTOCOL if optimize else EVALUATION_PROTOCOL,
+        "evaluation_protocol": "per_hospital_stratified_v1" if source_profiles else OPTIMIZATION_PROTOCOL if optimize else EVALUATION_PROTOCOL,
         "optimize": optimize,
         "decision_threshold": decision_threshold,
         "feature_map": "shared_random_fourier" if feature_map is not None else "linear",
         "l2_penalty": l2_penalty,
         "validation_fraction_of_development": 0 if optimize else VALIDATION_FRACTION,
-        "preprocessing_scope": "pooled_training_split_simulation",
+        "preprocessing_scope": "fixed_public_demo_constants_v1" if source_profiles else "pooled_training_split_simulation",
+        "hospital_data_mode": "separate_csv_simulation" if source_profiles else "single_csv_partition_simulation",
+        "hospital_sources": source_profiles,
+        "class_weight_scope": "per_hospital_train" if source_profiles else "pooled_train",
     }
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -492,8 +564,9 @@ def train_federated(
             "target_column": PIMA_TARGET_COLUMN,
             "preprocessing": {
                 "zero_to_nan_columns": PIMA_ZERO_INVALID_COLUMNS,
-                "imputer_strategy": "median",
-                "scaler": "standard",
+                "imputer_strategy": "fixed_demo_values" if source_profiles else "median",
+                "scaler": "fixed_demo_centers_scales" if source_profiles else "standard",
+                **({"fixed_centers": centers.tolist(), "fixed_scales": scales.tolist()} if source_profiles else {}),
             },
             "training_config": training_config,
             "dataset_fingerprint": dataset_fingerprint,

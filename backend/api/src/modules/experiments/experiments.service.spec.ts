@@ -30,4 +30,24 @@ describe('Experiment optimization routing', () => {
       trainingMethod: TrainingMethod.LOCAL_ONLY, partitionType: PartitionType.IID,
       optimizeModel: true }, 'user')).rejects.toThrow('Automatic tuning requires');
   });
+
+  it('rejects assigning one dataset to multiple hospitals', async () => {
+    await expect(service.create({ datasetId: 'a', name: 'invalid', trainingMethod: TrainingMethod.FEDAVG,
+      hospitalDatasetIds: ['a', 'a', 'c', 'd'], numClients: 4, partitionType: PartitionType.IID }, 'user'))
+      .rejects.toThrow('four distinct datasets');
+  });
+
+  it('does not silently repartition separate hospital data', async () => {
+    await expect(service.create({ datasetId: 'a', name: 'invalid', trainingMethod: TrainingMethod.FEDAVG,
+      hospitalDatasetIds: ['a', 'b', 'c', 'd'], numClients: 4, partitionType: PartitionType.NON_IID }, 'user'))
+      .rejects.toThrow('without repartitioning');
+  });
+
+  it('passes the four hospital sources in assignment order to ML', () => {
+    const request = (service as any).buildTrainingRequest({ trainingMethod: TrainingMethod.FEDAVG,
+      configSnapshot: { hospitalDatasetIds: ['a', 'b', 'c', 'd'] } }, 'a.csv',
+      ['a','b','c','d'].map(letter => ({ path: `${letter}.csv`, name: `Hospital ${letter}` })));
+    expect(request.body.hospital_dataset_paths).toEqual(['a.csv','b.csv','c.csv','d.csv']);
+    expect(request.body.hospital_names).toHaveLength(4);
+  });
 });

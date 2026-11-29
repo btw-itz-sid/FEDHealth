@@ -179,6 +179,7 @@ export interface Experiment {
 }
 
 export interface CreateExperimentRequest {
+  hospitalDatasetIds?: string[];
   name: string;
   notes?: string;
   datasetId: string;
