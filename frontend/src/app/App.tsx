@@ -11,6 +11,7 @@ const DatasetsPage = lazy(() => import('@/features/datasets/DatasetsPage'));
 const ExperimentsPage = lazy(() => import('@/features/experiments/ExperimentsPage'));
 const ExperimentDetailPage = lazy(() => import('@/features/experiments/ExperimentDetailPage'));
 const ModelsPage = lazy(() => import('@/features/models/ModelsPage'));
+const FederationPage = lazy(() => import('@/features/federation/FederationPage'));
 const AdminPage = lazy(() => import('@/features/admin/AdminPage'));
 const AssessPage = lazy(() => import('@/features/assess/AssessPage'));
 const HistoryPage = lazy(() => import('@/features/history/HistoryPage'));
@@ -69,6 +70,7 @@ export default function App() {
         <Route path="experiments" element={<ProtectedRoute roles={['researcher', 'admin']}><ExperimentsPage /></ProtectedRoute>} />
         <Route path="experiments/:id" element={<ProtectedRoute roles={['researcher', 'admin']}><ExperimentDetailPage /></ProtectedRoute>} />
         <Route path="models" element={<ProtectedRoute roles={['researcher', 'admin']}><ModelsPage /></ProtectedRoute>} />
+        <Route path="federation" element={<ProtectedRoute roles={['researcher', 'admin']}><FederationPage /></ProtectedRoute>} />
         <Route path="admin" element={<ProtectedRoute roles={['admin']}><AdminPage /></ProtectedRoute>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

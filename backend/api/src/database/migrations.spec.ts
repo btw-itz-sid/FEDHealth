@@ -4,6 +4,7 @@ import { QueryRunner, DataSource } from 'typeorm';
 import { InitialSchema1795132800000 } from './migrations/1795132800000-InitialSchema';
 import { LaunchPersistence1795219200000 } from './migrations/1795219200000-LaunchPersistence';
 import { HospitalBoundaries1795996800000 } from './migrations/1795996800000-HospitalBoundaries';
+import { NetworkFederation1795996801000 } from './migrations/1795996801000-NetworkFederation';
 import { User } from '../modules/users/entities/user.entity';
 import { Prediction } from '../modules/predictions/entities/prediction.entity';
 
@@ -20,6 +21,7 @@ describe('Fresh staging PostgreSQL schema', () => {
     await new InitialSchema1795132800000().up(runner);
     await new LaunchPersistence1795219200000().up(runner);
     await new HospitalBoundaries1795996800000().up(runner);
+    await new NetworkFederation1795996801000().up(runner);
   }, 60000);
   afterAll(async () => { await database?.close(); });
 

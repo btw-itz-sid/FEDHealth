@@ -5,6 +5,7 @@
 
 // In local dev this is same-origin and Vite proxies it to the API, so the
 // browser never calls port 3001 directly (that fails across localhost vs 127.0.0.1).
+import type { Federation, FederationCreated } from '@/features/federation/types';
 const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
 
 interface RequestOptions {
@@ -15,6 +16,14 @@ interface RequestOptions {
 }
 
 class ApiClient {
+  getFederations() { return this.request<Federation[]>('/federations'); }
+  getFederation(id: string) { return this.request<Federation>(`/federations/${id}`); }
+  createFederation(body: { name: string; hospitalIds: string[]; numRounds: number }) {
+    return this.request<FederationCreated>('/federations', { method: 'POST', body });
+  }
+  federationAction(id: string, action: 'cancel' | 'register') {
+    return this.request<Federation>(`/federations/${id}/${action}`, { method: 'POST' });
+  }
   private async request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
     const { method = 'GET', body, headers = {}, signal } = options;
 

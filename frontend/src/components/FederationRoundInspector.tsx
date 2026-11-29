@@ -19,6 +19,7 @@ export interface FederationTrace {
   total_train_samples: number;
   updates_privatized: boolean;
   parameter_bytes_per_vector: number;
+  base_model_hash?: string;
 }
 
 export interface TraceRound {
@@ -43,7 +44,7 @@ function illustration(): TraceRound[] {
 
 const format = (value: number) => value.toFixed(6);
 
-export default function FederationRoundInspector({ rounds, illustrative = false, separateHospitals = false }: { rounds: TraceRound[]; illustrative?: boolean; separateHospitals?: boolean }) {
+export default function FederationRoundInspector({ rounds, illustrative = false, separateHospitals = false, remoteClients = false }: { rounds: TraceRound[]; illustrative?: boolean; separateHospitals?: boolean; remoteClients?: boolean }) {
   const [selectedRound, setSelectedRound] = useState(1);
   const [parameter, setParameter] = useState('Glucose');
   const available = illustrative ? illustration() : rounds.filter((r) => r.evalMetrics?.federation_trace);
@@ -125,13 +126,16 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
       </div>
       <details className="text-sm">
         <summary className="cursor-pointer font-medium">Inspect one hospital’s complete aggregation payload</summary>
-        <pre className="overflow-x-auto rounded-lg bg-slate-950 text-slate-100 p-4 text-xs mt-3">{JSON.stringify({
+        <pre className="overflow-x-auto rounded-lg bg-slate-950 text-slate-100 p-4 text-xs mt-3">{JSON.stringify(remoteClients ? {
+          round: current.roundNumber, baseModelHash: trace.base_model_hash,
+          numSamples: trace.client_updates[0].num_samples, delta: trace.client_updates[0].delta,
+        } : {
           round_number: current.roundNumber, client_id: trace.client_updates[0].client_id,
           num_samples: trace.client_updates[0].num_samples, delta: trace.client_updates[0].delta,
         }, null, 2)}</pre>
         <p className="text-xs text-[var(--color-text-muted)] mt-2">Delta order: {trace.parameter_order.join(', ')}. {trace.parameter_bytes_per_vector} bytes describes the float64 parameter vector; JSON, counts, diagnostics and network overhead are additional.</p>
       </details>
-      <p className="text-xs text-[var(--color-text-muted)]">Patient records are excluded from the aggregator input. This public-data simulator uses one process and {separateHospitals ? 'fixed shared preprocessing rules; the app stores the four uploaded CSVs' : 'pooled training preprocessing'}. Shared updates may still leak information. {trace.updates_privatized && 'Only the clipped, noisy updates are shown here; seeded noise is an educational mechanism, not a certified privacy guarantee.'}</p>
+      <p className="text-xs text-[var(--color-text-muted)]">{remoteClients ? 'These updates were received through authenticated client requests. CSVs remain on the client machines. The coordinator cannot attest where a client ran or independently verify its sample count. No secure aggregation or differential privacy is enabled.' : <>Patient records are excluded from the aggregator input. This public-data simulator uses one process and {separateHospitals ? 'fixed shared preprocessing rules; the app stores the four uploaded CSVs' : 'pooled training preprocessing'}.</>} Shared updates may still leak information. {trace.updates_privatized && 'Only the clipped, noisy updates are shown here; seeded noise is an educational mechanism, not a certified privacy guarantee.'}</p>
     </section>
   );
 }

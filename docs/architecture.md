@@ -1,6 +1,10 @@
-# FedHealth architecture — implemented research simulator
+# FedHealth architecture — research workspace and federation pilot
 
 Updated 29 November 2026. This document describes the code that runs, with simulation assumptions stated explicitly.
+
+## Independent client milestone — prepared separately from public main
+
+The `codex/network-hospital-clients` branch builds on production foundations and adds four independently run Python clients with an authenticated HTTP coordinator. **Hospital federation** keeps each CSV on its client machine, persists rounds in PostgreSQL, and registers the final global parameters as an inactive candidate. The older experiment flow remains an explicitly separate CSV simulation. See [network-hospital-clients.md](network-hospital-clients.md) for protocol, setup, tests, rollout and limitations. Implementation is not evidence of real-hospital deployment or clinical/privacy validation. Public main has not been upgraded by this code change.
 
 ## Production foundations — first release under review
 
