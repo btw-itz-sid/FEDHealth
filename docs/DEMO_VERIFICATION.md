@@ -1,6 +1,9 @@
 # Final local demo verification - 29 November 2026
 
-## Current four-file hospital demo (supersedes the 28 November active model)
+## Latest independent-client flow
+The latest local network rehearsal is recorded in [LOCAL_NETWORK_VERIFICATION.md](LOCAL_NETWORK_VERIFICATION.md). It uses four separate Python client processes and an HTTP coordinator. The older CSV simulation and offline evidence below are historical checks, not evidence of remote hospital deployments. Read the serving version from the current model registry.
+
+## Historical four-file hospital demo (supersedes the 28 November active model)
 
 The user confirmed that no real hospital files are available and authorized four public-data demo CSVs. This is a local hospital simulation, not four independently collected real hospital sources.
 

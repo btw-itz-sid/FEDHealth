@@ -44,7 +44,7 @@ function illustration(): TraceRound[] {
 
 const format = (value: number) => value.toFixed(6);
 
-export default function FederationRoundInspector({ rounds, illustrative = false, separateHospitals = false, remoteClients = false }: { rounds: TraceRound[]; illustrative?: boolean; separateHospitals?: boolean; remoteClients?: boolean }) {
+export default function FederationRoundInspector({ rounds, illustrative = false, separateHospitals = false, remoteClients = false, hospitalNames }: { rounds: TraceRound[]; illustrative?: boolean; separateHospitals?: boolean; remoteClients?: boolean; hospitalNames?: Record<number, string> }) {
   const [selectedRound, setSelectedRound] = useState(1);
   const [parameter, setParameter] = useState('Glucose');
   const available = illustrative ? illustration() : rounds.filter((r) => r.evalMetrics?.federation_trace);
@@ -105,12 +105,12 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
       <div className="overflow-x-auto">
         <table className="w-full text-sm whitespace-nowrap">
           <thead className="text-left text-xs text-[var(--color-text-muted)] border-b border-[var(--color-border)]">
-            <tr>{['Hospital', 'Training records', 'Share nₖ/N', ...(trace.updates_privatized ? [] : ['Locally learned value']), trace.updates_privatized ? 'Clipped + noisy delta sent' : 'Delta sent', 'Weighted contribution'].map((title) => <th key={title} className="p-2 font-medium">{title}</th>)}</tr>
+            <tr>{['Hospital', 'Training records', 'Share nₖ/N', ...(trace.updates_privatized ? [] : ['Starting + sent delta']), trace.updates_privatized ? 'Clipped + noisy delta sent' : 'Delta sent', 'Weighted contribution'].map((title) => <th key={title} className="p-2 font-medium">{title}</th>)}</tr>
           </thead>
           <tbody>
             {trace.client_updates.map((client) => (
               <tr key={client.client_id} className="border-b border-[var(--color-border)]">
-                <td className="p-2 font-medium">Hospital {separateHospitals ? 'ABCD'[client.client_id] : client.client_id + 1}</td>
+                <td className="p-2 font-medium">{hospitalNames?.[client.client_id] ?? `Hospital ${separateHospitals ? 'ABCD'[client.client_id] : client.client_id + 1}`}</td>
                 <td className="p-2">{client.num_samples}</td>
                 <td className="p-2 font-mono">{client.num_samples}/{trace.total_train_samples}</td>
                 {!trace.updates_privatized && <td className="p-2 font-mono">{format(trace.global_before[index] + client.delta[index])}</td>}
