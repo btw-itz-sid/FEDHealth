@@ -2,9 +2,9 @@
 
 # 🏥 FedHealth
 
-### Privacy-Preserving Federated Learning for Diabetes Risk Prediction
+### Federated Learning for Diabetes Research
 
-A full-stack research application that simulates collaborative model training across hospital partitions of public data. FedAvg combines parameter updates and sample counts; the current simulation runs in one process.
+A full-stack research application with four independent hospital clients and a persistent FedAvg coordinator, alongside a separately labelled CSV training simulator. Clients train on local CSVs and send parameter updates and sample counts. Use public or fictional records for the research demo.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white)](https://react.dev/)
@@ -18,13 +18,13 @@ A full-stack research application that simulates collaborative model training ac
 
 ## 📖 What is FedHealth?
 
-FedHealth is a research platform built for a final-year engineering project. It shows how **Federated Learning (FL)** can be applied to healthcare — specifically diabetes risk prediction — while keeping patient data private.
+FedHealth is a research platform built for a final-year engineering project. It demonstrates **Federated Learning (FL)** for diabetes research. In the independent-client workflow, raw CSV rows remain on each client machine. The coordinator can see individual updates, so the project does not provide a complete privacy guarantee.
 
 ### The Problem
-Hospitals have valuable patient data that could improve ML models, but **they can't share it** due to privacy regulations (HIPAA, GDPR).
+Hospitals may have different datasets and data-sharing restrictions. The project explores how they can collaborate through model updates while retaining raw records locally.
 
 ### The Solution — Federated Learning
-Instead of sending data to a central server, each hospital trains a model locally and sends only the **model weight updates** (numbers, not records) to a central aggregator. The aggregator combines updates using **FedAvg** and sends the improved global model back.
+Each hospital trains from the same starting model and sends **parameter changes and training counts** to a central aggregator. The aggregator combines them using **sample-weighted FedAvg** and sends updated global parameters back. Model quality is measured on held-out records. The following sketch is illustrative; the implemented network workflow has four hospitals, as shown in the [client architecture](docs/network-hospital-clients.md).
 
 ```
   Hospital A          Hospital B          Hospital C
@@ -57,7 +57,13 @@ Instead of sending data to a central server, each hospital trains a model locall
                      └─────────────┘
 ```
 
-> **Implementation scope**: the FedAvg aggregation function receives parameter updates and sample counts, not patient records. Hospitals are simulated partitions of a public CSV in one Python process; preprocessing uses pooled training statistics. This does not establish network isolation or a privacy guarantee.
+> **Implementation scope**: Hospital federation uses four independent Python clients, authenticated HTTP and shared fixed preprocessing constants. Training simulations run inside one ML service and store uploaded CSVs. The legacy single-CSV simulator fits preprocessing on pooled training records; separate-hospital mode uses fixed constants. Secure aggregation and clinical validation are not implemented. See the [actual local verification](docs/LOCAL_NETWORK_VERIFICATION.md) for tested scope.
+
+### Mock files for a fresh clone
+
+[examples/mock-hospitals](examples/mock-hospitals) contains four entirely fictional training CSVs (160, 200, 240 and 280 records), plus a separate deliberately invalid CSV for a missing-Outcome validation example. Follow [START_HERE.txt](examples/mock-hospitals/START_HERE.txt) for client connection and browser-simulation instructions. These files test application behavior and do not establish real-patient performance. Source checksums and local verification details are included in the folder.
+
+The [latest model improvement review](docs/MODEL_IMPROVEMENT_REVIEW.md) records the three-split threshold experiment. Tuning did not improve mean accuracy or F1 and remains disabled by default. The greater-than-90% accuracy target has not been achieved.
 
 ---
 
@@ -275,7 +281,7 @@ The app uses HttpOnly cookie sessions, and a private service key is required bet
 | **Audit Logging** | All security-relevant events logged |
 | **Ownership Scoping** | Patients only see their own predictions |
 | **Noise experiment** | Optional seeded clipping and Gaussian noise; not certified DP |
-| **Aggregation contract** | FedAvg receives updates and counts; logical hospital partitions share one process |
+| **Aggregation contract** | Hospital federation receives updates/counts over authenticated HTTP; CSV simulation remains a separate mode |
 
 ---
 

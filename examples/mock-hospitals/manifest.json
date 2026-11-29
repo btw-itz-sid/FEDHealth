@@ -1,0 +1,65 @@
+{
+  "mode": "entirely_synthetic_mock_records",
+  "seed": 20261129,
+  "generator": "Mulberry32; Box-Muller; bounded feature values; Bernoulli labels from a noisy artificial logistic equation",
+  "realPatientData": false,
+  "clinicalValidation": false,
+  "featureOrder": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Outcome"
+  ],
+  "totalValidRecords": 880,
+  "files": [
+    {
+      "file": "01_Hospital_A_MOCK.csv",
+      "hospital": "Hospital A (synthetic)",
+      "rows": 160,
+      "validForTraining": true,
+      "outcome0": 125,
+      "outcome1": 35,
+      "sha256": "68ee47f17ff86d6d7ac8a19c20a8a9bc87c6945eff21ec313ed94c9ab82f29d3"
+    },
+    {
+      "file": "02_Hospital_B_MOCK.csv",
+      "hospital": "Hospital B (synthetic)",
+      "rows": 200,
+      "validForTraining": true,
+      "outcome0": 134,
+      "outcome1": 66,
+      "sha256": "72ad9a8eafdcd6cfe59ee8281dc5c55671c100831e6ed5e465e136f26ba76cc5"
+    },
+    {
+      "file": "03_Hospital_C_MOCK.csv",
+      "hospital": "Hospital C (synthetic)",
+      "rows": 240,
+      "validForTraining": true,
+      "outcome0": 147,
+      "outcome1": 93,
+      "sha256": "a550a8ba8e0758129372d015ef0ad2ac31e8dbf91802741715c8167deeb59f3f"
+    },
+    {
+      "file": "04_Hospital_D_MOCK.csv",
+      "hospital": "Hospital D (synthetic)",
+      "rows": 280,
+      "validForTraining": true,
+      "outcome0": 131,
+      "outcome1": 149,
+      "sha256": "02df69e73315fc86b00e5d2022248afe3327325a7f0bbb88c749292e1c9f58a2"
+    },
+    {
+      "file": "validation-only/05_INVALID_missing_Outcome.csv",
+      "hospital": "Intentionally invalid: missing Outcome",
+      "rows": 40,
+      "validForTraining": false,
+      "expectedError": "Missing required columns: ['Outcome']",
+      "sha256": "621b8ab5846af227a98fedf241fc65611f0f44ee2d06888895901cefc2bc52c9"
+    }
+  ]
+}
