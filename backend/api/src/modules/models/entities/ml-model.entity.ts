@@ -16,6 +16,9 @@ export enum ModelStatus {
 @Entity('ml_models')
 @Index('UQ_ml_models_single_active', ['isActive'], { unique: true, where: '"isActive" = true' })
 export class MlModel {
+  @Column('uuid', { nullable: true })
+  @Index()
+  hospitalId: string | null;
   @PrimaryGeneratedColumn('uuid')
   id: string;
 

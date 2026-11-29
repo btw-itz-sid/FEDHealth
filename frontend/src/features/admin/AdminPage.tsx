@@ -13,6 +13,10 @@ export default function AdminPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const [hospitals, setHospitals] = useState<{ id: string; name: string }[]>([]);
+  const [hospitalName, setHospitalName] = useState('');
+  const [hospitalBusy, setHospitalBusy] = useState(false);
+  const [hospitalsLoaded, setHospitalsLoaded] = useState(false);
   const visibleUsers = users?.items?.filter((u: any) => `${u.email} ${u.firstName} ${u.lastName}`.toLowerCase().includes(search.toLowerCase())) || [];
 
   const loadUsers = () => {
@@ -22,8 +26,22 @@ export default function AdminPage() {
 
   useEffect(() => {
     loadUsers();
+    api.getHospitals().then(items => { setHospitals(items); setHospitalsLoaded(true); }).catch(() => setError('Could not load hospitals. Reload before changing membership.'));
     api.getAuditLogs().then(setAuditLogs).catch(() => setError('Could not load audit events. Please reload to try again.')).finally(() => setLoadingLogs(false));
   }, []);
+
+  const addHospital = async (event: React.FormEvent) => {
+    event.preventDefault(); setError(''); setHospitalBusy(true);
+    try { const hospital = await api.createHospital(hospitalName.trim()); setHospitals(current => [...current, hospital]); setHospitalName(''); }
+    catch (error) { setError(error instanceof Error ? error.message : 'Could not create hospital'); }
+    finally { setHospitalBusy(false); }
+  };
+  const assignHospital = async (id: string, hospitalId: string) => {
+    setError(''); setBusyId(id);
+    try { await api.assignHospital(id, hospitalId || null); await loadUsers(); }
+    catch (error) { setError(error instanceof Error ? error.message : 'Could not update hospital membership'); }
+    finally { setBusyId(null); }
+  };
 
   const changeRole = async (id: string, role: string) => {
     setError('');
@@ -70,6 +88,7 @@ export default function AdminPage() {
       {/* Users tab */}
       {tab === 'users' && (
         <div className="card">
+          <form onSubmit={addHospital} className="mb-6 border-b border-[var(--color-border)] pb-6"><h2 className="text-lg font-medium">Hospital access</h2><p className="text-sm text-[var(--color-text-secondary)] mt-2 mb-4">Create a hospital, then assign research accounts below. Researchers can access only their hospital’s datasets, experiments and candidate models. Unassigned historical records stay administrator-only.</p><label className="label" htmlFor="hospital-name">New hospital name</label><div className="flex flex-wrap gap-3"><input id="hospital-name" className="input max-w-md" value={hospitalName} onChange={event => setHospitalName(event.target.value)} minLength={2} maxLength={160} required/><button className="btn-secondary" disabled={hospitalBusy || !hospitalName.trim()}>{hospitalBusy ? 'Creating…' : 'Create hospital'}</button></div></form>
           <label htmlFor="account-search" className="block text-sm mb-2">Find an account</label><input id="account-search" className="input mb-5 max-w-md" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name or email" />
           <p className="text-sm text-[var(--color-text-muted)] mb-4">Showing {visibleUsers.length} of {users?.total ?? users?.items?.length ?? 0} accounts. This view loads the first 50 accounts.</p>
           {loadingUsers ? (
@@ -82,6 +101,7 @@ export default function AdminPage() {
                     <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Email</th>
                     <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Name</th>
                     <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Role</th>
+                    <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Hospital</th>
                     <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Status</th>
                     <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Joined</th>
                     <th className="text-left py-3 px-2 font-medium text-[var(--color-text-muted)]">Actions</th>
@@ -107,6 +127,7 @@ export default function AdminPage() {
                           <option value="admin">admin</option>
                         </select>
                       </td>
+                      <td className="py-3 px-2"><select className="input" aria-label={`Hospital for ${u.email}`} value={u.hospitalId ?? ''} disabled={!hospitalsLoaded || busyId === u.id} onChange={event => assignHospital(u.id, event.target.value)}><option value="">Unassigned</option>{hospitals.map(hospital => <option key={hospital.id} value={hospital.id}>{hospital.name}</option>)}</select></td>
                       <td className="py-3 px-2"><span className={`badge ${u.isActive ? 'badge-success' : 'badge-error'}`}>{u.isActive ? 'Active' : 'Inactive'}</span></td>
                       <td className="py-3 px-2 text-[var(--color-text-muted)]">{new Date(u.createdAt).toLocaleDateString()}</td>
                       <td className="py-3 px-2">

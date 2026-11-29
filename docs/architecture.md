@@ -1,6 +1,25 @@
 # FedHealth architecture — implemented research simulator
 
-Updated 20 November 2026. This document describes the code that runs, with simulation assumptions stated explicitly.
+Updated 29 November 2026. This document describes the code that runs, with simulation assumptions stated explicitly.
+
+## Production foundations — first release under review
+
+Hospital data boundaries are introduced before replacing simulated clients with independently deployed agents. This release is not a real remote-hospital federation.
+
+- An administrator creates hospitals and assigns each research account to one hospital. Membership is read from PostgreSQL on every authenticated request, not trusted from an old JWT or request body.
+- Datasets, experiments, metrics, round evidence and candidate models are filtered and checked by hospital ID. Foreign direct IDs return 404. Researchers without membership are rejected before upload processing. Administrators retain workspace-wide access.
+- The additive `HospitalBoundaries1795996800000` migration preserves old records with `hospitalId = NULL`, accessible only to administrators. There is deliberately no automatic assignment of previously shared research data. Existing personal assessments and active models are preserved.
+- Researcher uploads and experiments inherit membership on the server. Administrator-created cross-hospital simulations remain administrator-only. Candidate models inherit their experiment's hospital.
+- Training registers a candidate without activating it, including the first model. Only an administrator can approve a model after recording a review reason. Artifact availability is checked first. Releases use a PostgreSQL transaction-level advisory lock and the single-active-model index. Previous model ID, reviewer and reason are recorded in the same transaction as activation. A prior ready artifact can be selected again through this review flow.
+- Independent hospital agents, secure aggregation, MFA/email delivery, separate compute workers, external model validation and production hosting capacity remain subsequent work.
+
+### Rollout
+
+Take and verify a database backup/restore point first. After branch checks pass, deploy and let staging bootstrap apply the additive migration. As administrator, create hospitals and assign accounts deliberately. Do not automatically publish old shared records into a hospital. Verify cross-hospital denial, personal history and existing active-model serving. An application rollback can retain the additive columns; dropping them would erase new ownership assignments.
+
+The public login at `https://fedhealth-demo.onrender.com/login` was observed working on 29 November. This establishes HTTPS/login-page availability, not completion of the public training/restart/restore acceptance run. The foundations change is prepared separately from the currently deployed application.
+
+Validation for this release: 59 API/schema/service tests and 12 isolated HTTP tests passed. The HTTP suite exercises real JWT authentication/guards and service filtering with isolated repository records. PostgreSQL migration and foreign keys are checked with PGlite. Frontend/API production builds pass. The browser confirms an existing unassigned local researcher sees the hospital-assignment screen. Administrator controls still require a full staging walkthrough after deployment.
 
 ## The question this architecture answers
 
@@ -27,7 +46,7 @@ flowchart LR
     Results --> API
 ```
 
-NestJS owns authentication, roles, experiment records, model activation and prediction history. FastAPI owns dataset validation, training and inference. PostgreSQL stores application metadata and results. Model pipelines live on the ML service filesystem; a deployed instance therefore needs persistent storage. Model activation verifies that the ML service lists both the metadata and pipeline before changing the active model. If files are missing or the worker is unreachable, the existing activation is preserved. Raw CSV uploads live in `data/uploads/`, not in PostgreSQL.
+NestJS owns authentication, roles, hospital membership, experiment records, model activation and prediction history. FastAPI owns dataset validation, training and inference. PostgreSQL stores application metadata and results. Pipelines and CSVs are used from the ML filesystem. The free-staging database-storage profile also persists their bytes in PostgreSQL and restores them at startup; the separate volume-based deployment profile relies on persistent volumes. Model activation verifies the available pipeline and metadata before changing the active model. Missing artifacts or an unreachable worker preserve the existing activation.
 
 Training is currently dispatched by the API in the background and executed through a synchronous HTTP request to the ML service. FastAPI runs the CPU-bound route in its thread pool, keeping its event loop available. This is **not a durable job queue**: an API restart can lose job completion handling, and an app cancellation does not terminate an in-flight Python calculation. Persistent job claiming, restart recovery and cooperative cancellation remain deployment work.
 
@@ -70,7 +89,7 @@ flowchart TB
     Final --> Save[Model registry + reproducibility manifest]
 ```
 
-The boxes are **logical boundaries within one process**, not separate hospital servers. The simulator loads a public CSV and fits shared imputation/scaling statistics on its pooled training split. It then partitions training rows and calls each local trainer. This controls the numerical experiment but does not demonstrate network isolation or fully decentralized preprocessing. A real hospital deployment would require site-owned data, authenticated client communication and agreed or federated preprocessing statistics.
+The boxes are **logical boundaries within one process**, not separate hospital servers. Single-CSV mode fits shared imputation/scaling statistics on pooled training rows and partitions those rows. Four-file mode preserves each hospital's source membership and separate train/validation/test split, uses fixed educational preprocessing constants, and computes balancing weights locally. Both modes still load records into the application's process. This does not demonstrate remote hospital isolation. A real hospital deployment requires site-owned data, authenticated client communication and an agreed preprocessing contract.
 
 ## One round, precisely
 

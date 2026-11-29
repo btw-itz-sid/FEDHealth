@@ -1,3 +1,4 @@
+import { ResearchWorkspaceGuard } from '../../config/research-access';
 import {
   BadRequestException,
   Controller,
@@ -37,7 +38,7 @@ function datasetUploadDir(): string {
 
 @ApiTags('Datasets')
 @Controller('datasets')
-@UseGuards(JwtAuthGuard, RolesGuard)
+@UseGuards(JwtAuthGuard, RolesGuard, ResearchWorkspaceGuard)
 @ApiCookieAuth()
 export class DatasetsController {
   constructor(private readonly datasetsService: DatasetsService) {}
@@ -92,6 +93,7 @@ export class DatasetsController {
       name || file.originalname,
       description || '',
       (req.user as any).id,
+      req.user as any,
     );
   }
 
@@ -103,21 +105,22 @@ export class DatasetsController {
   async findAll(
     @Query('page') page?: number,
     @Query('limit') limit?: number,
+    @Req() req?: Request,
   ) {
-    return this.datasetsService.findAll({ page, limit });
+    return this.datasetsService.findAll({ page, limit }, req!.user as any);
   }
 
   @Get(':id')
   @Roles(UserRole.RESEARCHER, UserRole.ADMIN)
   @ApiOperation({ summary: 'Get dataset details' })
-  async findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.datasetsService.findOne(id);
+  async findOne(@Param('id', ParseUUIDPipe) id: string, @Req() req: Request) {
+    return this.datasetsService.findOne(id, req.user as any);
   }
 
   @Get(':id/validation')
   @Roles(UserRole.RESEARCHER, UserRole.ADMIN)
   @ApiOperation({ summary: 'Get dataset validation results' })
-  async getValidation(@Param('id', ParseUUIDPipe) id: string) {
-    return this.datasetsService.getValidation(id);
+  async getValidation(@Param('id', ParseUUIDPipe) id: string, @Req() req: Request) {
+    return this.datasetsService.getValidation(id, req.user as any);
   }
 }

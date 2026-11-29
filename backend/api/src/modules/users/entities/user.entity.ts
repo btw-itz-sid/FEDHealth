@@ -17,6 +17,9 @@ export enum UserRole {
 
 @Entity('users')
 export class User {
+  @Column('uuid', { nullable: true })
+  @Index()
+  hospitalId: string | null;
   @PrimaryGeneratedColumn('uuid')
   id: string;
 

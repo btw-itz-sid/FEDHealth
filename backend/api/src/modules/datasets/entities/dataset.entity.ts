@@ -16,6 +16,9 @@ export enum DatasetStatus {
 
 @Entity('datasets')
 export class Dataset {
+  @Column('uuid', { nullable: true })
+  @Index()
+  hospitalId: string | null;
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
