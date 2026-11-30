@@ -17,7 +17,7 @@ describe('In-memory batch evaluation HTTP boundary', () => {
   const key = randomUUID() + randomUUID();
   beforeAll(async () => {
     const service = new PredictionsService({} as any, new ConfigService({ ML_SERVICE_URL: 'http://isolated-ml', ML_SERVICE_KEY: key }), audit as any,
-      { getActive: async () => active } as any);
+      { getActive: async () => active, findReleased: async () => [active] } as any);
     const module = await Test.createTestingModule({ controllers: [PredictionsController], providers: [{ provide: PredictionsService, useValue: service }] })
       .overrideGuard(JwtAuthGuard).useValue({ canActivate(context: any) {
         const request = context.switchToHttp().getRequest();

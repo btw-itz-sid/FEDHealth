@@ -20,6 +20,7 @@ export interface FederationTrace {
   updates_privatized: boolean;
   parameter_bytes_per_vector: number;
   base_model_hash?: string;
+  initialization?: string;
 }
 
 export interface TraceRound {
@@ -89,7 +90,7 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
         <div className="federation-stat">
           <p className="text-xs font-semibold">① Shared starting {trace.parameter_order[index]}</p>
           <p className="text-2xl font-mono font-bold mt-2">{format(trace.global_before[index])}</p>
-          <p className="text-xs mt-2">{current.roundNumber === 1 ? `All ${trace.parameter_order.length-1} weights and bias start at zero. Initial probability = sigmoid(0) = 0.5.` : 'Copied from the previous round’s global model by every hospital.'}</p>
+          <p className="text-xs mt-2">{current.roundNumber === 1 ? trace.global_before.every(value=>value===0) ? `All ${trace.parameter_order.length-1} weights and bias start at zero. Initial probability = sigmoid(0) = 0.5.` : `Every hospital starts from this same reproducible ${trace.initialization??'seeded'} parameter vector. Neural weights need not start at zero.` : 'Copied from the previous round’s global model by every hospital.'}</p>
         </div>
         <div className="federation-stat">
           <p className="text-xs font-semibold">② Sample-weighted change</p>

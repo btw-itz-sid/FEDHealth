@@ -14,9 +14,14 @@ import { AuditService } from '../audit/audit.service';
 import { AuditAction } from '../audit/entities/audit-log.entity';
 import { CreatePredictionDto } from './dto/prediction.dto';
 import { ModelsService } from '../models/models.service';
+import { MlModel } from '../models/entities/ml-model.entity';
 import { ClinicalPredictionDto } from './dto/clinical-prediction.dto';
 import { CLINICAL_FEATURES } from '../federation/clinical-protocol';
 import { PROTOCOL } from '../federation/protocol';
+import { plainToInstance } from 'class-transformer';
+import { validateSync } from 'class-validator';
+import { randomUUID } from 'crypto';
+import { ComparePredictionsDto } from './dto/compare-predictions.dto';
 
 @Injectable()
 export class PredictionsService {
@@ -53,24 +58,96 @@ export class PredictionsService {
     throw new ServiceUnavailableException('The active model has an unsupported input profile. Ask an administrator to review it.');
   }
 
+  private describe(model: MlModel) {
+    const clinical = this.clinicalModel(model);
+    const metrics = model.metrics ?? {};
+    const score = (key: string) => typeof metrics[key] === 'number' ? metrics[key] as number : null;
+    // Summary scores only: artifact bytes, weights and training records never leave the registry.
+    return { modelId: model.modelId, modelVersion: model.modelVersion, trainingMethod: model.trainingMethod,
+      modelType: model.modelType, isDefault: Boolean(model.isActive),
+      decisionThreshold: model.metrics?.decision_threshold ?? model.trainingConfig?.decision_threshold ?? model.trainingConfig?.protocol?.decisionThreshold ?? null,
+      evaluationProtocol: typeof metrics.evaluation_protocol === 'string' ? metrics.evaluation_protocol : null,
+      datasetFingerprint: model.datasetFingerprint ?? null,
+      inputProfile: clinical ? 'clinical-demographic-v1' : 'pima-v1',
+      featureColumns: clinical ? CLINICAL_FEATURES : PROTOCOL.features,
+      metrics: { accuracy: score('accuracy'), precision: score('precision'), recall: score('recall'),
+        f1_score: score('f1_score'), roc_auc: score('roc_auc'), testSamples: score('num_test_samples') } };
+  }
+
+  async compare(dto: ComparePredictionsDto, userId: string) {
+    const request = plainToInstance(ComparePredictionsDto, dto);
+    if (validateSync(request, { whitelist: true, forbidNonWhitelisted: true }).length) {
+      throw new BadRequestException('Choose 2-4 different released models, an input profile and valid measurements.');
+    }
+    const clinical = request.inputProfile === 'clinical-demographic-v1';
+    const expected = clinical ? CLINICAL_FEATURES : PROTOCOL.features;
+    if (Object.keys(request.features).length !== expected.length || Object.keys(request.features).some(key => !expected.includes(key))) {
+      throw new BadRequestException('Comparison requires exactly the eight valid measurements for the chosen input profile.');
+    }
+    const checked = clinical ? plainToInstance(ClinicalPredictionDto, request.features) : plainToInstance(CreatePredictionDto, request.features);
+    const invalid = validateSync(checked, { whitelist: true, forbidNonWhitelisted: true, forbidUnknownValues: true });
+    if (invalid.length || Object.prototype.hasOwnProperty.call(request.features, 'modelId')) {
+      throw new BadRequestException('Comparison requires exactly the eight valid measurements for the chosen input profile.');
+    }
+    const active = await this.modelsService.getActive();
+    if (!active || active.status !== 'ready') throw new ServiceUnavailableException('No active assessment model is ready.');
+    const released = [active, ...await this.modelsService.findReleased()];
+    const chosen = request.modelIds.map(id => released.find(model => model.modelId === id && model.status === 'ready'));
+    if (chosen.some(model => !model)) throw new BadRequestException('One or more models are no longer released. Refresh the model list.');
+    if (chosen.some(model => this.clinicalModel(model!) !== clinical)) {
+      throw new BadRequestException('Compare models that use the same input profile. Clinical and PIMA measurements cannot be mixed.');
+    }
+    const comparisonId = randomUUID();
+    const results = [];
+    for (const model of chosen) {
+      try {
+        const result = await this.createFeatures(request.features, model!.modelId, userId, clinical, comparisonId);
+        results.push({ model: this.describe(model!), result });
+      } catch {
+        results.push({ model: this.describe(model!), error: 'This model could not produce a saved estimate. Try again later.' });
+      }
+    }
+    const successful = results.filter(row => row.result);
+    return { comparisonId, createdAt: new Date().toISOString(), inputProfile: request.inputProfile,
+      inputFeatures: request.features, results,
+      agreement: successful.length >= 2 ? successful.every(row => row.result!.prediction === successful[0].result!.prediction) : null,
+      notice: 'Same measurements across released research models. Differences do not establish which result is correct. Each successful result is saved only to your account.' };
+  }
+
+  /** The default model, with every released model a person may choose instead. */
   async modelInfo() {
     const active = await this.modelsService.getActive();
     if (!active || active.status !== 'ready') throw new ServiceUnavailableException('No active assessment model is ready.');
-    const clinical = this.clinicalModel(active);
-    return { modelId: active.modelId, modelVersion: active.modelVersion, trainingMethod: active.trainingMethod,
-      inputProfile: clinical ? 'clinical-demographic-v1' : 'pima-v1',
-      featureColumns: clinical ? CLINICAL_FEATURES : PROTOCOL.features };
+    const choices: ReturnType<PredictionsService['describe']>[] = [];
+    for (const model of await this.modelsService.findReleased()) {
+      // A released model with an unknown input form is left out instead of breaking the page.
+      try { choices.push(this.describe(model)); } catch { /* unsupported profile */ }
+    }
+    return { ...this.describe(active), models: choices };
+  }
+
+  /** Resolve the requested model. Only the default or an administrator-released model can serve. */
+  private async servingModel(requestedModel: unknown, unavailable: string) {
+    const active = await this.modelsService.getActive();
+    if (!active || active.status !== 'ready') throw new ServiceUnavailableException(unavailable);
+    if (requestedModel === undefined || requestedModel === null || requestedModel === '' || requestedModel === active.modelId) return active;
+    const chosen = typeof requestedModel === 'string'
+      ? (await this.modelsService.findReleased()).find(model => model.modelId === requestedModel)
+      : undefined;
+    if (!chosen || chosen.status !== 'ready') {
+      throw new BadRequestException('That model is not released for assessments. Refresh the page and choose an available model.');
+    }
+    return chosen;
   }
 
   async evaluateBatch(file: Express.Multer.File | undefined, requestedModel: string, userId: string) {
     if (!file?.buffer?.length || file.buffer.length > 5 * 1024 * 1024 || !/\.(csv|zip)$/i.test(file.originalname)) {
       throw new BadRequestException('Choose a non-empty CSV or CSV-only ZIP no larger than 5 MB');
     }
-    const active = await this.modelsService.getActive();
-    if (!active || active.status !== 'ready') throw new ServiceUnavailableException('No active assessment model is ready.');
-    if (typeof requestedModel !== 'string' || requestedModel !== active.modelId) {
-      throw new BadRequestException('The active model changed. Refresh this page before batch testing.');
+    if (typeof requestedModel !== 'string' || !requestedModel) {
+      throw new BadRequestException('Choose a released model before batch testing.');
     }
+    const active = await this.servingModel(requestedModel, 'No active assessment model is ready.');
     this.clinicalModel(active);
     const form = new FormData();
     form.append('model_id', active.modelId);
@@ -101,11 +178,9 @@ export class PredictionsService {
     return result;
   }
 
-  private async createFeatures(features: Record<string, string | number>, requestedModel: string | undefined, userId: string, clinical: boolean) {
-    const active = await this.modelsService.getActive();
-    if (!active || active.status !== 'ready') throw new ServiceUnavailableException('Assessments are temporarily unavailable because no active model is ready.');
-    if (requestedModel && requestedModel !== active.modelId) throw new BadRequestException('Assessments use the current active model. Refresh the page and try again.');
-    if (this.clinicalModel(active) !== clinical) throw new BadRequestException('The active model uses a different input profile. Refresh the assessment form.');
+  private async createFeatures(features: Record<string, string | number>, requestedModel: string | undefined, userId: string, clinical: boolean, comparisonId?: string) {
+    const active = await this.servingModel(requestedModel, 'Assessments are temporarily unavailable because no active model is ready.');
+    if (this.clinicalModel(active) !== clinical) throw new BadRequestException('The chosen model uses a different input profile. Refresh the assessment form.');
     const modelId = active.modelId;
 
     let mlResponse: Response;
@@ -127,12 +202,23 @@ export class PredictionsService {
     }
 
     const mlResult = await mlResponse.json();
+    if (mlResult.model_id !== active.modelId || (active.modelVersion && mlResult.model_version !== active.modelVersion)) {
+      throw new ServiceUnavailableException('The assessment was not produced by the chosen model. Ask an administrator to review it.');
+    }
+    if (typeof mlResult.probability !== 'number' || !Number.isFinite(mlResult.probability) || mlResult.probability < 0 || mlResult.probability > 1
+      || ![0, 1].includes(mlResult.prediction) || !['Low', 'Moderate', 'High'].includes(mlResult.risk_level)
+      || (mlResult.decision_threshold != null && (typeof mlResult.decision_threshold !== 'number' || !Number.isFinite(mlResult.decision_threshold) || mlResult.decision_threshold < 0 || mlResult.decision_threshold > 1))) {
+      throw new ServiceUnavailableException('The model returned an invalid research result. No assessment was saved.');
+    }
 
     // Persist prediction with ownership
     const prediction = this.predictionRepository.create({
       userId,
       modelId: mlResult.model_id,
       modelVersion: mlResult.model_version,
+      modelType: mlResult.model_type ?? active.modelType,
+      decisionThreshold: mlResult.decision_threshold ?? null,
+      comparisonId: comparisonId ?? null,
       trainingMethod: mlResult.training_method,
       inputFeatures: features,
       prediction: mlResult.prediction,

@@ -5,6 +5,7 @@ import {
   IsInt,
   IsNumber,
   IsBoolean,
+  IsIn,
   Min,
   Max,
   IsUUID,
@@ -135,6 +136,34 @@ export class CreateExperimentDto {
   @IsOptional()
   @IsBoolean()
   optimizeModel?: boolean;
+
+  @ApiPropertyOptional({ default: 0, description: 'FedProx proximal strength. 0 keeps plain FedAvg; above 0 trains with FedProx' })
+  @IsOptional()
+  @IsNumber()
+  @Min(0) @Max(10)
+  proximalMu?: number;
+
+  @ApiPropertyOptional({ enum: ['logistic', 'mlp'], default: 'logistic', description: 'Shared model: logistic regression or a one-hidden-layer network' })
+  @IsOptional()
+  @IsIn(['logistic', 'mlp'])
+  modelFamily?: 'logistic' | 'mlp';
+
+  @ApiPropertyOptional({ default: 16, description: 'Hidden units of the federated network' })
+  @IsOptional()
+  @IsInt()
+  @Min(2) @Max(64)
+  hiddenUnits?: number;
+
+  @ApiPropertyOptional({ default: 0.5, description: 'Dirichlet concentration for Non-IID partitions; smaller means stronger label skew' })
+  @IsOptional()
+  @IsNumber()
+  @Min(0.01) @Max(100)
+  dirichletAlpha?: number;
+
+  @ApiPropertyOptional({ default: false, description: 'Choose the decision cutoff on validation records after training' })
+  @IsOptional()
+  @IsBoolean()
+  tuneThreshold?: boolean;
 
   @ApiPropertyOptional({ type: () => DpConfigDto })
   @IsOptional()

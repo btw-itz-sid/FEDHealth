@@ -24,6 +24,12 @@ interface ExperimentForm {
   dpEpsilon: number;
   dpDelta: number;
   dpClipNorm: number;
+  algorithm: 'fedavg' | 'fedprox';
+  proximalMu: number;
+  modelFamily: 'logistic' | 'mlp';
+  hiddenUnits: number;
+  dirichletAlpha: number;
+  tuneThreshold: boolean;
 }
 
 const DEFAULT_FORM: ExperimentForm = {
@@ -44,6 +50,12 @@ const DEFAULT_FORM: ExperimentForm = {
   dpEpsilon: 1,
   dpDelta: 1e-5,
   dpClipNorm: 1,
+  algorithm: 'fedavg',
+  proximalMu: 0.1,
+  modelFamily: 'logistic',
+  hiddenUnits: 16,
+  dirichletAlpha: 0.5,
+  tuneThreshold: false,
 };
 
 type Preset = { label: string; values: Partial<ExperimentForm> };
@@ -52,6 +64,8 @@ const PRESETS: Preset[] = [
   { label: 'Centralized baseline', values: { name: 'Centralized baseline', trainingMethod: 'centralized', partitionType: 'none', differentialPrivacy: false } },
   { label: 'FedAvg · IID', values: { name: 'FedAvg IID', trainingMethod: 'fedavg', partitionType: 'iid', differentialPrivacy: false } },
   { label: 'FedAvg · Non-IID', values: { name: 'FedAvg Non-IID', trainingMethod: 'fedavg', partitionType: 'non_iid', differentialPrivacy: false } },
+  { label: 'FedProx · Non-IID', values: { name: 'FedProx Non-IID', trainingMethod: 'fedavg', partitionType: 'non_iid', differentialPrivacy: false, algorithm: 'fedprox', proximalMu: 0.1, modelFamily: 'logistic', tuneThreshold: true } },
+  { label: 'Federated network · Non-IID', values: { name: 'Federated network Non-IID', trainingMethod: 'fedavg', partitionType: 'non_iid', differentialPrivacy: false, algorithm: 'fedavg', modelFamily: 'mlp', hiddenUnits: 16, numRounds: 30, learningRate: 0.05, tuneThreshold: true } },
   { label: 'Local only · Non-IID', values: { name: 'Local only Non-IID', trainingMethod: 'local_only', partitionType: 'non_iid', differentialPrivacy: false } },
   { label: 'FedAvg + DP (ε=1)', values: { name: 'FedAvg IID + DP eps=1', trainingMethod: 'fedavg', partitionType: 'iid', differentialPrivacy: true, dpEpsilon: 1 } },
 ];
@@ -99,6 +113,15 @@ function toPayload(form: ExperimentForm) {
       delta: Number(form.dpDelta),
       clipNorm: Number(form.dpClipNorm),
     };
+  }
+  if (form.trainingMethod === 'fedavg' && !form.differentialPrivacy && !form.optimizeModel) {
+    // FedProx and the network are variants of federated training; plain FedAvg sends none of these.
+    if (form.algorithm === 'fedprox') payload.proximalMu = Number(form.proximalMu);
+    if (form.modelFamily === 'mlp') Object.assign(payload, { modelFamily: 'mlp', hiddenUnits: Number(form.hiddenUnits) });
+    if (form.tuneThreshold) payload.tuneThreshold = true;
+  }
+  if (!centralized && payload.partitionType === 'non_iid' && Number(form.dirichletAlpha) !== 0.5) {
+    payload.dirichletAlpha = Number(form.dirichletAlpha);
   }
   return payload;
 }
@@ -256,9 +279,20 @@ export default function ExperimentsPage() {
         <details className="border-t border-[var(--color-border)] pt-5"><summary className="text-sm font-medium cursor-pointer">Advanced training settings (optional)</summary><div className="space-y-6 mt-5">
           {!separateHospitals && <div className="flex gap-2 flex-wrap">{PRESETS.map((preset) => <button className="btn-secondary text-xs" type="button" key={preset.label} onClick={() => applyPreset(preset)}>{preset.label}</button>)}</div>}
           {isCentralized && <label className="flex gap-3 items-center text-sm"><input type="checkbox" checked={form.optimizeModel} onChange={event=>set('optimizeModel',event.target.checked)}/>Compare prediction models automatically using development-data CV</label>}
-        <div><label className="label" htmlFor="experiment-method">Learning method</label><select id="experiment-method" className="input" value={form.trainingMethod} onChange={(event) => { const method=event.target.value as ExperimentForm['trainingMethod']; setForm((current) => ({...current,trainingMethod:method,partitionType:method==='centralized'?'none':current.partitionType==='none'?'iid':current.partitionType,differentialPrivacy:method==='fedavg'?current.differentialPrivacy:false})); }}><option value="fedavg">Federated averaging — hospitals share parameter updates</option><option value="centralized">Centralized baseline — pooled training data</option><option value="local_only">Local only — each hospital learns independently</option></select></div>
+        <div><label className="label" htmlFor="experiment-method">Learning method</label><select id="experiment-method" className="input" value={form.trainingMethod} onChange={(event) => { const method=event.target.value as ExperimentForm['trainingMethod']; setForm((current) => ({...current,trainingMethod:method,partitionType:method==='centralized'?'none':current.partitionType==='none'?'iid':current.partitionType,differentialPrivacy:method==='fedavg'?current.differentialPrivacy:false})); }}><option value="fedavg">Federated — hospitals share parameter updates (FedAvg or FedProx)</option><option value="centralized">Centralized baseline — pooled training data</option><option value="local_only">Local only — each hospital learns independently</option></select></div>
         {!isCentralized && !separateHospitals && <div className="grid grid-cols-1 sm:grid-cols-3 gap-5"><div><label className="label" htmlFor="experiment-partition">Hospital distribution</label><select id="experiment-partition" className="input" value={form.partitionType} onChange={(event) => set('partitionType',event.target.value as ExperimentForm['partitionType'])}><option value="iid">IID — similar distributions</option><option value="non_iid">Non-IID — different class distributions</option></select></div><NumberField label="Hospitals" value={form.numClients} min={2} max={20} onChange={(value) => set('numClients',value)}/><NumberField label="Communication rounds" value={form.numRounds} min={1} max={100} onChange={(value) => set('numRounds',value)}/></div>}
         {separateHospitals && <NumberField label="Communication rounds" value={form.numRounds} min={1} max={100} onChange={value => set('numRounds',value)}/>}
+        {!isCentralized && !separateHospitals && form.partitionType==='non_iid' && <NumberField label="Heterogeneity (Dirichlet α)" value={form.dirichletAlpha} min={0.01} max={100} step="any" onChange={value => set('dirichletAlpha',value)} hint="Smaller values give hospitals more different class mixes. 0.5 is the standard setting; 0.1 is strong skew."/>}
+        {form.trainingMethod==='fedavg' && <fieldset className="border-t border-[var(--color-border)] pt-5 space-y-5" disabled={form.differentialPrivacy}><legend className="sr-only">Federated algorithm and shared model</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div><label className="label" htmlFor="experiment-algorithm">Federated algorithm</label><select id="experiment-algorithm" className="input" value={form.algorithm} onChange={event => set('algorithm',event.target.value as ExperimentForm['algorithm'])}><option value="fedavg">FedAvg — average the hospital updates</option><option value="fedprox">FedProx — also keep each hospital close to the shared model</option></select></div>
+            {form.algorithm==='fedprox' && <NumberField label="Proximal strength (μ)" value={form.proximalMu} min={0.001} max={10} step="any" onChange={value => set('proximalMu',value)} hint="Larger values hold local training closer to the shared model. Useful when hospitals differ."/>}
+            <div><label className="label" htmlFor="experiment-family">Shared model</label><select id="experiment-family" className="input" value={form.modelFamily} onChange={event => set('modelFamily',event.target.value as ExperimentForm['modelFamily'])}><option value="logistic">Logistic regression — 9 parameters</option><option value="mlp">Neural network — one hidden layer</option></select></div>
+            {form.modelFamily==='mlp' && <NumberField label="Hidden units" value={form.hiddenUnits} min={2} max={64} onChange={value => set('hiddenUnits',value)} hint="Hospitals exchange every network parameter each round, so larger networks cost more communication."/>}
+          </div>
+          <label className="flex gap-3 items-start text-sm"><input type="checkbox" checked={form.tuneThreshold} onChange={event => set('tuneThreshold',event.target.checked)} className="mt-1"/><span>Choose the decision cutoff on validation records<span className="block text-xs text-[var(--color-text-muted)] mt-1">Picks the cutoff with the best validation F1 after training. Test records are scored once, afterwards.</span></span></label>
+          {form.differentialPrivacy && <p className="text-xs text-[var(--color-text-muted)]">These options are unavailable while the noise mechanism is enabled.</p>}
+        </fieldset>}
         <label className="flex gap-3 items-start text-sm"><input type="checkbox" disabled={form.optimizeModel} checked={form.balanceClasses} onChange={(event) => set('balanceClasses',event.target.checked)} className="mt-1"/><span>Balance the training classes<span className="block text-xs text-[var(--color-text-muted)] mt-1">Give the minority class more weight. This may improve recall while changing precision.</span></span></label>
         <details className="border-t border-[var(--color-border)] pt-5"><summary className="text-sm font-medium cursor-pointer">Reproducibility and advanced settings</summary><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"><NumberField label="Random seed" value={form.randomSeed} min={0} max={999999} onChange={(value)=>set('randomSeed',value)}/><NumberField label="Final test fraction" value={form.testSize} min={0.1} max={0.4} step={0.05} onChange={(value)=>set('testSize',value)} hint="20% of the remaining pool is reserved for validation."/>{!isCentralized && <><NumberField label="Local epochs" value={form.localEpochs} min={1} max={50} onChange={(value)=>set('localEpochs',value)}/><NumberField label="Learning rate" value={form.learningRate} min={0.001} max={1} step={0.001} onChange={(value)=>set('learningRate',value)}/><NumberField label="Batch size" value={form.batchSize} min={8} max={256} onChange={(value)=>set('batchSize',value)}/></>}</div></details>
         {form.trainingMethod==='fedavg' && <details className="border-t border-[var(--color-border)] pt-5"><summary className="text-sm font-medium cursor-pointer">Optional update clipping and noise</summary><label className="flex gap-3 text-sm items-center mt-5"><input type="checkbox" checked={form.differentialPrivacy} onChange={(event)=>set('differentialPrivacy',event.target.checked)}/>Enable the educational Gaussian-noise mechanism</label>{form.differentialPrivacy && <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-5"><NumberField label="Epsilon per round" value={form.dpEpsilon} min={0.05} max={100} step={0.05} onChange={(value)=>set('dpEpsilon',value)}/><NumberField label="Delta per round" value={form.dpDelta} min={1e-10} max={0.01} step="any" onChange={(value)=>set('dpDelta',value)}/><NumberField label="Clip norm" value={form.dpClipNorm} min={0.01} max={100} step={0.01} onChange={(value)=>set('dpClipNorm',value)}/></div>}<p className="text-xs text-[var(--color-text-muted)] mt-4">Seeded noise explores the utility trade-off. It is not a certified differential privacy guarantee.</p></details>}

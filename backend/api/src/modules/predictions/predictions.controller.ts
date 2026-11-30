@@ -10,6 +10,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CreatePredictionDto } from './dto/prediction.dto';
 import { Request } from 'express';
 import { ClinicalPredictionDto } from './dto/clinical-prediction.dto';
+import { ComparePredictionsDto } from './dto/compare-predictions.dto';
 
 @ApiTags('Predictions')
 @Controller('predictions')
@@ -27,6 +28,12 @@ export class PredictionsController {
   @Post('clinical')
   async createClinical(@Body() dto: ClinicalPredictionDto, @Req() req: Request) {
     return this.predictionsService.createClinical(dto, (req.user as any).id);
+  }
+
+  @Post('compare')
+  @ApiOperation({ summary: 'Compare 2-4 released models on the same validated measurements' })
+  async compare(@Body() dto: ComparePredictionsDto, @Req() req: Request) {
+    return this.predictionsService.compare(dto, (req.user as any).id);
   }
 
   @Post('batch')

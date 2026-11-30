@@ -9,6 +9,13 @@ import type { Federation, FederationCreated } from '@/features/federation/types'
 import type { BatchResult } from '@/features/batch/types';
 const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
 
+export interface AssessmentModel {
+  modelId: string; modelVersion: string; trainingMethod: string; modelType?: string; isDefault: boolean;
+  inputProfile: string; featureColumns: string[];
+  decisionThreshold?: number | null; evaluationProtocol?: string | null; datasetFingerprint?: string | null;
+  metrics: { accuracy: number | null; precision: number | null; recall: number | null; f1_score: number | null; roc_auc: number | null; testSamples: number | null };
+}
+
 interface RequestOptions {
   method?: string;
   body?: any;
@@ -115,8 +122,14 @@ class ApiClient {
     return this.request<any>(clinical ? '/predictions/clinical' : '/predictions', { method: 'POST', body: data });
   }
 
+  async comparePredictions(features: Record<string,string|number>, modelIds: string[], inputProfile: string) {
+    return this.request<{ comparisonId: string; createdAt: string; inputFeatures: Record<string,string|number>; agreement: boolean | null;
+      results: { model: AssessmentModel; result?: import('./assessment-report').ReportEstimate; error?: string }[] }>('/predictions/compare', { method: 'POST', body: { features, modelIds, inputProfile } });
+  }
+
+  /** The default model plus every released model a person may choose (`models`, default first). */
   async getAssessmentModel() {
-    return this.request<{ modelId: string; modelVersion: string; inputProfile: string; featureColumns: string[] }>('/predictions/model-info');
+    return this.request<AssessmentModel & { models: AssessmentModel[] }>('/predictions/model-info');
   }
 
   async getPredictions(page = 1, limit = 20) {
@@ -187,6 +200,14 @@ class ApiClient {
 
   async activateModel(id: string, reason: string) {
     return this.request<any>(`/models/${id}/activate`, { method: 'POST', body: { reason } });
+  }
+
+  async releaseModel(id: string, released: boolean, reason: string) {
+    return this.request<any>(`/models/${id}/release`, { method: 'POST', body: { released, reason } });
+  }
+
+  async syncModels() {
+    return this.request<{ synced: number; total?: number; error?: string }>('/models/sync', { method: 'POST' });
   }
 
   // ---- Admin ----

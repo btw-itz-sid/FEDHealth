@@ -9,6 +9,8 @@ import Icon from '@/components/ui/Icon';
 import { PIMA_FEATURE_FIELDS } from '@/lib/pima';
 import { CLINICAL_FEATURE_FIELDS } from '@/lib/clinical';
 import { modelMethodLabel, riskColor } from '@/lib/format';
+import ReportDownloads from '@/components/ReportDownloads';
+import { makeResearchReport, measurementKey, type ReportEstimate } from '@/lib/assessment-report';
 
 const PAGE_SIZE = 10;
 
@@ -19,6 +21,8 @@ export default function HistoryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string[]>([]);
+  useEffect(() => { setSelected([]); }, [page]);
 
   useEffect(() => {
     setLoading(true);
@@ -40,12 +44,16 @@ export default function HistoryPage() {
   }, []);
 
   const items = data?.items || [];
+  const compared: ReportEstimate[] = items.filter((item: ReportEstimate) => selected.includes(item.id!));
+  const sameMeasurements = compared.length >= 2 && compared.every(row => measurementKey(row.inputFeatures??{}) === measurementKey(compared[0].inputFeatures??{}));
+  const historyReport = (rows: ReportEstimate[]) => makeResearchReport(rows[0].inputFeatures??{},rows[0].inputFeatures?.HbA1c_level!=null?'clinical-demographic-v1':'pima-v1',rows.map(result=>({model:{modelId:result.modelId,modelVersion:result.modelVersion,trainingMethod:result.trainingMethod,modelType:result.modelType??undefined},result})),rows.every(row=>row.comparisonId&&row.comparisonId===rows[0].comparisonId)?rows[0].comparisonId:null);
 
   return (
     <div>
       <PageHeader eyebrow="Assessments / Your records" title="Assessment history" description="Every estimate, with the measurements and model version behind it. Only your account can access these records." actions={<Link to="/assess" className="btn-primary"><Icon name="plus" size={16}/>New assessment</Link>} />
 
       {error && <div className="mb-4 p-3 rounded-lg bg-red-50 text-sm text-red-700">{error}</div>}
+      {!!items.length&&<section className="card mb-6"><h2 className="text-lg font-medium">Compare saved assessments</h2><p className="text-sm text-[var(--color-text-secondary)] mt-3">Select 2–4 records with identical measurements to compare saved model versions. Different measurements cannot form a same-input comparison. Selection applies to this page only.</p>{selected.length>0&&<button className="section-link text-sm mt-3" onClick={()=>setSelected([])}>Clear selection ({selected.length})</button>}{compared.length>=2&&!sameMeasurements&&<p className="form-feedback mt-4" role="alert">The selected measurements differ. Choose records created from the same inputs.</p>}{sameMeasurements&&<><div className="overflow-x-auto mt-5"><table className="w-full text-sm text-left"><thead><tr>{['Saved model version','Estimate','Predicted label','Cutoff'].map(label=><th className="p-3 border-b font-medium" key={label}>{label}</th>)}</tr></thead><tbody>{compared.map(row=><tr key={row.id}><td className="p-3 border-b font-mono text-xs">{row.modelVersion}</td><td className="p-3 border-b">{(row.probability*100).toFixed(2)}%</td><td className="p-3 border-b">{row.prediction===1?'Positive research label':'Negative research label'}</td><td className="p-3 border-b">{row.decisionThreshold??'Not recorded / default'}</td></tr>)}</tbody></table></div><div className="mt-5"><ReportDownloads report={historyReport(compared)} name="fedhealth-saved-comparison"/></div></>}</section>}
 
       {trend.length > 1 && (
         <div className="card mb-6">
@@ -106,6 +114,7 @@ export default function HistoryPage() {
                         <td className="py-3 px-2">{p.inputFeatures?.BMI ?? p.inputFeatures?.bmi}</td>
                         <td className="py-3 px-2 text-xs">{modelMethodLabel(p.trainingMethod)}</td>
                         <td className="py-3 px-2 text-right">
+                          <label className="inline-flex items-center gap-2 mr-4"><input type="checkbox" aria-label={`Compare assessment ${p.id}`} checked={selected.includes(p.id)} disabled={!selected.includes(p.id)&&selected.length>=4} onChange={event=>setSelected(event.target.checked?[...selected,p.id]:selected.filter(id=>id!==p.id))}/><span className="text-xs">Compare</span></label>
                           <button
                             onClick={() => setExpanded(expanded === p.id ? null : p.id)}
                             className="text-xs text-[var(--color-primary-600)] hover:underline"
@@ -128,6 +137,7 @@ export default function HistoryPage() {
                             <p className="mt-2 text-[10px] text-[var(--color-text-muted)] font-mono">
                               Model version {p.modelVersion}
                             </p>
+                            <div className="mt-4"><ReportDownloads report={historyReport([p])} name="fedhealth-saved-assessment"/></div>
                           </td>
                         </tr>
                       )}

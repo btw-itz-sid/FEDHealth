@@ -50,7 +50,12 @@ class FederatedTrainRequest(BaseModel):
         None,
         description="Dataset filename in data/uploads or data/. Defaults to diabetes.csv",
     )
-    training_method: Literal["fedavg", "local_only"] = "fedavg"
+    training_method: Literal["fedavg", "fedprox", "local_only"] = "fedavg"
+    proximal_mu: float = Field(0.0, ge=0, le=10, description="FedProx proximal coefficient; 0 for FedAvg")
+    model_family: Literal["logistic", "mlp"] = Field("logistic", description="Logistic regression or a one-hidden-layer network")
+    hidden_units: int = Field(16, ge=2, le=64)
+    dirichlet_alpha: float = Field(0.5, ge=0.01, le=100, description="Label-skew strength for non-IID partitions; smaller is more skewed")
+    tune_threshold: bool = Field(False, description="Choose the decision cutoff on validation records by F1")
     partition_type: Literal["iid", "non_iid"] = "iid"
     num_clients: int = Field(5, ge=2, le=20)
     num_rounds: int = Field(10, ge=1, le=100)
@@ -116,6 +121,7 @@ class ClinicalPredictionRequest(BaseModel):
 
 
 class PredictionResponse(BaseModel):
+    decision_threshold: Optional[float] = None
     prediction: int
     probability: float
     risk_level: str

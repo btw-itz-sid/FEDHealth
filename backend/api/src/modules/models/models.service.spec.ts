@@ -63,5 +63,44 @@ describe('Model activation artifact checks', () => {
     expect(update).toHaveBeenCalledTimes(2);
     expect(log).toHaveBeenCalledWith(expect.objectContaining({ metadata: expect.objectContaining({ previousModelId: 'previous_model', reason: 'Reviewed held-out evaluation and model provenance' }) }));
     expect(log).toHaveBeenCalledWith(expect.objectContaining({ resourceId: model.id, userId: 'admin' }));
+    expect(update).toHaveBeenLastCalledWith(expect.anything(), { id: model.id }, { isActive: true, isReleased: true });
+  });
+
+  it('releases a reviewed model as an assessment choice without changing the default', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true, json: async () => ({ models: [{ model_id: model.modelId }] }),
+    } as Response);
+    const result = await service.setReleased(model.id, 'admin', true, 'Reviewed held-out evaluation and model provenance');
+    expect(result.isReleased).toBe(true);
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(update).toHaveBeenCalledWith(expect.anything(), { id: model.id }, { isReleased: true });
+    expect(log).toHaveBeenCalledWith(expect.objectContaining({ userId: 'admin', metadata: expect.objectContaining({ event: 'model_released' }) }));
+  });
+
+  it('does not release a model whose files are missing, or without a review reason', async () => {
+    const fetch = jest.spyOn(global, 'fetch').mockResolvedValue({ ok: true, json: async () => ({ models: [] }) } as Response);
+    await expect(service.setReleased(model.id, 'admin', true, 'Reviewed held-out evaluation and model provenance')).rejects.toThrow(BadRequestException);
+    fetch.mockClear();
+    await expect(service.setReleased(model.id, 'admin', true, 'short')).rejects.toThrow('review reason');
+    await expect(service.setReleased(model.id, 'admin', 'yes' as any, 'Reviewed held-out evaluation and model provenance')).rejects.toThrow('Choose whether');
+    expect(fetch).not.toHaveBeenCalled();
+    expect(transaction).not.toHaveBeenCalled();
+  });
+
+  it('keeps the default model released: it cannot be withdrawn', async () => {
+    service = new ModelsService(
+      { findOne: jest.fn().mockResolvedValue({ ...model, isActive: true, isReleased: true }) } as any,
+      { transaction } as any, new ConfigService(), { log } as any,
+    );
+    await expect(service.setReleased(model.id, 'admin', false, 'Withdrawn after reviewing newer evaluation results')).rejects.toThrow('cannot be withdrawn');
+    expect(transaction).not.toHaveBeenCalled();
+  });
+
+  it('withdraws a released model without contacting the ML service', async () => {
+    const fetch = jest.spyOn(global, 'fetch');
+    const result = await service.setReleased(model.id, 'admin', false, 'Withdrawn after reviewing newer evaluation results');
+    expect(result.isReleased).toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith(expect.objectContaining({ metadata: expect.objectContaining({ event: 'model_withdrawn' }) }));
   });
 });

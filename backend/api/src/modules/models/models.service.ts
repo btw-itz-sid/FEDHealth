@@ -126,9 +126,62 @@ export class ModelsService implements OnModuleInit {
     if (model.status !== ModelStatus.READY) {
       throw new BadRequestException(`Cannot activate a model with status '${model.status}'`);
     }
+    await this.assertArtifacts(model);
 
+    await this.dataSource.transaction(async (manager) => {
+      // Serialize releases across API replicas. The unique active-model index
+      // remains a second constraint; a failed transaction preserves the old model.
+      await manager.query('SELECT pg_advisory_xact_lock(7854401)');
+      const previous = await manager.findOne(MlModel, { where: { isActive: true } });
+      await manager.update(MlModel, { isActive: true }, { isActive: false });
+      // The previous default stays released, so people can still choose it.
+      await manager.update(MlModel, { id }, { isActive: true, isReleased: true });
+      await manager.save(AuditLog, {
+        action: AuditAction.ADMIN_ACTION, userId, resourceType: 'model', resourceId: id,
+        metadata: { event: 'model_activated', modelId: model.modelId,
+          previousModelId: previous?.modelId ?? null, reason: reason.trim() },
+      });
+    });
+
+    return { ...model, isActive: true, isReleased: true };
+  }
+
+  /** Offer a reviewed model as a choice on the assessment form, or withdraw it. The default model is unchanged. */
+  async setReleased(id: string, userId: string, released: boolean, reason: string) {
+    if (typeof released !== 'boolean') throw new BadRequestException('Choose whether the model is released');
+    if (typeof reason !== 'string' || reason.trim().length < 10 || reason.trim().length > 1000) {
+      throw new BadRequestException('Record a model review reason between 10 and 1000 characters');
+    }
+    const model = await this.findOne(id);
+    if (model.status !== ModelStatus.READY) {
+      throw new BadRequestException(`Cannot release a model with status '${model.status}'`);
+    }
+    if (!released && model.isActive) {
+      throw new BadRequestException('The default model cannot be withdrawn. Activate another model first.');
+    }
+    if (released) await this.assertArtifacts(model);
+    await this.dataSource.transaction(async (manager) => {
+      await manager.update(MlModel, { id }, { isReleased: released });
+      await manager.save(AuditLog, {
+        action: AuditAction.ADMIN_ACTION, userId, resourceType: 'model', resourceId: id,
+        metadata: { event: released ? 'model_released' : 'model_withdrawn', modelId: model.modelId, reason: reason.trim() },
+      });
+    });
+    return { ...model, isReleased: released };
+  }
+
+  /** Models people may choose for an assessment: the default first, then other released models. */
+  async findReleased() {
+    return this.modelRepository.find({
+      where: [{ isActive: true, status: ModelStatus.READY }, { isReleased: true, status: ModelStatus.READY }],
+      order: { isActive: 'DESC', createdAt: 'DESC' },
+      take: 50,
+    });
+  }
+
+  private async assertArtifacts(model: MlModel) {
     // Database history can outlive the ML filesystem (for example after a move
-    // or redeployment). Verify the actual artifacts before changing the active model.
+    // or redeployment). Verify the actual artifacts before a model can serve assessments.
     let available: { models: { model_id: string }[] };
     try {
       const response = await fetch(`${this.mlServiceUrl}/api/v1/ml/models`, {
@@ -143,22 +196,6 @@ export class ModelsService implements OnModuleInit {
     if (!available.models.some((candidate) => candidate.model_id === model.modelId)) {
       throw new BadRequestException('Model files are missing on the ML service. Train a new experiment before activating this model.');
     }
-
-    await this.dataSource.transaction(async (manager) => {
-      // Serialize releases across API replicas. The unique active-model index
-      // remains a second constraint; a failed transaction preserves the old model.
-      await manager.query('SELECT pg_advisory_xact_lock(7854401)');
-      const previous = await manager.findOne(MlModel, { where: { isActive: true } });
-      await manager.update(MlModel, { isActive: true }, { isActive: false });
-      await manager.update(MlModel, { id }, { isActive: true });
-      await manager.save(AuditLog, {
-        action: AuditAction.ADMIN_ACTION, userId, resourceType: 'model', resourceId: id,
-        metadata: { event: 'model_activated', modelId: model.modelId,
-          previousModelId: previous?.modelId ?? null, reason: reason.trim() },
-      });
-    });
-
-    return { ...model, isActive: true };
   }
 
   async getActive() {

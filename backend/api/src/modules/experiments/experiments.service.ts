@@ -100,6 +100,23 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
       throw new BadRequestException('Automatic tuning requires IID FedAvg without added noise');
     }
 
+    // FedProx and the federated network are variants of the federated method. They are stored
+    // in the experiment's configuration snapshot and checked again by the ML service.
+    const fedProx = (dto.proximalMu ?? 0) > 0;
+    const network = dto.modelFamily === 'mlp';
+    if ((fedProx || network || dto.tuneThreshold) && dto.trainingMethod !== TrainingMethod.FEDAVG) {
+      throw new BadRequestException('FedProx, the federated network and cutoff selection require federated training');
+    }
+    if ((fedProx || network || dto.tuneThreshold) && (dto.differentialPrivacy || dto.optimizeModel)) {
+      throw new BadRequestException('FedProx, the federated network and cutoff selection cannot be combined with added noise or automatic tuning');
+    }
+    if (dto.hiddenUnits !== undefined && !network) {
+      throw new BadRequestException('Hidden units apply only to the federated network');
+    }
+    if (dto.dirichletAlpha !== undefined && partitionType !== PartitionType.NON_IID) {
+      throw new BadRequestException('The Dirichlet concentration applies only to Non-IID partitions');
+    }
+
     const dpConfig = dto.differentialPrivacy ? { ...DP_DEFAULTS, ...dto.dpConfig } : undefined;
 
     const experiment = this.experimentRepository.create({
@@ -183,12 +200,19 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     }
 
     const dp = experiment.dpConfig || DP_DEFAULTS;
+    const snapshot = experiment.configSnapshot ?? {};
+    const proximalMu = experiment.trainingMethod === TrainingMethod.FEDAVG ? Number(snapshot.proximalMu) || 0 : 0;
     return {
       endpoint: '/api/v1/ml/train/federated',
       body: {
         ...common,
         ...(hospitalSources ? { hospital_dataset_paths: hospitalSources.map(s => s.path), hospital_names: hospitalSources.map(s => s.name) } : {}),
-        training_method: experiment.trainingMethod,
+        training_method: proximalMu > 0 ? 'fedprox' : experiment.trainingMethod,
+        proximal_mu: proximalMu,
+        model_family: snapshot.modelFamily === 'mlp' ? 'mlp' : 'logistic',
+        ...(snapshot.hiddenUnits !== undefined ? { hidden_units: snapshot.hiddenUnits } : {}),
+        ...(snapshot.dirichletAlpha !== undefined ? { dirichlet_alpha: snapshot.dirichletAlpha } : {}),
+        tune_threshold: Boolean(snapshot.tuneThreshold),
         partition_type: experiment.partitionType,
         num_clients: experiment.numClients,
         num_rounds: experiment.numRounds,
