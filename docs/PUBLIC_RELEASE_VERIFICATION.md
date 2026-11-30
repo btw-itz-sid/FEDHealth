@@ -2,6 +2,28 @@
 
 The existing free Render service is live at **https://fedhealth-demo.onrender.com**. This is a public-data research demo, with no established clinical validity. It is not an always-on clinical production service.
 
+## Latest assessment release — 30 November, evening verification
+
+- Serving application source: `a4df431bd988b520e0cfcac0407f9bd3d5e811dd`. Render deployment `dep-dc6mbth7lnhs73fjq7g0` reports **Deploy succeeded | Live**, with a 1m 9s deployment duration. The Free plan and existing service were retained.
+- [Full staging workflow](https://github.com/btw-itz-sid/FEDHealth/actions/runs/46414261827) passed for that source. API/frontend builds and all 29 isolated HTTP tests passed, including authenticated personal CSV access and denial of restricted research operations.
+- The two additive `ReleasedModels` and `AssessmentReports` migrations were applied to the existing staging database. An encrypted local pre-change recovery snapshot was retained under ignored `tmp/`; keys and contents were not committed.
+- Four reviewed, distinct public-PIMA pipelines were persisted in database artifact storage and released: `fedavg_20261130_084325_bb34ac`, `fedprox_20261130_084326_427f16`, `fedavg_nn_20261130_084329_c37692`, and `centralized_20261130_112935_4b396f`. The existing clinical default `network_fedavg_4ac6f170ac444cec82b1f56d2098a923` was preserved.
+- After a cold start, public readiness and assessment readiness both returned 200/ready; anonymous prediction-history access returned 401. The initial 20-second readiness request timed out while the free service was waking up. A later request passed; no latency guarantee is established.
+- The public signed-in comparison, downloads and CSV workflow remain **pending manual acceptance** for this release. Browser verification was interrupted, then the user could not sign in during the follow-up. Deployment/readiness and local checks must not be presented as completed signed-in public acceptance.
+- Current local behavior, report provenance, algorithm limitations and personal-account permissions are documented in [USER_MODEL_COMPARISON.md](USER_MODEL_COMPARISON.md). Earlier acceptance evidence below belongs to the historical source and model explicitly listed there.
+- Follow-up local browser rehearsal passed after restarting the stopped development API/ML worker and Vite frontend. All four PIMA models answered the same fictional measurements: centralized LR 94.4458%, federated NN 91.1467%, FedProx LR 83.6427%, FedAvg LR 85.4835%. The chart rendered these actual estimates on a shared 0-100% scale. The downloaded comparison JSON preserved eight inputs, four versions, four successful records and no account identifier.
+- A fresh, ignored two-record fictional CSV returned 85.4835% and 7.3585%, and its prediction CSV downloaded correctly. A separate fresh ZIP with one record in each of `Group-A.csv` and `Group-B.csv` returned two groups, one predicted positive and one negative. Neither fixture supplied labels, so accuracy/recall/F1 correctly remained unavailable. Delivered user mock CSV/ZIP packs were not uploaded. These checks used the existing local administrator session; normal personal-account access is covered by the isolated HTTP tests, not by a newly signed-in public personal account.
+
+### Final presentation sequence
+
+1. Before the meeting, open the public app, allow its free instance to wake, sign in, and confirm New assessment loads. Keep the account signed in. For localhost rehearsal, start `scripts/start-backend.ps1` and `npm run dev` in `frontend/`; both processes must remain running. Local persistence still uses Neon and needs internet.
+2. Explain the hospital-training flow first. **Hospital federation** uses four independent client processes with local CSVs and a common model architecture. Each sends parameter updates and sample counts; FedAvg computes the sample-weighted global update. Show round progress, participant counts and the numerical aggregation inspector. Four demo CSVs are simulated partitions, not real hospital sources.
+3. If uploading four CSVs through **Training simulations**, explicitly call it a central simulation. A browser upload sends records to the application server; it does not demonstrate hospital-local data retention.
+4. Open **New assessment**, select a PIMA model, enter matching measurements, then compare the four PIMA alternatives. The clinical model has a different schema/population and cannot join that comparison. Chart bars are individual estimates, not accuracy scores; different algorithms are not being FedAvg-averaged together.
+5. Export a result or comparison as CSV/JSON, or open its printable report and use Print / Save as PDF. Show saved model versions in My history.
+6. Open **CSV assessments**, choose the matching released model, then upload a CSV or CSV-only ZIP. Optional known labels enable metrics; without labels, show predictions only. These records are processed centrally without retraining, and are not added to personal history. Keep the prepared mock packs local until the presenter chooses them.
+7. Keep a previously completed federation and downloaded report available if the venue network is unreliable. A completed run is recorded evidence, not a newly executed live training session.
+
 ## Release and recovery point
 
 - Application commit: `1f904df003ad03137d19eaf7d1d8f8d1033899fe`, merging reviewed PRs [#1](https://github.com/btw-itz-sid/FEDHealth/pull/1) and [#2](https://github.com/btw-itz-sid/FEDHealth/pull/2). Its file tree exactly matches the CI-tested branch head `ec72105ce9dc63ca859b2397e0dc94513c40f850`.
