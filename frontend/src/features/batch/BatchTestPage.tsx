@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '@/components/ui/PageHeader';
 import api from '@/lib/api';
-import { downloadFile } from '@/lib/format';
+import { downloadFile, modelLabel } from '@/lib/format';
 import type { BatchResult } from './types';
 
 type ModelInfo = Awaited<ReturnType<typeof api.getAssessmentModel>>;
 const pct = (v: number | null | undefined) => v == null ? '—' : `${(v * 100).toFixed(2)}%`;
 
 export default function BatchTestPage() {
-  const [model, setModel] = useState<ModelInfo | null>(null);
+  const [info, setModel] = useState<ModelInfo | null>(null);
+  const [selectedId, setSelectedId] = useState('');
+  const choices = info ? (info.models?.length ? info.models : [info]) : [];
+  const model = choices.find(item => item.modelId === selectedId) ?? choices[0] ?? null;
   const [error, setError] = useState('');
   const [mode, setMode] = useState<'csv' | 'zip'>('csv');
   const [file, setFile] = useState<File | null>(null);
@@ -42,8 +45,8 @@ export default function BatchTestPage() {
     <PageHeader eyebrow="Research / Model testing" title="Test a saved model" description="Test one CSV or compare CSV groups against the current approved model. This runs predictions without training or changing the model." actions={<Link className="btn-secondary" to="/experiments">Train a new model</Link>} />
     {error && <div className="form-feedback" role="alert">{error}</div>}
     <section className="card mb-6">
-      <h2 className="text-lg font-medium">1. Check the active input profile</h2>
-      {loading ? <p role="status" className="mt-4">Loading active model…</p> : model ? <><p className="text-sm mt-3">{clinical ? 'Clinical & demographic measurements' : 'PIMA measurements'} · <span className="font-mono break-all">{model.modelVersion}</span></p><p className="text-sm mt-3 text-[var(--color-text-secondary)]">Required columns: {model.featureColumns.join(', ')}. Add <strong>{clinical ? 'diabetes' : 'Outcome'}</strong> with known 0/1 labels to calculate accuracy, recall and F1. Without labels, you receive predictions only.</p><button className="section-link text-sm mt-3" onClick={() => downloadFile(`fedhealth-${clinical ? 'clinical' : 'pima'}-batch-template.csv`, [...model.featureColumns, clinical ? 'diabetes' : 'Outcome'].join(',') + '\n', 'text/csv')}>Download CSV column template</button></> : <p className="mt-3">No active model is available. Check the model registry before testing.</p>}
+      <h2 className="text-lg font-medium">1. Choose the model and check its input profile</h2>
+      {loading ? <p role="status" className="mt-4">Loading released models…</p> : model ? <><label className="label mt-4" htmlFor="batch-model">Model to test</label><select id="batch-model" className="input" value={model.modelId} disabled={busy} onChange={event => { setSelectedId(event.target.value); setResult(null); setError(''); }}>{choices.map(item => <option key={item.modelId} value={item.modelId}>{modelLabel(item)} — {item.inputProfile === 'clinical-demographic-v1' ? 'Clinical & demographic' : 'PIMA'} columns{item.isDefault ? ' (default)' : ''}</option>)}</select><p className="text-sm mt-3">{clinical ? 'Clinical & demographic measurements' : 'PIMA measurements'} · <span className="font-mono break-all">{model.modelVersion}</span></p><p className="text-sm mt-3 text-[var(--color-text-secondary)]">Required columns: {model.featureColumns.join(', ')}. Add <strong>{clinical ? 'diabetes' : 'Outcome'}</strong> with known 0/1 labels to calculate accuracy, recall and F1. Without labels, you receive predictions only.</p><button className="section-link text-sm mt-3" onClick={() => downloadFile(`fedhealth-${clinical ? 'clinical' : 'pima'}-batch-template.csv`, [...model.featureColumns, clinical ? 'diabetes' : 'Outcome'].join(',') + '\n', 'text/csv')}>Download CSV column template</button></> : <p className="mt-3">No active model is available. Check the model registry before testing.</p>}
     </section>
     <section className="card mb-6">
       <h2 className="text-lg font-medium">2. Choose your test data</h2>

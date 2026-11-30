@@ -18,7 +18,7 @@ class ClientUpdate:
 
 def aggregate_updates(
     global_parameters: np.ndarray, updates: list[ClientUpdate], parameter_order: list[str],
-    *, round_number: int, noisy: bool = False,
+    *, round_number: int, noisy: bool = False, initialization: str | None = None,
 ) -> tuple[np.ndarray, dict]:
     """Return theta(t+1) = theta(t) + sum(n_k / N * delta_k), plus its trace."""
     if not updates:
@@ -53,7 +53,7 @@ def aggregate_updates(
         "round_number": round_number,
         "algorithm": "sample_weighted_fedavg",
         "parameter_order": parameter_order,
-        "initialization": "zeros" if round_number == 1 else "previous_global_model",
+        "initialization": (initialization or "zeros") if round_number == 1 else "previous_global_model",
         "global_before": global_parameters.tolist(),
         "client_updates": payloads,
         "weighted_delta": weighted_delta.tolist(),

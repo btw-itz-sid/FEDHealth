@@ -12,18 +12,22 @@ export function methodLabel(exp: {
   differentialPrivacy?: boolean;
   balanceClasses?: boolean;
   dpConfig?: { epsilon?: number } | null;
-  configSnapshot?: { hospitalDatasetIds?: string[] } | null;
+  configSnapshot?: { hospitalDatasetIds?: string[]; proximalMu?: number; modelFamily?: string; dirichletAlpha?: number } | null;
 }): string {
+  const snapshot = exp.configSnapshot;
+  const fedProx = exp.trainingMethod === 'fedavg' && (snapshot?.proximalMu ?? 0) > 0;
   const method =
-    exp.trainingMethod === 'fedavg' ? 'FedAvg'
+    fedProx ? `FedProx μ=${snapshot!.proximalMu}`
+    : exp.trainingMethod === 'fedavg' ? 'FedAvg'
     : exp.trainingMethod === 'local_only' ? 'Local only'
     : exp.trainingMethod === 'centralized' ? 'Centralized'
     : exp.trainingMethod || '—';
   const parts = [method];
-  if (exp.configSnapshot?.hospitalDatasetIds?.length === 4) {
+  if (snapshot?.modelFamily === 'mlp') parts.push('Network');
+  if (snapshot?.hospitalDatasetIds?.length === 4) {
     parts.push('4 hospital CSVs');
   } else if (exp.partitionType && exp.partitionType !== 'none') {
-    parts.push(exp.partitionType === 'non_iid' ? 'Non-IID' : 'IID');
+    parts.push(exp.partitionType === 'non_iid' ? `Non-IID${snapshot?.dirichletAlpha != null ? ` α=${snapshot.dirichletAlpha}` : ''}` : 'IID');
   }
   if (exp.differentialPrivacy) {
     parts.push(`DP ε=${exp.dpConfig?.epsilon ?? '?'}`);
@@ -37,11 +41,22 @@ export function methodLabel(exp: {
 export function modelMethodLabel(method?: string): string {
   switch (method) {
     case 'fedavg': return 'FedAvg';
+    case 'fedprox': return 'FedProx';
     case 'fedavg_dp': return 'FedAvg + DP';
     case 'local_only': return 'Local only';
     case 'centralized': return 'Centralized';
     default: return method || '—';
   }
+}
+
+/** Method and model family together, e.g. "FedProx · Logistic regression" or "FedAvg · Neural network". */
+export function modelLabel(model: { trainingMethod?: string; modelType?: string }): string {
+  const type = model.modelType ?? '';
+  const family =
+    type === 'federated_mlp' ? 'Neural network'
+    : /logistic/i.test(type) ? 'Logistic regression'
+    : type.replace(/Classifier$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+  return family ? `${modelMethodLabel(model.trainingMethod)} · ${family}` : modelMethodLabel(model.trainingMethod);
 }
 
 export function statusBadge(status?: string): string {

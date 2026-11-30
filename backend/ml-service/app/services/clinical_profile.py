@@ -73,7 +73,8 @@ class ClinicalEncoder(TransformerMixin, BaseEstimator):
         return np.column_stack([numeric, *categories, numeric[:, 4] ** 2, numeric[:, 5] ** 2, numeric[:, 4] * numeric[:, 5]])
 
 
-def local_delta(parameters, x, y, train, round_number, client_id, *, learning_rate=.05, balanced=True, local_epochs=5, batch_size=256):
+def local_delta(parameters, x, y, train, round_number, client_id, *, learning_rate=.05, balanced=True, local_epochs=5, batch_size=256, proximal_mu=0.):
+    """One client's clipped update. proximal_mu > 0 adds the FedProx term; 0 is the FedAvg protocol."""
     current = np.array(parameters, dtype=float)
     start = current.copy()
     local_x, local_y = x[train], y[train]
@@ -86,8 +87,11 @@ def local_delta(parameters, x, y, train, round_number, client_id, *, learning_ra
             batch = order[offset:offset + batch_size]
             probability = 1 / (1 + np.exp(-np.clip(local_x[batch] @ current[:-1] + current[-1], -35, 35)))
             error = (probability - local_y[batch]) * weights[batch]
+            pull = proximal_mu * (current - start) if proximal_mu else None
             current[:-1] -= learning_rate * ((local_x[batch].T @ error) / len(batch) + .0001 * current[:-1])
             current[-1] -= learning_rate * error.mean()
+            if pull is not None:
+                current -= learning_rate * pull
     delta = current - start
     norm = np.linalg.norm(delta)
     if norm > 5:

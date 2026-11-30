@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { makeResearchReport, printableReport, reportCsv, measurementKey } from '../src/lib/assessment-report.ts';
+
+const model={modelId:'released_lr',modelVersion:'v1',modelType:'logistic_regression',trainingMethod:'fedavg'};
+const result={...model,id:'own-record',createdAt:'2026-11-30T08:00:00Z',probability:.71,prediction:1,riskLevel:'High',decisionThreshold:.35,userId:'must-not-export'};
+const report=makeResearchReport({Glucose:120,BMI:28},'pima-v1',[{model,result},{model:{...model,modelId:'unavailable'},error:'No answer'}],'comparison-1');
+assert.equal(report.results[1].probability,null);
+assert.equal(report.results[0].decisionThreshold,.35);
+assert.ok(!JSON.stringify(report).includes('must-not-export'));
+assert.match(reportCsv(report),/model_version/);
+assert.match(reportCsv(report),/released_lr/);
+assert.match(reportCsv(report),/0.71/);
+assert.match(reportCsv(report),/0.35/);
+assert.match(printableReport(report),/71.00%/);
+assert.match(printableReport(report),/Save as PDF/);
+assert.match(printableReport(report),/not a clinical diagnosis/i);
+const hostile=makeResearchReport({gender:'<img src=x onerror=alert(1)>'},'clinical-demographic-v1',[{model:{...model,modelId:'=WEBSERVICE("example")'},error:'<script>alert(1)</script>'}]);
+assert.ok(!printableReport(hostile).includes('<script>'));
+assert.ok(!printableReport(hostile).includes('<img'));
+assert.ok(printableReport(hostile).includes('&lt;script&gt;'));
+assert.ok(reportCsv(hostile).includes("'=WEBSERVICE"));
+assert.equal(measurementKey({Age:35,BMI:24}),measurementKey({BMI:'24',Age:'35'}));
+assert.notEqual(measurementKey({Age:35}),measurementKey({Age:36}));
+assert.notEqual(measurementKey({Age:''}),measurementKey({Age:0}));
+console.log('Report checks passed: provenance, exact inputs, missing results, safe CSV/HTML, and same-input matching.');

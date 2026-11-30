@@ -77,14 +77,20 @@ def test_all_methods_share_the_exact_evaluation_split():
 
 
 def test_test_data_is_evaluated_only_after_all_rounds(monkeypatch):
-    actual_evaluate = federated_service.evaluate
+    actual_evaluate = federated_service.evaluate_probabilities
     calls = []
 
-    def recording_evaluate(w, b, X, y, **kwargs):
+    def recording_evaluate(proba, y, *args):
         calls.append(len(y))
-        return actual_evaluate(w, b, X, y, **kwargs)
+        return actual_evaluate(proba, y, *args)
 
-    monkeypatch.setattr(federated_service, "evaluate", recording_evaluate)
+    monkeypatch.setattr(federated_service, "evaluate_probabilities", recording_evaluate)
     federated_service.train_federated(make_valid_df(200), num_clients=3, num_rounds=3)
     # Validation (32) and training (128) each round, test (40) once at the end.
     assert calls == [32, 128, 32, 128, 32, 128, 40]
+    # The same holds for the network, FedProx and a validation-selected cutoff
+    # (one extra validation scoring at the chosen cutoff, after test).
+    calls.clear()
+    federated_service.train_federated(make_valid_df(200), num_clients=3, num_rounds=2, training_method="fedprox",
+        proximal_mu=0.1, model_family="mlp", hidden_units=4, tune_threshold=True)
+    assert calls == [32, 128, 32, 128, 40, 32]

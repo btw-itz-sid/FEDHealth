@@ -144,6 +144,11 @@ def train_federated_model(request: FederatedTrainRequest):
             optimize=request.optimize,
             experiment_id=request.experiment_id,
             experiment_name=request.experiment_name,
+            proximal_mu=request.proximal_mu,
+            model_family=request.model_family,
+            hidden_units=request.hidden_units,
+            dirichlet_alpha=request.dirichlet_alpha,
+            tune_threshold=request.tune_threshold,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))

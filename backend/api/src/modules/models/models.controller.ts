@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, Param, ParseUUIDPipe, Query, Req, UseGuards } from '@nestjs/common';
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { IsBoolean, IsString, MaxLength, MinLength } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { ResearchWorkspaceGuard } from '../../config/research-access';
 import { Request } from 'express';
@@ -13,6 +13,10 @@ import { ModelStatus } from './entities/ml-model.entity';
 class ApproveModelDto {
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
   @IsString() @MinLength(10) @MaxLength(1000) reason: string;
+}
+
+class ReleaseModelDto extends ApproveModelDto {
+  @IsBoolean() released: boolean;
 }
 
 @ApiTags('Models')
@@ -56,5 +60,12 @@ export class ModelsController {
   @ApiOperation({ summary: 'Make this model serve patient predictions' })
   async activate(@Param('id', ParseUUIDPipe) id: string, @Body() dto: ApproveModelDto, @Req() req: Request) {
     return this.modelsService.activate(id, (req.user as any).id, dto.reason);
+  }
+
+  @Post(':id/release')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Offer this model as a choice on the assessment form, or withdraw it' })
+  async release(@Param('id', ParseUUIDPipe) id: string, @Body() dto: ReleaseModelDto, @Req() req: Request) {
+    return this.modelsService.setReleased(id, (req.user as any).id, dto.released, dto.reason);
   }
 }

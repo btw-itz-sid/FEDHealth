@@ -28,6 +28,16 @@ export class Prediction {
   @Column()
   modelVersion: string;
 
+  @Column({ type: 'varchar', nullable: true })
+  modelType: string | null;
+
+  @Column({ type: 'float', nullable: true })
+  decisionThreshold: number | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  @Index()
+  comparisonId: string | null;
+
   @Column({ nullable: true })
   trainingMethod: string;
 

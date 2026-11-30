@@ -76,6 +76,10 @@ export class MlModel {
   @Column({ default: false })
   isActive: boolean;
 
+  // Reviewed and offered as a choice on the assessment form. The active model is the default.
+  @Column({ default: false })
+  isReleased: boolean;
+
   @CreateDateColumn()
   createdAt: Date;
 }

@@ -1,9 +1,10 @@
 """FedHealth ML Service — Federated Learning Service
 
-Simulated federated training of a logistic regression model on PIMA:
-- Client partitioning: IID (uniform) or non-IID (Dirichlet label skew)
+Simulated federated training on PIMA, with logistic regression or a small network:
+- Client partitioning: IID (uniform) or non-IID (Dirichlet label skew, configurable alpha)
 - Local training: mini-batch SGD starting from the current global weights
 - Aggregation: FedAvg (sample-weighted mean of client weights)
+- FedProx: the same aggregation with a proximal term in every client's objective
 - Optional differential privacy: per-client update clipping + Gaussian noise
 - Local-only baseline: every client trains alone, no aggregation
 - Optional class balancing: per-sample weights that up-weight the minority class
@@ -43,8 +44,9 @@ from .training_service import compute_dataset_fingerprint, compute_metrics, prep
 from .aggregation_service import ClientUpdate, aggregate_updates
 from .evaluation_service import EVALUATION_PROTOCOL, VALIDATION_FRACTION, EvaluationSplit, make_evaluation_split
 from .feature_service import SharedFeatureMap
-from .optimization_service import (select_configuration, OPTIMIZATION_PROTOCOL, OPTIMIZED_ROUNDS,
-    OPTIMIZED_EPOCHS, OPTIMIZED_LR, OPTIMIZED_BATCH)
+from .optimization_service import (select_configuration, select_decision_threshold, OPTIMIZATION_PROTOCOL,
+    OPTIMIZED_ROUNDS, OPTIMIZED_EPOCHS, OPTIMIZED_LR, OPTIMIZED_BATCH)
+from . import neural_model
 
 DIRICHLET_ALPHA = 0.5
 MIN_CLIENT_SAMPLES = 10
@@ -95,9 +97,13 @@ def _predict_proba(w: np.ndarray, b: float, X: np.ndarray) -> np.ndarray:
     return _sigmoid(X @ w + b)
 
 
-def _log_loss(w: np.ndarray, b: float, X: np.ndarray, y: np.ndarray) -> float:
-    p = np.clip(_predict_proba(w, b, X), 1e-12, 1 - 1e-12)
+def _probability_loss(proba: np.ndarray, y: np.ndarray) -> float:
+    p = np.clip(proba, 1e-12, 1 - 1e-12)
     return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+
+
+def _log_loss(w: np.ndarray, b: float, X: np.ndarray, y: np.ndarray) -> float:
+    return _probability_loss(_predict_proba(w, b, X), y)
 
 
 def local_sgd(
@@ -111,8 +117,14 @@ def local_sgd(
     rng: np.random.Generator,
     sample_weight: Optional[np.ndarray] = None,
     l2_penalty: float = L2_PENALTY,
+    proximal_mu: float = 0.0,
 ) -> tuple[np.ndarray, float]:
-    """Mini-batch SGD on (optionally weighted) logistic loss with a small L2 penalty."""
+    """Mini-batch SGD on (optionally weighted) logistic loss with a small L2 penalty.
+
+    FedProx (Li et al., 2020) adds mu/2 * ||theta - theta_global||^2, where the
+    global model is this call's starting point. mu = 0 is plain FedAvg.
+    """
+    global_w, global_b = w, b
     w = w.copy()
     n = len(y)
     for _ in range(epochs):
@@ -123,17 +135,24 @@ def local_sgd(
             err = _predict_proba(w, b, Xb) - yb
             if sample_weight is not None:
                 err = err * sample_weight[batch]
-            w -= learning_rate * (Xb.T @ err / len(batch) + l2_penalty * w)
-            b -= learning_rate * float(err.mean())
+            grad_w = Xb.T @ err / len(batch) + l2_penalty * w
+            grad_b = float(err.mean())
+            if proximal_mu:
+                grad_w += proximal_mu * (w - global_w)
+                grad_b += proximal_mu * (b - global_b)
+            w -= learning_rate * grad_w
+            b -= learning_rate * grad_b
     return w, b
 
 
-def evaluate(w: np.ndarray, b: float, X: np.ndarray, y: np.ndarray, threshold: float = 0.5) -> dict[str, Any]:
-    proba = _predict_proba(w, b, X)
-    pred = (proba >= threshold).astype(int)
-    metrics = compute_metrics(y_true=y, y_pred=pred, y_proba=proba)
-    metrics["loss"] = round(_log_loss(w, b, X, y), 6)
+def evaluate_probabilities(proba: np.ndarray, y: np.ndarray, threshold: float = 0.5) -> dict[str, Any]:
+    metrics = compute_metrics(y_true=y, y_pred=(proba >= threshold).astype(int), y_proba=proba)
+    metrics["loss"] = round(_probability_loss(proba, y), 6)
     return metrics
+
+
+def evaluate(w: np.ndarray, b: float, X: np.ndarray, y: np.ndarray, threshold: float = 0.5) -> dict[str, Any]:
+    return evaluate_probabilities(_predict_proba(w, b, X), y, threshold)
 
 
 # ---- Differential privacy ----
@@ -171,12 +190,14 @@ def _save_model(
     scaler: StandardScaler,
     metadata: dict[str, Any],
     feature_map: Optional[SharedFeatureMap] = None,
+    classifier: Any = None,
 ) -> None:
-    classifier = LogisticRegression()
-    classifier.coef_ = w.reshape(1, -1)
-    classifier.intercept_ = np.array([b])
-    classifier.classes_ = np.array([0, 1])
-    classifier.n_features_in_ = len(w)
+    if classifier is None:
+        classifier = LogisticRegression()
+        classifier.coef_ = w.reshape(1, -1)
+        classifier.intercept_ = np.array([b])
+        classifier.classes_ = np.array([0, 1])
+        classifier.n_features_in_ = len(w)
 
     steps = [("imputer", imputer), ("scaler", scaler)]
     if feature_map is not None:
@@ -215,20 +236,39 @@ def train_federated(
     optimize: bool = False,
     hospital_datasets: Optional[list[pd.DataFrame]] = None,
     hospital_names: Optional[list[str]] = None,
+    proximal_mu: float = 0.0,
+    model_family: str = "logistic",
+    hidden_units: int = 16,
+    dirichlet_alpha: float = DIRICHLET_ALPHA,
+    tune_threshold: bool = False,
 ) -> dict[str, Any]:
     if num_clients < 2 or num_rounds < 1 or local_epochs < 1 or batch_size < 1:
         raise ValueError("Use at least two clients and positive rounds, epochs and batch size")
     if not 0 < learning_rate <= 1:
         raise ValueError("Learning rate must be in (0, 1]")
-    if training_method not in ("fedavg", "local_only"):
+    if training_method not in ("fedavg", "fedprox", "local_only"):
         raise ValueError(f"Unsupported training method: {training_method}")
     if partition_type not in ("iid", "non_iid"):
         raise ValueError(f"Unsupported partition type: {partition_type}")
-    if dp_enabled and training_method != "fedavg":
-        raise ValueError("Differential privacy is only supported for FedAvg")
+    if model_family not in ("logistic", "mlp"):
+        raise ValueError(f"Unsupported model family: {model_family}")
+    is_mlp = model_family == "mlp"
+    federated = training_method in ("fedavg", "fedprox")
+    if training_method == "fedprox" and not 0 < proximal_mu <= 10:
+        raise ValueError("FedProx needs a proximal coefficient mu in (0, 10]")
+    if training_method != "fedprox" and proximal_mu:
+        raise ValueError("The proximal coefficient mu is only used by FedProx")
+    if is_mlp and (not federated or not 2 <= hidden_units <= 64):
+        raise ValueError("The federated network requires FedAvg or FedProx and 2-64 hidden units")
+    if not 0.01 <= dirichlet_alpha <= 100:
+        raise ValueError("Dirichlet alpha must be in [0.01, 100]")
+    if dp_enabled and (training_method != "fedavg" or is_mlp):
+        raise ValueError("Differential privacy is only supported for FedAvg logistic regression")
+    if tune_threshold and (not federated or dp_enabled or optimize):
+        raise ValueError("Validation cutoff selection supports FedAvg or FedProx without added noise or automatic tuning")
 
-    if optimize and (training_method != "fedavg" or dp_enabled or partition_type != "iid"):
-        raise ValueError("Automatic optimization supports IID FedAvg without added noise")
+    if optimize and (training_method != "fedavg" or dp_enabled or partition_type != "iid" or is_mlp):
+        raise ValueError("Automatic optimization supports IID FedAvg logistic regression without added noise")
 
     started = time.time()
     rng = np.random.default_rng(random_seed)
@@ -240,8 +280,8 @@ def train_federated(
             raise ValueError("Four-hospital mode requires exactly four datasets and four clients")
         if hospital_names is not None and len(hospital_names) != 4:
             raise ValueError("Provide exactly four hospital source names")
-        if training_method != "fedavg" or optimize or partition_type != "iid":
-            raise ValueError("Separate hospital datasets require fixed FedAvg settings without repartitioning or tuning")
+        if not federated or optimize or partition_type != "iid":
+            raise ValueError("Separate hospital datasets require fixed FedAvg or FedProx settings without repartitioning or tuning")
         from .dataset_service import validate_dataset
         frames = []
         source_profiles = []
@@ -335,7 +375,7 @@ def train_federated(
     if hospital_partitions is not None:
         partitions = hospital_partitions
     elif partition_type == "non_iid":
-        partitions = partition_non_iid(y_train, num_clients, rng)
+        partitions = partition_non_iid(y_train, num_clients, rng, dirichlet_alpha)
     else:
         partitions = partition_iid(y_train, num_clients, rng)
     clients = [(X_train[idx], y_train[idx]) for idx in partitions]
@@ -365,13 +405,34 @@ def train_federated(
 
     num_features = X_train.shape[1]
     sigma = gaussian_sigma(dp_epsilon, dp_delta, dp_clip_norm) if dp_enabled else 0.0
-    bytes_per_model = (num_features + 1) * 8
+    parameter_total = neural_model.parameter_count(num_features, hidden_units) if is_mlp else num_features + 1
+    bytes_per_model = parameter_total * 8
 
     rounds: list[dict[str, Any]] = []
+    threshold_tuning = None
 
-    if training_method == "fedavg":
-        global_w = np.zeros(num_features)
-        global_b = 0.0
+    if federated:
+        # One flat vector per model: logistic weights then bias, or every network weight.
+        if is_mlp:
+            global_theta = neural_model.init_parameters(num_features, hidden_units, random_seed)
+            vector_names = neural_model.parameter_names(parameter_names, hidden_units)
+        else:
+            global_theta = np.zeros(num_features + 1)
+            vector_names = [*parameter_names, "bias"]
+
+        def predict_global(theta: np.ndarray, features: np.ndarray) -> np.ndarray:
+            if is_mlp:
+                return neural_model.predict_proba(theta, features, hidden_units)
+            return _predict_proba(theta[:-1], float(theta[-1]), features)
+
+        def train_client(theta: np.ndarray, cx: np.ndarray, cy: np.ndarray, weights) -> np.ndarray:
+            if is_mlp:
+                return neural_model.local_sgd(theta, cx, cy, local_epochs, learning_rate, batch_size, rng,
+                                              hidden_units, weights, l2_penalty, proximal_mu)
+            w, b = local_sgd(theta[:-1], float(theta[-1]), cx, cy, local_epochs,
+                             learning_rate, batch_size, rng, weights,
+                             l2_penalty=l2_penalty, proximal_mu=proximal_mu)
+            return np.concatenate([w, [b]])
 
         for round_num in range(1, num_rounds + 1):
             round_start = time.time()
@@ -379,37 +440,35 @@ def train_federated(
             client_round_metrics = []
 
             for cid, (cx, cy) in enumerate(clients):
-                w, b = local_sgd(global_w, global_b, cx, cy, local_epochs,
-                                 learning_rate, batch_size, rng,
-                                 client_sample_weights[cid], l2_penalty=l2_penalty)
-                dw, db = w - global_w, b - global_b
-                update_norm = float(np.linalg.norm(np.concatenate([dw, [db]])))
+                local_theta = train_client(global_theta, cx, cy, client_sample_weights[cid])
+                delta = local_theta - global_theta
+                update_norm = float(np.linalg.norm(delta))
                 if dp_enabled:
-                    dw, db, update_norm = privatize_update(dw, db, dp_clip_norm, sigma, rng)
+                    dw, db, update_norm = privatize_update(delta[:-1], float(delta[-1]), dp_clip_norm, sigma, rng)
+                    delta = np.concatenate([dw, [db]])
 
                 # This is the complete server input: deltas + count, no X or y.
-                updates.append(ClientUpdate(cid, len(cy), np.concatenate([dw, [db]])))
+                updates.append(ClientUpdate(cid, len(cy), delta))
 
-                local_pred = (_predict_proba(w, b, cx) >= 0.5).astype(int)
+                local_proba = predict_global(local_theta, cx)
                 client_round_metrics.append({
                     **client_profiles[cid],
-                    "train_accuracy": round(float((local_pred == cy).mean()), 6),
-                    "train_loss": round(_log_loss(w, b, cx, cy), 6),
+                    "train_accuracy": round(float(((local_proba >= 0.5).astype(int) == cy).mean()), 6),
+                    "train_loss": round(_probability_loss(local_proba, cy), 6),
                     "update_norm": round(update_norm, 6),
                 })
 
-            parameters, trace = aggregate_updates(
-                np.concatenate([global_w, [global_b]]), updates,
-                [*parameter_names, "bias"], round_number=round_num, noisy=dp_enabled,
+            global_theta, trace = aggregate_updates(
+                global_theta, updates, vector_names, round_number=round_num, noisy=dp_enabled,
+                initialization="seeded_public_weights" if is_mlp else None,
             )
-            global_w, global_b = parameters[:-1], float(parameters[-1])
 
-            eval_metrics = evaluate(global_w, global_b,
-                X_train if optimize else X_validation, y_train if optimize else y_validation,
-                threshold=decision_threshold)
+            eval_metrics = evaluate_probabilities(
+                predict_global(global_theta, X_train if optimize else X_validation),
+                y_train if optimize else y_validation, decision_threshold)
             eval_metrics["evaluation_split"] = "train" if optimize else "validation"
             eval_metrics["federation_trace"] = trace
-            train_eval = evaluate(global_w, global_b, X_train, y_train)
+            train_eval = evaluate_probabilities(predict_global(global_theta, X_train), y_train)
             if dp_enabled:
                 eval_metrics["privacy"] = {
                     "epsilon_per_round": dp_epsilon,
@@ -433,15 +492,28 @@ def train_federated(
                 "communication_bytes": 2 * len(clients) * bytes_per_model,
             })
 
+        if tune_threshold:
+            # The cutoff is chosen on validation records only, before test is scored.
+            threshold_tuning = {**select_decision_threshold(y_validation, predict_global(global_theta, X_validation), "f1"),
+                                "selection_split": "validation"}
+            decision_threshold = threshold_tuning["decision_threshold"]
+
         # Test is evaluated once, after the fixed training schedule has finished.
-        final_metrics = evaluate(global_w, global_b, X_test, y_test, threshold=decision_threshold)
-        final_w, final_b = global_w, global_b
+        final_metrics = evaluate_probabilities(predict_global(global_theta, X_test), y_test, decision_threshold)
+        final_theta = global_theta
         # The exact parameter vector exchanged each round, in standardised feature space
-        final_metrics["global_model"] = {
-            "weights": {col: round(float(v), 6) for col, v in zip(parameter_names, final_w)},
-            "bias": round(float(final_b), 6),
-            "bytes_per_transfer": bytes_per_model,
-        }
+        if is_mlp:
+            final_metrics["global_model"] = {
+                "architecture": f"{num_features} inputs, {hidden_units} tanh units, 1 output",
+                "parameter_count": parameter_total,
+                "bytes_per_transfer": bytes_per_model,
+            }
+        else:
+            final_metrics["global_model"] = {
+                "weights": {col: round(float(v), 6) for col, v in zip(parameter_names, final_theta[:-1])},
+                "bias": round(float(final_theta[-1]), 6),
+                "bytes_per_transfer": bytes_per_model,
+            }
 
     else:
         client_weights = [(np.zeros(num_features), 0.0) for _ in clients]
@@ -474,7 +546,7 @@ def train_federated(
             })
 
         final_metrics = _mean_client_metrics(client_weights, X_test, y_test)
-        final_w, final_b = None, None
+        final_theta = None
 
     duration = round(time.time() - started, 3)
     final_metrics["num_train_samples"] = int(len(y_train))
@@ -493,6 +565,13 @@ def train_federated(
         key: value for key, value in rounds[-1]["eval_metrics"].items()
         if key not in ("federation_trace", "privacy")
     }
+    if threshold_tuning:
+        final_metrics["decision_threshold"] = decision_threshold
+        final_metrics["threshold_tuning"] = threshold_tuning
+        final_metrics["validation_metrics"] = {
+            **evaluate_probabilities(predict_global(final_theta, X_validation), y_validation, decision_threshold),
+            "evaluation_split": "validation", "selection_estimate_only": True,
+        }
     if optimize:
         manifest = final_metrics["evaluation_manifest"]
         manifest.update(protocol=OPTIMIZATION_PROTOCOL, round_metrics_split="train",
@@ -521,7 +600,11 @@ def train_federated(
     training_config = {
         "training_method": training_method,
         "partition_type": partition_type,
-        "dirichlet_alpha": DIRICHLET_ALPHA if partition_type == "non_iid" else None,
+        "dirichlet_alpha": dirichlet_alpha if partition_type == "non_iid" else None,
+        "proximal_mu": proximal_mu,
+        "model_family": model_family,
+        "hidden_units": hidden_units if is_mlp else None,
+        "tune_threshold": tune_threshold,
         "num_clients": num_clients,
         "num_rounds": num_rounds,
         "local_epochs": local_epochs,
@@ -551,15 +634,19 @@ def train_federated(
     model_id: Optional[str] = None
     model_version: Optional[str] = None
 
-    if final_w is not None:
-        prefix = "fedavg_dp" if dp_enabled else "fedavg"
+    model_type = (neural_model.MODEL_TYPE if is_mlp
+                  else "rbf_logistic_regression" if feature_map is not None else "logistic_regression")
+    if final_theta is not None:
+        prefix = "fedavg_dp" if dp_enabled else f"{training_method}_nn" if is_mlp else training_method
         model_id = f"{prefix}_{timestamp}_{uuid.uuid4().hex[:6]}"
         model_version = f"v1.0_{timestamp}"
-        _save_model(final_w, final_b, imputer, scaler, {
+        network = (neural_model.FederatedMLPClassifier(hidden_units).set_parameters(final_theta, num_features)
+                   if is_mlp else None)
+        _save_model(final_theta[:-1], float(final_theta[-1]), imputer, scaler, {
             "model_id": model_id,
             "model_version": model_version,
-            "model_type": "rbf_logistic_regression" if feature_map is not None else "logistic_regression",
-            "training_method": "fedavg_dp" if dp_enabled else "fedavg",
+            "model_type": model_type,
+            "training_method": "fedavg_dp" if dp_enabled else training_method,
             "feature_columns": PIMA_FEATURE_COLUMNS,
             "target_column": PIMA_TARGET_COLUMN,
             "preprocessing": {
@@ -576,12 +663,12 @@ def train_federated(
             "experiment_id": experiment_id,
             "experiment_name": experiment_name,
             "status": "ready",
-        }, feature_map=feature_map)
+        }, feature_map=feature_map, classifier=network)
 
     return {
         "model_id": model_id,
         "model_version": model_version,
-        "model_type": "rbf_logistic_regression" if feature_map is not None else "logistic_regression",
+        "model_type": model_type,
         "training_method": training_method,
         "feature_columns": PIMA_FEATURE_COLUMNS,
         "dataset_fingerprint": dataset_fingerprint,

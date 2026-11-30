@@ -5,6 +5,8 @@ import { InitialSchema1795132800000 } from './migrations/1795132800000-InitialSc
 import { LaunchPersistence1795219200000 } from './migrations/1795219200000-LaunchPersistence';
 import { HospitalBoundaries1795996800000 } from './migrations/1795996800000-HospitalBoundaries';
 import { NetworkFederation1795996801000 } from './migrations/1795996801000-NetworkFederation';
+import { ReleasedModels1796083200000 } from './migrations/1796083200000-ReleasedModels';
+import { AssessmentReports1796083201000 } from './migrations/1796083201000-AssessmentReports';
 import { User } from '../modules/users/entities/user.entity';
 import { Prediction } from '../modules/predictions/entities/prediction.entity';
 
@@ -22,8 +24,25 @@ describe('Fresh staging PostgreSQL schema', () => {
     await new LaunchPersistence1795219200000().up(runner);
     await new HospitalBoundaries1795996800000().up(runner);
     await new NetworkFederation1795996801000().up(runner);
+    await database.query(`INSERT INTO ml_models ("modelId", "modelVersion", "modelType", "trainingMethod", "featureColumns", "isActive") VALUES ('serving_before_release', 'v0', 'test', 'fedavg', '[]', true), ('candidate_before_release', 'v0', 'test', 'fedavg', '[]', false)`);
+    await new ReleasedModels1796083200000().up(runner);
+    await new AssessmentReports1796083201000().up(runner);
   }, 60000);
   afterAll(async () => { await database?.close(); });
+
+  it('adds nullable report provenance fields without assuming old records have a cutoff', async () => {
+    const result=await database.query<{column_name:string;is_nullable:string}>(`SELECT column_name,is_nullable FROM information_schema.columns WHERE table_name='predictions' AND column_name IN ('modelType','decisionThreshold','comparisonId') ORDER BY column_name`);
+    expect(result.rows).toEqual([{column_name:'comparisonId',is_nullable:'YES'},{column_name:'decisionThreshold',is_nullable:'YES'},{column_name:'modelType',is_nullable:'YES'}]);
+  });
+
+  it('releases only the model that was already serving, and keeps new models unreleased', async () => {
+    const rows = (await database.query<{ modelId: string; isReleased: boolean }>('SELECT "modelId", "isReleased" FROM ml_models ORDER BY "modelId"')).rows;
+    expect(rows).toEqual([{ modelId: 'candidate_before_release', isReleased: false }, { modelId: 'serving_before_release', isReleased: true }]);
+    await database.query(`INSERT INTO ml_models ("modelId", "modelVersion", "modelType", "trainingMethod", "featureColumns") VALUES ('trained_later', 'v1', 'test', 'fedprox', '[]')`);
+    const later = (await database.query<{ isReleased: boolean }>(`SELECT "isReleased" FROM ml_models WHERE "modelId" = 'trained_later'`)).rows[0];
+    expect(later.isReleased).toBe(false);
+    await database.query(`DELETE FROM ml_models`);
+  });
 
   it('round-trips binary model files and metadata', async () => {
     const bytes = Buffer.from([0, 1, 255, 10, 0]);

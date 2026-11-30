@@ -140,6 +140,7 @@ def predict(
         "model_id": model_id,
         "model_version": metadata.get("model_version", "unknown"),
         "model_type": metadata.get("model_type", "unknown"),
+        "decision_threshold": float(threshold) if threshold is not None else None,
         "training_method": metadata.get("training_method", "unknown"),
         "feature_columns": feature_columns,
         "disclaimer": ('RESEARCH ESTIMATE ONLY. Current-status classification using contemporaneous HbA1c and blood glucose. '

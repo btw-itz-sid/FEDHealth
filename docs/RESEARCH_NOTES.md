@@ -62,6 +62,10 @@ From the repository root in PowerShell:
 
 Use `--rounds 20 --output docs/benchmarks/benchmark-v2-20rounds.csv` to match the web suite's default schedule. This will create a separate result file rather than replacing the reported 10-round data.
 
+## Later algorithm extension (30 November 2026)
+
+FedProx and a one-hidden-layer federated network were added and compared under the same PIMA split protocol, with validation-only selection. On Dirichlet α = 0.5 the federated network reached mean F1 0.6528 and mean recall 0.7099; the single best held-out F1 was 0.6929 (seed 42). Full tables, assessment side-by-side and limitations: [ALGORITHM_BENCHMARK.md](ALGORITHM_BENCHMARK.md).
+
 ## Historical results
 
 The later accuracy/simplicity follow-up is recorded in [MODEL_IMPROVEMENT.md](MODEL_IMPROVEMENT.md). Its centralized CV/refit protocol uses 614 development records and is deliberately separate from this fixed 491/123/154 federated benchmark. Do not merge the two tables as a controlled algorithm-only comparison.
