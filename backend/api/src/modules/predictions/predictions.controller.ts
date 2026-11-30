@@ -1,9 +1,6 @@
 import { BadRequestException, Controller, Post, Get, Param, Body, Query, UseGuards, UseInterceptors, UploadedFile, Req, ParseUUIDPipe } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
-import { RolesGuard, Roles } from '../auth/guards/roles.guard';
-import { UserRole } from '../users/entities/user.entity';
-import { ResearchWorkspaceGuard } from '../../config/research-access';
 import { ApiTags, ApiOperation, ApiCookieAuth, ApiQuery } from '@nestjs/swagger';
 import { PredictionsService } from './predictions.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -37,8 +34,7 @@ export class PredictionsController {
   }
 
   @Post('batch')
-  @UseGuards(RolesGuard, ResearchWorkspaceGuard)
-  @Roles(UserRole.RESEARCHER, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Evaluate a bounded CSV or CSV-only ZIP using a released model without training' })
   @UseInterceptors(FileInterceptor('file', {
     storage: memoryStorage(),
     limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 1, parts: 2 },

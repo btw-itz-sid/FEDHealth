@@ -67,7 +67,7 @@ export default function App() {
         <Route path="history" element={<HistoryPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="compare" element={<ProtectedRoute roles={['researcher', 'admin']}><ComparePage /></ProtectedRoute>} />
-        <Route path="batch-test" element={<ProtectedRoute roles={['researcher', 'admin']}><BatchTestPage /></ProtectedRoute>} />
+        <Route path="batch-test" element={<BatchTestPage />} />
         <Route path="datasets" element={<ProtectedRoute roles={['researcher', 'admin']}><DatasetsPage /></ProtectedRoute>} />
         <Route path="experiments" element={<ProtectedRoute roles={['researcher', 'admin']}><ExperimentsPage /></ProtectedRoute>} />
         <Route path="experiments/:id" element={<ProtectedRoute roles={['researcher', 'admin']}><ExperimentDetailPage /></ProtectedRoute>} />

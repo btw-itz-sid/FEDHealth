@@ -42,3 +42,9 @@ The hospital federation page additionally exports a session summary with progres
 Use the normal migration ledger on fresh/staging databases. A legacy development database with existing tables but no initial ledger requires an explicit schema review/additive upgrade; do not fake historical migrations or bypass the initial migration's empty-database safety guard.
 
 These functions support a research demonstration. They do not establish clinical validation, secure aggregation or differential privacy. Normal users do not gain administrator controls or access to another account's history/hospital training records.
+
+## Personal CSV assessments and comparison chart
+
+All authenticated users can open **CSV assessments** from Workspace or **Upload CSV** on New assessment. The bounded CSV/ZIP prediction endpoint uses only released models; it does not grant training, registry, hospital or administrator access. Existing size, schema, row-count, duplicate and archive validation remains enforced. Known labels are optional; unlabeled files cannot produce accuracy/recall/F1. Uploaded records are processed temporarily and are not saved to individual history.
+
+The assessment comparison includes a common 0–100% horizontal chart of actual estimates. Missing responses are marked unavailable; bars are not accuracy scores. Exact versions and held-out scores remain in the table. Batch prediction CSVs quote filenames and neutralize spreadsheet formula prefixes.

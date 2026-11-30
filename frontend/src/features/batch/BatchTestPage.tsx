@@ -3,12 +3,16 @@ import { Link } from 'react-router-dom';
 import PageHeader from '@/components/ui/PageHeader';
 import api from '@/lib/api';
 import { downloadFile, modelLabel } from '@/lib/format';
+import { useAuth } from '@/contexts/AuthContext';
 import type { BatchResult } from './types';
 
 type ModelInfo = Awaited<ReturnType<typeof api.getAssessmentModel>>;
+const csvCell = (value: string) => '"' + (/^[=+\-@\t\r\n]/.test(value) ? "'" + value : value).replace(/"/g,'""') + '"';
 const pct = (v: number | null | undefined) => v == null ? '—' : `${(v * 100).toFixed(2)}%`;
 
 export default function BatchTestPage() {
+  const { user } = useAuth();
+  const researcher = user?.role === 'admin' || user?.role === 'researcher';
   const [info, setModel] = useState<ModelInfo | null>(null);
   const [selectedId, setSelectedId] = useState('');
   const choices = info ? (info.models?.length ? info.models : [info]) : [];
@@ -37,12 +41,12 @@ export default function BatchTestPage() {
   };
   const exportRows = () => {
     if (!result) return;
-    const rows = result.records.map(row => [row.file, row.row, row.probability.toFixed(6), row.prediction, row.actual ?? ''].join(','));
+    const rows = result.records.map(row => [csvCell(row.file), row.row, row.probability.toFixed(6), row.prediction, row.actual ?? ''].join(','));
     downloadFile('fedhealth-batch-predictions.csv', ['file,csv_row,probability,prediction,actual', ...rows].join('\n') + '\n', 'text/csv');
   };
   const clinical = model?.inputProfile === 'clinical-demographic-v1';
   return <div>
-    <PageHeader eyebrow="Research / Model testing" title="Test a saved model" description="Test one CSV or compare CSV groups against the current approved model. This runs predictions without training or changing the model." actions={<Link className="btn-secondary" to="/experiments">Train a new model</Link>} />
+    <PageHeader eyebrow="Assessments / CSV upload" title="CSV assessments" description="Test one CSV or compare CSV groups against a released model. This runs predictions without training or changing the model." actions={researcher ? <Link className="btn-secondary" to="/experiments">Train a new model</Link> : <Link className="btn-secondary" to="/assess">Enter measurements instead</Link>} />
     {error && <div className="form-feedback" role="alert">{error}</div>}
     <section className="card mb-6">
       <h2 className="text-lg font-medium">1. Choose the model and check its input profile</h2>

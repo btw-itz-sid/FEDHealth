@@ -43,7 +43,12 @@ describe('In-memory batch evaluation HTTP boundary', () => {
     return httpFetch(`${base}/api/v1/predictions/batch`, { method: 'POST', headers: role ? { 'x-isolated-role': role } : {}, body: form });
   }
   it('rejects anonymous requests before evaluation', async () => { expect((await request(undefined)).status).toBe(401); expect(ml).not.toHaveBeenCalled(); });
-  it('rejects patient uploads before evaluation', async () => { expect((await request('patient')).status).toBe(403); expect(ml).not.toHaveBeenCalled(); });
+  it('allows a personal account to evaluate a released model without training', async () => {
+    const response = await request('patient');
+    expect(response.status).toBe(201);
+    expect((await response.json()).model_version).toBe(active.modelVersion);
+    expect(ml).toHaveBeenCalledTimes(1);
+  });
   it('rejects stale model and non-CSV/ZIP files', async () => {
     expect((await request('admin','fixture.csv','old-version')).status).toBe(400);
     expect((await request('admin','fixture.exe')).status).toBe(400);
