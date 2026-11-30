@@ -1,6 +1,6 @@
 """FedHealth ML Service — Prediction router"""
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, File, Form, UploadFile
 
 from ..schemas.schemas import (
     ModelListResponse,
@@ -12,6 +12,20 @@ from ..schemas.schemas import (
 from ..services.prediction_service import get_available_models, predict
 
 router = APIRouter()
+
+
+@router.post('/predict/batch')
+def make_batch_prediction(file: UploadFile = File(...), model_id: str = Form(...)):
+    from ..services.batch_evaluation_service import evaluate_batch, MAX_UPLOAD_BYTES
+    try:
+        payload = file.file.read(MAX_UPLOAD_BYTES + 1)
+        return evaluate_batch(payload, file.filename or '', model_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, 'The saved model artifact is unavailable') from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    finally:
+        file.file.close()
 
 
 @router.post('/predict/clinical', response_model=PredictionResponse)

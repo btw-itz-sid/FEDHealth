@@ -6,6 +6,7 @@
 // In local dev this is same-origin and Vite proxies it to the API, so the
 // browser never calls port 3001 directly (that fails across localhost vs 127.0.0.1).
 import type { Federation, FederationCreated } from '@/features/federation/types';
+import type { BatchResult } from '@/features/batch/types';
 const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
 
 interface RequestOptions {
@@ -195,6 +196,13 @@ class ApiClient {
 
   async getUsers(page = 1, limit = 20) {
     return this.request<any>(`/users?page=${page}&limit=${limit}`);
+  }
+
+  async evaluateBatch(file: File, modelId: string) {
+    const body = new FormData();
+    body.append('file', file);
+    body.append('modelId', modelId);
+    return this.request<BatchResult>('/predictions/batch', { method: 'POST', body });
   }
 
   async getHospitals() {
