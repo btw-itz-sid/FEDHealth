@@ -76,6 +76,11 @@ def test_clinical_artifact_client_and_endpoint_predictions_match(tmp_path):
     assert 'Current-status' in served['disclaimer']
     endpoint = client.post('/api/v1/ml/predict/clinical', json={**row, 'model_id': model_id})
     assert endpoint.status_code == 200 and endpoint.json()['prediction'] == served['prediction']
+    batch = client.post('/api/v1/ml/predict/batch', data={'model_id': model_id},
+                        files={'file': ('isolated_fixture.csv', frame.to_csv(index=False).encode(), 'text/csv')})
+    assert batch.status_code == 200
+    np.testing.assert_allclose([record['probability'] for record in batch.json()['records']], expected, atol=1e-12)
+    assert [record['prediction'] for record in batch.json()['records']] == (expected >= .35).astype(int).tolist()
     assert client.post('/api/v1/ml/predict/clinical', json={**row, 'model_id': model_id, 'Outcome': 1}).status_code == 422
     assert client.post('/api/v1/ml/models/from-federation', json={**request, 'parameters': [0] * 9}).status_code == 422
     assert client.post('/api/v1/ml/models/from-federation', json=request).json()['model_id'] == model_id

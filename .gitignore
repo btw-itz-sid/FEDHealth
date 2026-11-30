@@ -76,3 +76,6 @@ logs/
 # Temporary
 tmp/
 temp/
+
+# Local deliverables and mock CSV/ZIP packs; never publish user demo uploads.
+/output/

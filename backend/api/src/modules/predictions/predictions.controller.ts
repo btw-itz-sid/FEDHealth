@@ -1,4 +1,9 @@
-import { Controller, Post, Get, Param, Body, Query, UseGuards, Req, ParseUUIDPipe } from '@nestjs/common';
+import { BadRequestException, Controller, Post, Get, Param, Body, Query, UseGuards, UseInterceptors, UploadedFile, Req, ParseUUIDPipe } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
+import { RolesGuard, Roles } from '../auth/guards/roles.guard';
+import { UserRole } from '../users/entities/user.entity';
+import { ResearchWorkspaceGuard } from '../../config/research-access';
 import { ApiTags, ApiOperation, ApiCookieAuth, ApiQuery } from '@nestjs/swagger';
 import { PredictionsService } from './predictions.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -22,6 +27,21 @@ export class PredictionsController {
   @Post('clinical')
   async createClinical(@Body() dto: ClinicalPredictionDto, @Req() req: Request) {
     return this.predictionsService.createClinical(dto, (req.user as any).id);
+  }
+
+  @Post('batch')
+  @UseGuards(RolesGuard, ResearchWorkspaceGuard)
+  @Roles(UserRole.RESEARCHER, UserRole.ADMIN)
+  @UseInterceptors(FileInterceptor('file', {
+    storage: memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 1, parts: 2 },
+    fileFilter: (_req, file, cb) => {
+      if (!/\.(csv|zip)$/i.test(file.originalname)) return cb(new BadRequestException('Choose a CSV or CSV-only ZIP file'), false);
+      cb(null, true);
+    },
+  }))
+  async batch(@UploadedFile() file: Express.Multer.File, @Body('modelId') modelId: string, @Req() req: Request) {
+    return this.predictionsService.evaluateBatch(file, modelId, (req.user as any).id);
   }
 
   @Get('model-info')

@@ -76,6 +76,21 @@ def cleanup():
 
 # ---- Tests ----
 
+
+def test_batch_pima_matches_single_predictions_including_zero_preprocessing():
+    from app.services.batch_evaluation_service import evaluate_batch
+    model_id = 'test_model_batch_parity'
+    _create_test_model(model_id)
+    frame = pd.DataFrame([
+        [1, 100, 70, 25, 0, 24, .2, 35, 0],
+        [4, 160, 85, 30, 160, 33, .5, 55, 1],
+    ], columns=PIMA_FEATURE_COLUMNS + ['Outcome'])
+    result = evaluate_batch(frame.to_csv(index=False).encode(), 'fixture.csv', model_id)
+    for i, record in enumerate(result['records']):
+        single = predict(frame.iloc[i][PIMA_FEATURE_COLUMNS].to_dict(), model_id)
+        assert round(record['probability'], 6) == single['probability']
+        assert record['prediction'] == single['prediction']
+
 class TestGetAvailableModels:
     def test_empty_when_no_models(self):
         models = get_available_models()

@@ -62,6 +62,45 @@ export class PredictionsService {
       featureColumns: clinical ? CLINICAL_FEATURES : PROTOCOL.features };
   }
 
+  async evaluateBatch(file: Express.Multer.File | undefined, requestedModel: string, userId: string) {
+    if (!file?.buffer?.length || file.buffer.length > 5 * 1024 * 1024 || !/\.(csv|zip)$/i.test(file.originalname)) {
+      throw new BadRequestException('Choose a non-empty CSV or CSV-only ZIP no larger than 5 MB');
+    }
+    const active = await this.modelsService.getActive();
+    if (!active || active.status !== 'ready') throw new ServiceUnavailableException('No active assessment model is ready.');
+    if (typeof requestedModel !== 'string' || requestedModel !== active.modelId) {
+      throw new BadRequestException('The active model changed. Refresh this page before batch testing.');
+    }
+    this.clinicalModel(active);
+    const form = new FormData();
+    form.append('model_id', active.modelId);
+    // Send a controlled name; filenames never become server paths or audit fields.
+    form.append('file', new Blob([new Uint8Array(file.buffer)]), file.originalname.toLowerCase().endsWith('.zip') ? 'groups.zip' : 'uploaded.csv');
+    const options = mlRequestOptions(this.configService);
+    const headers = new Headers(options.headers);
+    headers.delete('Content-Type'); // fetch supplies the multipart boundary.
+    let response: Response;
+    try {
+      response = await fetch(`${this.mlServiceUrl}/api/v1/ml/predict/batch`, { ...options, headers, method: 'POST', body: form });
+    } catch {
+      throw new ServiceUnavailableException('Batch evaluation is temporarily unavailable. Try again later.');
+    }
+    if (!response.ok) {
+      if (response.status === 400 || response.status === 413 || response.status === 422) {
+        const error = await response.json().catch(() => ({}));
+        throw new BadRequestException(typeof error.detail === 'string' ? error.detail.slice(0, 700) : 'Check the CSV schema and ZIP limits.');
+      }
+      throw new ServiceUnavailableException('The active model could not evaluate this batch.');
+    }
+    const result = await response.json();
+    if (result.model_id !== active.modelId || result.model_version !== active.modelVersion) {
+      throw new ServiceUnavailableException('Model metadata differs from the approved version. Ask an administrator to review it.');
+    }
+    await this.auditService.log({ action: AuditAction.PREDICTION_CREATED, userId, resourceType: 'batch_evaluation',
+      metadata: { modelId: active.modelId, modelVersion: active.modelVersion, rows: result.overall.rows, groups: result.groups.length } });
+    return result;
+  }
+
   private async createFeatures(features: Record<string, string | number>, requestedModel: string | undefined, userId: string, clinical: boolean) {
     const active = await this.modelsService.getActive();
     if (!active || active.status !== 'ready') throw new ServiceUnavailableException('Assessments are temporarily unavailable because no active model is ready.');

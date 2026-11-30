@@ -32,4 +32,19 @@ describe('Assessment model selection', () => {
     await expect(service.create({} as any, 'user')).rejects.toThrow('different input profile');
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it('rejects a stale batch model before transmitting rows to ML', async () => {
+    models.getActive.mockResolvedValue({ modelId: 'approved', status: 'ready', featureColumns: CLINICAL_FEATURES });
+    const fetch = jest.spyOn(global, 'fetch');
+    await expect(service.evaluateBatch({ originalname: 'demo.csv', buffer: Buffer.from('test') } as any, 'old-version', 'user'))
+      .rejects.toThrow('active model changed');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('rejects unsupported batch files before loading any active model', async () => {
+    const fetch = jest.spyOn(global, 'fetch');
+    await expect(service.evaluateBatch({ originalname: 'demo.exe', buffer: Buffer.from('test') } as any, 'approved', 'user'))
+      .rejects.toThrow('CSV or CSV-only ZIP');
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

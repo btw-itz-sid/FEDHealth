@@ -7,7 +7,7 @@ import Brand from '@/components/ui/Brand';
 
 const groups: { label: string; items: { to: string; label: string; icon: IconName; roles?: string[] }[] }[] = [
   { label: 'Workspace', items: [{ to: '/', label: 'Home', icon: 'grid' }, { to: '/assess', label: 'New assessment', icon: 'pulse' }, { to: '/history', label: 'My history', icon: 'clock' }] },
-  { label: 'Research', items: [{ to: '/federation', label: 'Hospital federation', icon: 'users' }, { to: '/experiments', label: 'Training simulations', icon: 'flask' }, { to: '/compare', label: 'Results', icon: 'chart' }].map(item => ({ ...item, icon: item.icon as IconName, roles: ['researcher', 'admin'] })) },
+  { label: 'Research', items: [{ to: '/federation', label: 'Hospital federation', icon: 'users' }, { to: '/experiments', label: 'Training simulations', icon: 'flask' }, { to: '/batch-test', label: 'Test saved model', icon: 'layers' }, { to: '/compare', label: 'Results', icon: 'chart' }].map(item => ({ ...item, icon: item.icon as IconName, roles: ['researcher', 'admin'] })) },
   { label: 'Advanced tools', items: [{ to: '/datasets', label: 'Datasets', icon: 'database', roles: ['researcher', 'admin'] }, { to: '/models', label: 'Model registry', icon: 'layers', roles: ['researcher', 'admin'] }, { to: '/profile', label: 'Account settings', icon: 'settings' }, { to: '/admin', label: 'Administration', icon: 'users', roles: ['admin'] }] },
 ];
 

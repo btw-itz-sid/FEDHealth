@@ -17,6 +17,7 @@ const AssessPage = lazy(() => import('@/features/assess/AssessPage'));
 const HistoryPage = lazy(() => import('@/features/history/HistoryPage'));
 const ProfilePage = lazy(() => import('@/features/profile/ProfilePage'));
 const ComparePage = lazy(() => import('@/features/compare/ComparePage'));
+const BatchTestPage = lazy(() => import('@/features/batch/BatchTestPage'));
 
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
   const { isAuthenticated, isLoading, user, connectionError, retrySession } = useAuth();
@@ -66,6 +67,7 @@ export default function App() {
         <Route path="history" element={<HistoryPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="compare" element={<ProtectedRoute roles={['researcher', 'admin']}><ComparePage /></ProtectedRoute>} />
+        <Route path="batch-test" element={<ProtectedRoute roles={['researcher', 'admin']}><BatchTestPage /></ProtectedRoute>} />
         <Route path="datasets" element={<ProtectedRoute roles={['researcher', 'admin']}><DatasetsPage /></ProtectedRoute>} />
         <Route path="experiments" element={<ProtectedRoute roles={['researcher', 'admin']}><ExperimentsPage /></ProtectedRoute>} />
         <Route path="experiments/:id" element={<ProtectedRoute roles={['researcher', 'admin']}><ExperimentDetailPage /></ProtectedRoute>} />
