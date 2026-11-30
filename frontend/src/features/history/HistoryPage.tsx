@@ -7,6 +7,7 @@ import api from '@/lib/api';
 import PageHeader from '@/components/ui/PageHeader';
 import Icon from '@/components/ui/Icon';
 import { PIMA_FEATURE_FIELDS } from '@/lib/pima';
+import { CLINICAL_FEATURE_FIELDS } from '@/lib/clinical';
 import { modelMethodLabel, riskColor } from '@/lib/format';
 
 const PAGE_SIZE = 10;
@@ -101,8 +102,8 @@ export default function HistoryPage() {
                           <span className="font-semibold" style={{ color: riskColor(p.riskLevel) }}>{p.riskLevel}</span>
                         </td>
                         <td className="py-3 px-2">{(p.probability * 100).toFixed(1)}%</td>
-                        <td className="py-3 px-2">{p.inputFeatures?.Glucose}</td>
-                        <td className="py-3 px-2">{p.inputFeatures?.BMI}</td>
+                        <td className="py-3 px-2">{p.inputFeatures?.Glucose ?? p.inputFeatures?.blood_glucose_level}</td>
+                        <td className="py-3 px-2">{p.inputFeatures?.BMI ?? p.inputFeatures?.bmi}</td>
                         <td className="py-3 px-2 text-xs">{modelMethodLabel(p.trainingMethod)}</td>
                         <td className="py-3 px-2 text-right">
                           <button
@@ -117,7 +118,7 @@ export default function HistoryPage() {
                         <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface-secondary)]">
                           <td colSpan={7} className="px-4 py-3">
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                              {PIMA_FEATURE_FIELDS.map((f) => (
+                              {(p.inputFeatures?.HbA1c_level != null ? CLINICAL_FEATURE_FIELDS : PIMA_FEATURE_FIELDS).map((f) => (
                                 <div key={f.name}>
                                   <span className="text-[var(--color-text-muted)]">{f.label}:</span>{' '}
                                   <span className="font-medium">{p.inputFeatures?.[f.name]} {f.unit}</span>

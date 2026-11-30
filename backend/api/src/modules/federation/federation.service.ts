@@ -6,6 +6,7 @@ import { Hospital } from '../users/entities/hospital.entity';
 import { FederationSession, Participant } from './entities/federation-session.entity';
 import { CreateFederationDto, SubmitEvaluationDto, SubmitUpdateDto } from './federation.dto';
 import { PROTOCOL, aggregateRound, digest } from './protocol';
+import { CLINICAL_PROTOCOL } from './clinical-protocol';
 import { ResearchActor, hospitalScope } from '../../config/research-access';
 import { AuditAction, AuditLog } from '../audit/entities/audit-log.entity';
 import { ModelsService } from '../models/models.service';
@@ -28,12 +29,14 @@ export class FederationService {
       participants.push({ hospitalId: id, name: hospital.name, clientId: index });
     }
     const credentials = participants.map(p => ({ ...p, key: `fhc_${randomBytes(32).toString('hex')}` }));
+    const protocol = dto.protocolId === CLINICAL_PROTOCOL.id ? CLINICAL_PROTOCOL : PROTOCOL;
+    const parameterCount = 'parameterNames' in protocol ? protocol.parameterNames.length : 9;
     const session = await this.database.transaction(async manager => {
       const repository = manager.getRepository(FederationSession);
       const saved = await repository.save(repository.create({ name: dto.name, createdBy: actor.id,
-        config: PROTOCOL, participants, numRounds: dto.numRounds, currentRound: 1, status: 'training',
+        config: protocol, participants, numRounds: dto.numRounds, currentRound: 1, status: 'training',
         secretHashes: Object.fromEntries(credentials.map(c => [c.hospitalId, hashKey(c.key)])),
-        parameters: Array(9).fill(0), updates: {}, trainingCounts: {}, evaluations: {}, rounds: [],
+        parameters: Array(parameterCount).fill(0), updates: {}, trainingCounts: {}, evaluations: {}, rounds: [],
         expiresAt: new Date(Date.now() + 6 * 60 * 60 * 1000),
       }));
       await manager.save(AuditLog, { action: AuditAction.ADMIN_ACTION, userId: actor.id,
@@ -96,25 +99,32 @@ export class FederationService {
     };
   }
   async get(id: string, actor: ResearchActor) {
-    return this.locked(id, async session => { this.authorize(session, actor); this.expire(session); return this.view(session, actor); });
+    const session = await this.database.getRepository(FederationSession).createQueryBuilder('f')
+      .where('f.id = :id', { id }).getOne();
+    if (!session) throw new NotFoundException('Federation session not found');
+    return this.view(session, actor);
   }
 
   async task(id: string, token: string) {
-    return this.locked(id, async session => {
-      const client = this.client(session, token); this.expire(session);
-      if (Date.now() > new Date(session.expiresAt).getTime()) return { status: 'expired' };
-      return { sessionId: id, status: session.status, round: session.currentRound, numRounds: session.numRounds,
-        clientId: client.clientId, hospitalId: client.hospitalId, protocol: session.config,
-        parameters: session.parameters, baseModelHash: digest(session.parameters),
-        submitted: !!session.updates[client.hospitalId], evaluated: !!session.evaluations[client.hospitalId] };
-    });
+    // One coherent row snapshot is enough. A concurrent update can make this
+    // task stale; the mutation endpoint still verifies its round/model hash.
+    // Polling must not acquire a write lock or rewrite the session JSON.
+    const session = await this.database.getRepository(FederationSession).createQueryBuilder('f')
+      .addSelect('f.secretHashes').where('f.id = :id', { id }).getOne();
+    if (!session) throw new NotFoundException('Federation session not found');
+    const client = this.client(session, token);
+    if (Date.now() > new Date(session.expiresAt).getTime()) return { status: 'expired' };
+    return { sessionId: id, status: session.status, round: session.currentRound, numRounds: session.numRounds,
+      clientId: client.clientId, hospitalId: client.hospitalId, protocol: session.config,
+      parameters: session.parameters, baseModelHash: digest(session.parameters),
+      submitted: !!session.updates[client.hospitalId], evaluated: !!session.evaluations[client.hospitalId] };
   }
 
   async submit(id: string, token: string, dto: SubmitUpdateDto) {
     return this.locked(id, async session => {
       const client = this.client(session, token); this.expire(session);
       if (Date.now() > new Date(session.expiresAt).getTime() || ['cancelled', 'expired'].includes(session.status)) throw new GoneException('This federation is no longer accepting updates');
-      if (dto.delta.length !== 9 || !dto.delta.every(Number.isFinite) || Math.hypot(...dto.delta) > PROTOCOL.clipNorm + 1e-8) {
+      if (dto.delta.length !== session.parameters.length || !dto.delta.every(Number.isFinite) || Math.hypot(...dto.delta) > session.config.clipNorm + 1e-8) {
         throw new BadRequestException('Invalid parameter update or clipping bound exceeded');
       }
       const receipt = digest([dto.round, dto.baseModelHash, dto.numSamples, dto.delta]);
@@ -169,6 +179,7 @@ export class FederationService {
       confusion_matrix: [[tn, fp], [fn, tp]], num_test_samples: total,
       num_train_samples: Object.values(session.trainingCounts).reduce((sum, n) => sum + n, 0),
       evaluation_protocol: 'hospital_local_holdout_counts_v1', evaluation_source: 'client_reported_counts',
+      model_profile: session.config.id, decision_threshold: session.config.decisionThreshold,
       evaluation_limitations: 'Clients report local held-out confusion counts. No centrally verified patient data, pooled ROC-AUC, secure aggregation or clinical validation.' };
   }
   async cancel(id: string, actor: ResearchActor) {
@@ -186,7 +197,7 @@ export class FederationService {
       if (session.status !== 'completed') throw new ConflictException('All hospitals must complete training and held-out evaluation first');
       if (!session.modelId) {
         const response = await fetch(`${this.config.get('ML_SERVICE_URL', 'http://127.0.0.1:8000')}/api/v1/ml/models/from-federation`, {
-          ...mlRequestOptions(this.config), method: 'POST', body: JSON.stringify({ session_id: id, protocol_id: PROTOCOL.id,
+          ...mlRequestOptions(this.config), method: 'POST', body: JSON.stringify({ session_id: id, protocol_id: session.config.id,
             parameters: session.parameters, num_rounds: session.numRounds, metrics: this.metrics(session) }),
         });
         if (!response.ok) throw new BadRequestException('The ML service could not register this global model; retry after checking service health');

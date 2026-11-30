@@ -5,6 +5,7 @@ Never saves credentials, changes account roles, activates a model, or targets a
 remote server. Evidence is written under the gitignored tmp directory.
 """
 import json
+import argparse
 import os
 import subprocess
 import sys
@@ -20,21 +21,28 @@ SOURCE = ROOT / 'tmp/four-hospital-demo'
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--clinical', action='store_true', help='Use the separately audited Kaggle clinical profile')
+    args = parser.parse_args()
+    source_dir = ROOT / 'tmp/kaggle-four-hospital' if args.clinical else SOURCE
+    num_rounds = 40 if args.clinical else 20
     email = os.environ.pop('FEDHEALTH_ADMIN_EMAIL', '')
     password = os.environ.pop('FEDHEALTH_ADMIN_PASSWORD', '')
     if not email or not password:
         raise RuntimeError('Set the local administrator environment variables')
-    manifest = json.loads((SOURCE / 'provenance.json').read_text())
-    if manifest['mode'] != 'simulated_hospitals_from_one_public_dataset':
+    manifest = json.loads((source_dir / ('manifest.json' if args.clinical else 'provenance.json')).read_text())
+    expected_mode = 'kaggle_clinical_disjoint_public_partitions' if args.clinical else 'simulated_hospitals_from_one_public_dataset'
+    if manifest['mode'] != expected_mode:
         raise RuntimeError('Only the prepared public-data demo is supported')
     import hashlib
-    for source in manifest['sources']:
-        if hashlib.sha256((SOURCE / source['file']).read_bytes()).hexdigest() != source['sha256']:
+    for source in manifest['files' if args.clinical else 'sources']:
+        if hashlib.sha256((source_dir / source['file']).read_bytes()).hexdigest() != source['sha256']:
             raise RuntimeError('A demo source does not match its provenance manifest')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
     output = ROOT / 'tmp' / f'network-rehearsal-{stamp}'
     output.mkdir(exist_ok=False)
     processes = []
+    finished = False
     with httpx.Client(timeout=60, trust_env=False, headers={'X-FedHealth-Client': 'web'}) as client:
         login = client.post(f'{API}/auth/login', json={'email': email, 'password': password})
         login.raise_for_status()
@@ -48,8 +56,9 @@ def main():
             if hospital is None:
                 raise RuntimeError('Create Hospital A–D — public-data demo in Administration first')
             selected.append(hospital['id'])
-        created = client.post(f'{API}/federations', json={'name': f'Four local clients · public PIMA · {stamp}',
-                              'hospitalIds': selected, 'numRounds': 20}).raise_for_status().json()
+        created = client.post(f'{API}/federations', json={'name': f'Four local clients · {"Kaggle clinical" if args.clinical else "public PIMA"} · {stamp}',
+                              'hospitalIds': selected, 'numRounds': num_rounds,
+                              'protocolId': 'clinical-poly-logreg-v1' if args.clinical else 'pima-logreg-fixed-v1'}).raise_for_status().json()
         session = created['session']['id']
         (output / 'session-id.txt').write_text(session, encoding='utf-8')
         print(f'SESSION {session}', flush=True)
@@ -63,20 +72,30 @@ def main():
                 log = (output / f'client-{index + 1}.log').open('w', encoding='utf-8')
                 process = subprocess.Popen([sys.executable, str(ROOT / 'backend/hospital-client/agent.py'),
                     '--server', 'http://127.0.0.1:3001', '--session', session,
-                    '--csv', str(SOURCE / f'hospital_{"abcd"[index]}_demo.csv')],
+                    '--csv', str(source_dir / f'hospital_{"abcd"[index]}_{"clinical" if args.clinical else "demo"}.csv'), '--poll', '1'],
                     env=environment, stdout=log, stderr=subprocess.STDOUT,
                     creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
                 processes.append((process, log))
             del created
-            deadline = time.monotonic() + 600
+            deadline = time.monotonic() + (1200 if args.clinical else 600)
             previous = None
             while time.monotonic() < deadline:
-                state = client.get(f'{API}/federations/{session}').raise_for_status().json()
+                try:
+                    response = client.get(f'{API}/federations/{session}')
+                    if response.status_code in (429, 502, 503, 504):
+                        time.sleep(2)
+                        continue
+                    state = response.raise_for_status().json()
+                except httpx.TransportError:
+                    # A local API restart must not kill otherwise retrying clients.
+                    time.sleep(2)
+                    continue
                 progress = (state['status'], state['currentRound'], state['receivedCount'], state['evaluatedCount'])
                 if progress != previous:
-                    print(f'{progress[0]}: round {progress[1]}/20, updates {progress[2]}/4, evaluations {progress[3]}/4', flush=True)
+                    print(f'{progress[0]}: round {progress[1]}/{num_rounds}, updates {progress[2]}/4, evaluations {progress[3]}/4', flush=True)
                     previous = progress
                 if state['status'] == 'completed':
+                    finished = True
                     break
                 if state['status'] in ('cancelled', 'expired') or any(p.poll() not in (None, 0) for p, _ in processes):
                     raise RuntimeError('A client or session stopped; inspect the local client logs')
@@ -110,7 +129,15 @@ def main():
                         process.terminate()
                     process.wait(timeout=10)
                 log.close()
-            client.post(f'{API}/auth/logout')
+            if not finished:
+                try:
+                    client.post(f'{API}/federations/{session}/cancel', json={})
+                except httpx.HTTPError:
+                    pass  # Inspect the recorded session if the API remains offline.
+            try:
+                client.post(f'{API}/auth/logout')
+            except httpx.HTTPError:
+                pass
 
 
 if __name__ == '__main__':

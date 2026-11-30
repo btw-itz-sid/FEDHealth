@@ -23,6 +23,7 @@ import { User } from '../src/modules/users/entities/user.entity';
 import { ModelsService } from '../src/modules/models/models.service';
 import { JwtStrategy } from '../src/modules/auth/jwt.strategy';
 import { PROTOCOL, digest } from '../src/modules/federation/protocol';
+import { CLINICAL_PROTOCOL } from '../src/modules/federation/clinical-protocol';
 
 jest.setTimeout(180000);
 describe('Independent hospital client protocol', () => {
@@ -88,8 +89,8 @@ describe('Independent hospital client protocol', () => {
   afterAll(async () => { await app?.close(); await realDatabase?.destroy(); if (directory) await rm(directory, { recursive: true, force: true }); });
   const request = (path: string, token: string, body?: any) => fetch(`${base}${path}`, { method: body === undefined ? 'GET' : 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-  const create = async (numRounds = 2) => {
-    const response = await request('/federations', tokens[0], { name: 'Isolated four-client run', hospitalIds: hospitals.map(h => h.id), numRounds });
+  const create = async (numRounds = 2, protocolId = PROTOCOL.id) => {
+    const response = await request('/federations', tokens[0], { name: 'Isolated four-client run', hospitalIds: hospitals.map(h => h.id), numRounds, protocolId });
     expect(response.status).toBe(201); return response.json();
   };
   it('requires administrator creation and rejects unauthorized hospitals and extra patient fields', async () => {
@@ -137,15 +138,16 @@ describe('Independent hospital client protocol', () => {
     expect((await request(`/federation-clients/${expired.session.id}/updates`, expired.credentials[0].key, update)).status).toBe(410);
     detail = await (await request(`/federation-clients/${expired.session.id}/task`, expired.credentials[0].key)).json(); expect(detail).toEqual({ status: 'expired' });
   });
-  it('completes real HTTP training using four separately spawned Python processes and local CSVs', async () => {
-    const run = await create(3), id = run.session.id;
+  it.each([{ label: 'PIMA', protocolId: PROTOCOL.id, parameters: 9 }, { label: 'clinical', protocolId: CLINICAL_PROTOCOL.id, parameters: 19 }])('completes $label HTTP training using four separate Python clients and local CSVs', async ({ protocolId, parameters }) => {
+    const run = await create(3, protocolId), id = run.session.id;
     const root = resolve(__dirname, '../../..');
     const venv = join(root, 'backend/ml-service/.venv/Scripts/python.exe');
     const python = process.env.FEDHEALTH_TEST_PYTHON || (existsSync(venv) ? venv : 'python3');
     const results = await Promise.all(run.credentials.map(async (c: any, index: number) => {
       const file = join(directory, `hospital-${index}.csv`);
-      const header = [...PROTOCOL.features, 'Outcome'].join(',');
-      const rows = Array.from({ length: 100 }, (_, row) => [row % 7, 80 + row * 1.2 + index, 60 + row / 20, 15 + row / 30, 70 + row / 10, 20 + row / 10, .2 + row / 100, 25 + row / 5, row % 2].join(','));
+      const clinical = protocolId === CLINICAL_PROTOCOL.id;
+      const header = (clinical ? [...CLINICAL_PROTOCOL.features, 'diabetes'] : [...PROTOCOL.features, 'Outcome']).join(',');
+      const rows = Array.from({ length: 100 }, (_, row) => (clinical ? [row % 2 ? 'Male' : 'Female', 21 + row / 10, row % 2, row % 3 === 0 ? 1 : 0, 'never', 20 + row / 20, 4 + row / 40, 80 + row + index, row % 2] : [row % 7, 80 + row * 1.2 + index, 60 + row / 20, 15 + row / 30, 70 + row / 10, 20 + row / 10, .2 + row / 100, 25 + row / 5, row % 2]).join(','));
       await writeFile(file, `${header}\n${rows.join('\n')}\n`);
       return new Promise<string>((resolveChild, reject) => {
         const child = spawn(python, [join(root, 'backend/hospital-client/agent.py'), '--server', origin, '--session', id, '--csv', file],
@@ -157,7 +159,7 @@ describe('Independent hospital client protocol', () => {
         child.on('exit', code => { clearTimeout(timeout); code === 0 ? resolveChild(output) : reject(new Error(`Client failed: ${output}`)); });
       });
     }));
-    results.forEach(output => { expect(output).toContain('Session completed.'); expect(output).toContain('sent nine parameter changes'); });
+    results.forEach(output => { expect(output).toContain('Session completed.'); expect(output).toContain(`sent ${parameters} parameter changes`); });
     const detail = await (await request(`/federations/${id}`, tokens[0])).json();
     expect(detail.status).toBe('completed'); expect(detail.rounds).toHaveLength(3);
     expect(detail.metrics.num_test_samples).toBe(80); expect(detail.metrics.num_train_samples).toBe(256);

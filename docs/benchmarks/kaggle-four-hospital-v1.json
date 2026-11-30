@@ -1,0 +1,1750 @@
+{
+  "source": {
+    "source": "https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset",
+    "version": 1,
+    "downloadUrl": "https://www.kaggle.com/api/v1/datasets/download/iammustafatz/diabetes-prediction-dataset?datasetVersionNumber=1",
+    "sha256": "f233fc470e904201f35310d061cb46ca0a6bc7ca5c3e428b769fb4f87f69929b",
+    "bytes": 3810356,
+    "licenseLabel": "Data files \u00a9 Original Authors",
+    "sourceLastUpdated": "2023-04-08T06:11:45.837Z",
+    "note": "Source description is not independent clinical validation. CSV excluded from Git. Redistribution rights require separate review."
+  },
+  "audit": {
+    "rawRows": 100000,
+    "rawPositive": 8500,
+    "exactDuplicateRows": 3854,
+    "conflictingFeatureRowsRemoved": 223,
+    "uniqueNonconflictingRows": 95964,
+    "positiveAfterCleaning": 8391,
+    "missingCells": 0
+  },
+  "protocol": "clinical-poly-logreg-v1",
+  "seed": 42,
+  "parameterOrder": [
+    "age",
+    "hypertension",
+    "heart_disease",
+    "bmi",
+    "HbA1c_level",
+    "blood_glucose_level",
+    "gender=Female",
+    "gender=Male",
+    "gender=Other",
+    "smoking_history=No Info",
+    "smoking_history=never",
+    "smoking_history=former",
+    "smoking_history=current",
+    "smoking_history=not current",
+    "smoking_history=ever",
+    "HbA1c_squared",
+    "glucose_squared",
+    "HbA1c_x_glucose",
+    "bias"
+  ],
+  "selectedOn": "hospital_local_validation_only",
+  "testUsedForSelection": false,
+  "hospitalSources": [
+    {
+      "hospital": "Hospital A (public-data simulation)",
+      "records": 23991,
+      "split": {
+        "protocol": "stratified_train_validation_test_v2",
+        "validation_fraction_of_development": 0.2,
+        "round_metrics_split": "validation",
+        "final_metrics_split": "test",
+        "preprocessing_fit_split": "train",
+        "splits": {
+          "train": {
+            "count": 15353,
+            "indices_sha256": "ca523e6d27c8842212c3c1b530bf0bdedadedbcc7e482215eb93c03094420d07"
+          },
+          "validation": {
+            "count": 3839,
+            "indices_sha256": "fab1a4530e239e67287c86b5d00e853e7347be844e5519b480c8968b6fc4e17e"
+          },
+          "test": {
+            "count": 4799,
+            "indices_sha256": "91c3a4027bcbd195200f15c773e69bf14ce6ad787717c99cb64c0fd5b014b16c"
+          }
+        }
+      }
+    },
+    {
+      "hospital": "Hospital B (public-data simulation)",
+      "records": 23991,
+      "split": {
+        "protocol": "stratified_train_validation_test_v2",
+        "validation_fraction_of_development": 0.2,
+        "round_metrics_split": "validation",
+        "final_metrics_split": "test",
+        "preprocessing_fit_split": "train",
+        "splits": {
+          "train": {
+            "count": 15353,
+            "indices_sha256": "d6d4757ff837bf4567661ad52f92670fd60a23105151c7b959da4cd675831130"
+          },
+          "validation": {
+            "count": 3839,
+            "indices_sha256": "9240ba70b762ae5e37cf3b53409792b6106f29cd2ae451e262616a4d9df28370"
+          },
+          "test": {
+            "count": 4799,
+            "indices_sha256": "44a6bda0dd998f6890ebb2d9ae3408d1df7c7978191d39832abc031155ee221d"
+          }
+        }
+      }
+    },
+    {
+      "hospital": "Hospital C (public-data simulation)",
+      "records": 23991,
+      "split": {
+        "protocol": "stratified_train_validation_test_v2",
+        "validation_fraction_of_development": 0.2,
+        "round_metrics_split": "validation",
+        "final_metrics_split": "test",
+        "preprocessing_fit_split": "train",
+        "splits": {
+          "train": {
+            "count": 15353,
+            "indices_sha256": "30fa471e6acd117615904c6b8aa6753c8e6e78c3c5eade8d2a2d2f5d0358cc6d"
+          },
+          "validation": {
+            "count": 3839,
+            "indices_sha256": "2640e33e5c8926b608a33f3914ea4f0888d25a4f5e0af78a2980096c7989f0e9"
+          },
+          "test": {
+            "count": 4799,
+            "indices_sha256": "ffda5e5f1f531493cfd0276c7d80b2435f5953b431e1f22aa176f3d789dcb566"
+          }
+        }
+      }
+    },
+    {
+      "hospital": "Hospital D (public-data simulation)",
+      "records": 23991,
+      "split": {
+        "protocol": "stratified_train_validation_test_v2",
+        "validation_fraction_of_development": 0.2,
+        "round_metrics_split": "validation",
+        "final_metrics_split": "test",
+        "preprocessing_fit_split": "train",
+        "splits": {
+          "train": {
+            "count": 15353,
+            "indices_sha256": "2d3527cad5b4b1d4f8323de09c0e35b3e2486bf6aa63c1ed7af1ef81f2fcc001"
+          },
+          "validation": {
+            "count": 3839,
+            "indices_sha256": "760f802fa74b3648cded00e916e7cffe42b4a75b6f12377de466de7504d86721"
+          },
+          "test": {
+            "count": 4799,
+            "indices_sha256": "11b0b1e5c9a9b47a3b5749d3b70a0cc66a854d1c4a733c74924bc83d94fc4208"
+          }
+        }
+      }
+    }
+  ],
+  "selected": {
+    "configuration": {
+      "learningRate": 0.05,
+      "balanceClasses": false,
+      "numRounds": 40,
+      "decisionThreshold": 0.35,
+      "localEpochs": 5,
+      "batchSize": 256
+    },
+    "validationMetrics": {
+      "accuracy": 0.958843,
+      "precision": 0.801695,
+      "recall": 0.703869,
+      "f1_score": 0.749604,
+      "confusion_matrix": [
+        [
+          13778,
+          234
+        ],
+        [
+          398,
+          946
+        ]
+      ],
+      "roc_auc": 0.961819,
+      "per_class": {
+        "0": {
+          "precision": 0.971924,
+          "recall": 0.9833,
+          "f1_score": 0.977579,
+          "support": 14012
+        },
+        "1": {
+          "precision": 0.801695,
+          "recall": 0.703869,
+          "f1_score": 0.749604,
+          "support": 1344
+        }
+      }
+    }
+  },
+  "candidates": [
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 10,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.960927,
+        "precision": 0.901728,
+        "recall": 0.62128,
+        "f1_score": 0.735683,
+        "confusion_matrix": [
+          [
+            13921,
+            91
+          ],
+          [
+            509,
+            835
+          ]
+        ],
+        "roc_auc": 0.960696,
+        "per_class": {
+          "0": {
+            "precision": 0.964726,
+            "recall": 0.993506,
+            "f1_score": 0.978904,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.901728,
+            "recall": 0.62128,
+            "f1_score": 0.735683,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 10,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.956499,
+        "precision": 0.978754,
+        "recall": 0.514137,
+        "f1_score": 0.674146,
+        "confusion_matrix": [
+          [
+            13997,
+            15
+          ],
+          [
+            653,
+            691
+          ]
+        ],
+        "roc_auc": 0.960696,
+        "per_class": {
+          "0": {
+            "precision": 0.955427,
+            "recall": 0.998929,
+            "f1_score": 0.976694,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.978754,
+            "recall": 0.514137,
+            "f1_score": 0.674146,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 10,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.94901,
+        "precision": 1.0,
+        "recall": 0.417411,
+        "f1_score": 0.588976,
+        "confusion_matrix": [
+          [
+            14012,
+            0
+          ],
+          [
+            783,
+            561
+          ]
+        ],
+        "roc_auc": 0.960696,
+        "per_class": {
+          "0": {
+            "precision": 0.947077,
+            "recall": 1.0,
+            "f1_score": 0.972819,
+            "support": 14012
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.417411,
+            "f1_score": 0.588976,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 20,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.961383,
+        "precision": 0.861405,
+        "recall": 0.665923,
+        "f1_score": 0.751154,
+        "confusion_matrix": [
+          [
+            13868,
+            144
+          ],
+          [
+            449,
+            895
+          ]
+        ],
+        "roc_auc": 0.961578,
+        "per_class": {
+          "0": {
+            "precision": 0.968639,
+            "recall": 0.989723,
+            "f1_score": 0.979067,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.861405,
+            "recall": 0.665923,
+            "f1_score": 0.751154,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 20,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.960602,
+        "precision": 0.948967,
+        "recall": 0.581101,
+        "f1_score": 0.720812,
+        "confusion_matrix": [
+          [
+            13970,
+            42
+          ],
+          [
+            563,
+            781
+          ]
+        ],
+        "roc_auc": 0.961578,
+        "per_class": {
+          "0": {
+            "precision": 0.961261,
+            "recall": 0.997003,
+            "f1_score": 0.978805,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.948967,
+            "recall": 0.581101,
+            "f1_score": 0.720812,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 20,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.955978,
+        "precision": 0.989736,
+        "recall": 0.502232,
+        "f1_score": 0.666338,
+        "confusion_matrix": [
+          [
+            14005,
+            7
+          ],
+          [
+            669,
+            675
+          ]
+        ],
+        "roc_auc": 0.961578,
+        "per_class": {
+          "0": {
+            "precision": 0.954409,
+            "recall": 0.9995,
+            "f1_score": 0.976434,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.989736,
+            "recall": 0.502232,
+            "f1_score": 0.666338,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 40,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.960276,
+        "precision": 0.828265,
+        "recall": 0.688988,
+        "f1_score": 0.752234,
+        "confusion_matrix": [
+          [
+            13820,
+            192
+          ],
+          [
+            418,
+            926
+          ]
+        ],
+        "roc_auc": 0.961905,
+        "per_class": {
+          "0": {
+            "precision": 0.970642,
+            "recall": 0.986297,
+            "f1_score": 0.978407,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.828265,
+            "recall": 0.688988,
+            "f1_score": 0.752234,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 40,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.962165,
+        "precision": 0.923418,
+        "recall": 0.619048,
+        "f1_score": 0.741203,
+        "confusion_matrix": [
+          [
+            13943,
+            69
+          ],
+          [
+            512,
+            832
+          ]
+        ],
+        "roc_auc": 0.961905,
+        "per_class": {
+          "0": {
+            "precision": 0.96458,
+            "recall": 0.995076,
+            "f1_score": 0.97959,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.923418,
+            "recall": 0.619048,
+            "f1_score": 0.741203,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": false,
+        "numRounds": 40,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.959299,
+        "precision": 0.969935,
+        "recall": 0.552083,
+        "f1_score": 0.703651,
+        "confusion_matrix": [
+          [
+            13989,
+            23
+          ],
+          [
+            602,
+            742
+          ]
+        ],
+        "roc_auc": 0.961905,
+        "per_class": {
+          "0": {
+            "precision": 0.958742,
+            "recall": 0.998359,
+            "f1_score": 0.978149,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.969935,
+            "recall": 0.552083,
+            "f1_score": 0.703651,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 10,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.809781,
+        "precision": 0.309403,
+        "recall": 0.952381,
+        "f1_score": 0.467068,
+        "confusion_matrix": [
+          [
+            11155,
+            2857
+          ],
+          [
+            64,
+            1280
+          ]
+        ],
+        "roc_auc": 0.962496,
+        "per_class": {
+          "0": {
+            "precision": 0.994295,
+            "recall": 0.796103,
+            "f1_score": 0.88423,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.309403,
+            "recall": 0.952381,
+            "f1_score": 0.467068,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 10,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.892159,
+        "precision": 0.441921,
+        "recall": 0.883185,
+        "f1_score": 0.589082,
+        "confusion_matrix": [
+          [
+            12513,
+            1499
+          ],
+          [
+            157,
+            1187
+          ]
+        ],
+        "roc_auc": 0.962496,
+        "per_class": {
+          "0": {
+            "precision": 0.987609,
+            "recall": 0.89302,
+            "f1_score": 0.937936,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.441921,
+            "recall": 0.883185,
+            "f1_score": 0.589082,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 10,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.937288,
+        "precision": 0.6083,
+        "recall": 0.796131,
+        "f1_score": 0.689655,
+        "confusion_matrix": [
+          [
+            13323,
+            689
+          ],
+          [
+            274,
+            1070
+          ]
+        ],
+        "roc_auc": 0.962496,
+        "per_class": {
+          "0": {
+            "precision": 0.979848,
+            "recall": 0.950828,
+            "f1_score": 0.96512,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.6083,
+            "recall": 0.796131,
+            "f1_score": 0.689655,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 20,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.826973,
+        "precision": 0.329436,
+        "recall": 0.943452,
+        "f1_score": 0.48835,
+        "confusion_matrix": [
+          [
+            11431,
+            2581
+          ],
+          [
+            76,
+            1268
+          ]
+        ],
+        "roc_auc": 0.963234,
+        "per_class": {
+          "0": {
+            "precision": 0.993395,
+            "recall": 0.815801,
+            "f1_score": 0.895882,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.329436,
+            "recall": 0.943452,
+            "f1_score": 0.48835,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 20,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.890727,
+        "precision": 0.438148,
+        "recall": 0.880208,
+        "f1_score": 0.585064,
+        "confusion_matrix": [
+          [
+            12495,
+            1517
+          ],
+          [
+            161,
+            1183
+          ]
+        ],
+        "roc_auc": 0.963234,
+        "per_class": {
+          "0": {
+            "precision": 0.987279,
+            "recall": 0.891736,
+            "f1_score": 0.937078,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.438148,
+            "recall": 0.880208,
+            "f1_score": 0.585064,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 20,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.930906,
+        "precision": 0.574356,
+        "recall": 0.813244,
+        "f1_score": 0.673237,
+        "confusion_matrix": [
+          [
+            13202,
+            810
+          ],
+          [
+            251,
+            1093
+          ]
+        ],
+        "roc_auc": 0.963234,
+        "per_class": {
+          "0": {
+            "precision": 0.981342,
+            "recall": 0.942192,
+            "f1_score": 0.961369,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.574356,
+            "recall": 0.813244,
+            "f1_score": 0.673237,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 40,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.83596,
+        "precision": 0.341173,
+        "recall": 0.938988,
+        "f1_score": 0.500496,
+        "confusion_matrix": [
+          [
+            11575,
+            2437
+          ],
+          [
+            82,
+            1262
+          ]
+        ],
+        "roc_auc": 0.963592,
+        "per_class": {
+          "0": {
+            "precision": 0.992966,
+            "recall": 0.826078,
+            "f1_score": 0.901866,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.341173,
+            "recall": 0.938988,
+            "f1_score": 0.500496,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 40,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.888838,
+        "precision": 0.433687,
+        "recall": 0.883185,
+        "f1_score": 0.58172,
+        "confusion_matrix": [
+          [
+            12462,
+            1550
+          ],
+          [
+            157,
+            1187
+          ]
+        ],
+        "roc_auc": 0.963592,
+        "per_class": {
+          "0": {
+            "precision": 0.987558,
+            "recall": 0.889381,
+            "f1_score": 0.935902,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.433687,
+            "recall": 0.883185,
+            "f1_score": 0.58172,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.02,
+        "balanceClasses": true,
+        "numRounds": 40,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.926413,
+        "precision": 0.553393,
+        "recall": 0.825149,
+        "f1_score": 0.662485,
+        "confusion_matrix": [
+          [
+            13117,
+            895
+          ],
+          [
+            235,
+            1109
+          ]
+        ],
+        "roc_auc": 0.963592,
+        "per_class": {
+          "0": {
+            "precision": 0.9824,
+            "recall": 0.936126,
+            "f1_score": 0.958705,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.553393,
+            "recall": 0.825149,
+            "f1_score": 0.662485,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 10,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.961318,
+        "precision": 0.850467,
+        "recall": 0.677083,
+        "f1_score": 0.753935,
+        "confusion_matrix": [
+          [
+            13852,
+            160
+          ],
+          [
+            434,
+            910
+          ]
+        ],
+        "roc_auc": 0.961732,
+        "per_class": {
+          "0": {
+            "precision": 0.969621,
+            "recall": 0.988581,
+            "f1_score": 0.979009,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.850467,
+            "recall": 0.677083,
+            "f1_score": 0.753935,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 10,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.961318,
+        "precision": 0.943262,
+        "recall": 0.59375,
+        "f1_score": 0.728767,
+        "confusion_matrix": [
+          [
+            13964,
+            48
+          ],
+          [
+            546,
+            798
+          ]
+        ],
+        "roc_auc": 0.961732,
+        "per_class": {
+          "0": {
+            "precision": 0.962371,
+            "recall": 0.996574,
+            "f1_score": 0.979174,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.943262,
+            "recall": 0.59375,
+            "f1_score": 0.728767,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 10,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.957281,
+        "precision": 0.987252,
+        "recall": 0.518601,
+        "f1_score": 0.68,
+        "confusion_matrix": [
+          [
+            14003,
+            9
+          ],
+          [
+            647,
+            697
+          ]
+        ],
+        "roc_auc": 0.961732,
+        "per_class": {
+          "0": {
+            "precision": 0.955836,
+            "recall": 0.999358,
+            "f1_score": 0.977113,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.987252,
+            "recall": 0.518601,
+            "f1_score": 0.68,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 20,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.960081,
+        "precision": 0.823738,
+        "recall": 0.691964,
+        "f1_score": 0.752123,
+        "confusion_matrix": [
+          [
+            13813,
+            199
+          ],
+          [
+            414,
+            930
+          ]
+        ],
+        "roc_auc": 0.961927,
+        "per_class": {
+          "0": {
+            "precision": 0.9709,
+            "recall": 0.985798,
+            "f1_score": 0.978292,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.823738,
+            "recall": 0.691964,
+            "f1_score": 0.752123,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 20,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.96249,
+        "precision": 0.913793,
+        "recall": 0.630952,
+        "f1_score": 0.746479,
+        "confusion_matrix": [
+          [
+            13932,
+            80
+          ],
+          [
+            496,
+            848
+          ]
+        ],
+        "roc_auc": 0.961927,
+        "per_class": {
+          "0": {
+            "precision": 0.965622,
+            "recall": 0.994291,
+            "f1_score": 0.979747,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.913793,
+            "recall": 0.630952,
+            "f1_score": 0.746479,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 20,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.960081,
+        "precision": 0.966794,
+        "recall": 0.563244,
+        "f1_score": 0.711801,
+        "confusion_matrix": [
+          [
+            13986,
+            26
+          ],
+          [
+            587,
+            757
+          ]
+        ],
+        "roc_auc": 0.961927,
+        "per_class": {
+          "0": {
+            "precision": 0.95972,
+            "recall": 0.998144,
+            "f1_score": 0.978555,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.966794,
+            "recall": 0.563244,
+            "f1_score": 0.711801,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 40,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.958843,
+        "precision": 0.801695,
+        "recall": 0.703869,
+        "f1_score": 0.749604,
+        "confusion_matrix": [
+          [
+            13778,
+            234
+          ],
+          [
+            398,
+            946
+          ]
+        ],
+        "roc_auc": 0.961819,
+        "per_class": {
+          "0": {
+            "precision": 0.971924,
+            "recall": 0.9833,
+            "f1_score": 0.977579,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.801695,
+            "recall": 0.703869,
+            "f1_score": 0.749604,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 40,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.962946,
+        "precision": 0.899073,
+        "recall": 0.649554,
+        "f1_score": 0.754212,
+        "confusion_matrix": [
+          [
+            13914,
+            98
+          ],
+          [
+            471,
+            873
+          ]
+        ],
+        "roc_auc": 0.961819,
+        "per_class": {
+          "0": {
+            "precision": 0.967258,
+            "recall": 0.993006,
+            "f1_score": 0.979963,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.899073,
+            "recall": 0.649554,
+            "f1_score": 0.754212,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": false,
+        "numRounds": 40,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.961058,
+        "precision": 0.953771,
+        "recall": 0.583333,
+        "f1_score": 0.723915,
+        "confusion_matrix": [
+          [
+            13974,
+            38
+          ],
+          [
+            560,
+            784
+          ]
+        ],
+        "roc_auc": 0.961819,
+        "per_class": {
+          "0": {
+            "precision": 0.96147,
+            "recall": 0.997288,
+            "f1_score": 0.979051,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.953771,
+            "recall": 0.583333,
+            "f1_score": 0.723915,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 10,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.83088,
+        "precision": 0.334478,
+        "recall": 0.941964,
+        "f1_score": 0.493663,
+        "confusion_matrix": [
+          [
+            11493,
+            2519
+          ],
+          [
+            78,
+            1266
+          ]
+        ],
+        "roc_auc": 0.963377,
+        "per_class": {
+          "0": {
+            "precision": 0.993259,
+            "recall": 0.820226,
+            "f1_score": 0.898487,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.334478,
+            "recall": 0.941964,
+            "f1_score": 0.493663,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 10,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.89001,
+        "precision": 0.436511,
+        "recall": 0.88244,
+        "f1_score": 0.584093,
+        "confusion_matrix": [
+          [
+            12481,
+            1531
+          ],
+          [
+            158,
+            1186
+          ]
+        ],
+        "roc_auc": 0.963377,
+        "per_class": {
+          "0": {
+            "precision": 0.987499,
+            "recall": 0.890737,
+            "f1_score": 0.936625,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.436511,
+            "recall": 0.88244,
+            "f1_score": 0.584093,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 10,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.929539,
+        "precision": 0.567526,
+        "recall": 0.819196,
+        "f1_score": 0.670524,
+        "confusion_matrix": [
+          [
+            13173,
+            839
+          ],
+          [
+            243,
+            1101
+          ]
+        ],
+        "roc_auc": 0.963377,
+        "per_class": {
+          "0": {
+            "precision": 0.981887,
+            "recall": 0.940123,
+            "f1_score": 0.960551,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.567526,
+            "recall": 0.819196,
+            "f1_score": 0.670524,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 20,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.838109,
+        "precision": 0.344244,
+        "recall": 0.938988,
+        "f1_score": 0.503792,
+        "confusion_matrix": [
+          [
+            11608,
+            2404
+          ],
+          [
+            82,
+            1262
+          ]
+        ],
+        "roc_auc": 0.963669,
+        "per_class": {
+          "0": {
+            "precision": 0.992985,
+            "recall": 0.828433,
+            "f1_score": 0.903276,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.344244,
+            "recall": 0.938988,
+            "f1_score": 0.503792,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 20,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.888903,
+        "precision": 0.433893,
+        "recall": 0.883929,
+        "f1_score": 0.582068,
+        "confusion_matrix": [
+          [
+            12462,
+            1550
+          ],
+          [
+            156,
+            1188
+          ]
+        ],
+        "roc_auc": 0.963669,
+        "per_class": {
+          "0": {
+            "precision": 0.987637,
+            "recall": 0.889381,
+            "f1_score": 0.935937,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.433893,
+            "recall": 0.883929,
+            "f1_score": 0.582068,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 20,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.925892,
+        "precision": 0.55094,
+        "recall": 0.828869,
+        "f1_score": 0.661913,
+        "confusion_matrix": [
+          [
+            13104,
+            908
+          ],
+          [
+            230,
+            1114
+          ]
+        ],
+        "roc_auc": 0.963669,
+        "per_class": {
+          "0": {
+            "precision": 0.982751,
+            "recall": 0.935198,
+            "f1_score": 0.958385,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.55094,
+            "recall": 0.828869,
+            "f1_score": 0.661913,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 40,
+        "decisionThreshold": 0.35,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.839411,
+        "precision": 0.346133,
+        "recall": 0.938988,
+        "f1_score": 0.505812,
+        "confusion_matrix": [
+          [
+            11628,
+            2384
+          ],
+          [
+            82,
+            1262
+          ]
+        ],
+        "roc_auc": 0.963843,
+        "per_class": {
+          "0": {
+            "precision": 0.992997,
+            "recall": 0.82986,
+            "f1_score": 0.904129,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.346133,
+            "recall": 0.938988,
+            "f1_score": 0.505812,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 40,
+        "decisionThreshold": 0.5,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.887275,
+        "precision": 0.43017,
+        "recall": 0.886905,
+        "f1_score": 0.579344,
+        "confusion_matrix": [
+          [
+            12433,
+            1579
+          ],
+          [
+            152,
+            1192
+          ]
+        ],
+        "roc_auc": 0.963843,
+        "per_class": {
+          "0": {
+            "precision": 0.987922,
+            "recall": 0.887311,
+            "f1_score": 0.934917,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.43017,
+            "recall": 0.886905,
+            "f1_score": 0.579344,
+            "support": 1344
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "learningRate": 0.05,
+        "balanceClasses": true,
+        "numRounds": 40,
+        "decisionThreshold": 0.65,
+        "localEpochs": 5,
+        "batchSize": 256
+      },
+      "validationMetrics": {
+        "accuracy": 0.923548,
+        "precision": 0.541103,
+        "recall": 0.832589,
+        "f1_score": 0.65592,
+        "confusion_matrix": [
+          [
+            13063,
+            949
+          ],
+          [
+            225,
+            1119
+          ]
+        ],
+        "roc_auc": 0.963843,
+        "per_class": {
+          "0": {
+            "precision": 0.983067,
+            "recall": 0.932272,
+            "f1_score": 0.956996,
+            "support": 14012
+          },
+          "1": {
+            "precision": 0.541103,
+            "recall": 0.832589,
+            "f1_score": 0.65592,
+            "support": 1344
+          }
+        }
+      }
+    }
+  ],
+  "test": {
+    "samples": 19196,
+    "positiveSamples": 1679,
+    "metrics": {
+      "accuracy": 0.959262,
+      "precision": 0.816068,
+      "recall": 0.689696,
+      "f1_score": 0.747579,
+      "confusion_matrix": [
+        [
+          17256,
+          261
+        ],
+        [
+          521,
+          1158
+        ]
+      ],
+      "roc_auc": 0.962537,
+      "per_class": {
+        "0": {
+          "precision": 0.970692,
+          "recall": 0.9851,
+          "f1_score": 0.977843,
+          "support": 17517
+        },
+        "1": {
+          "precision": 0.816068,
+          "recall": 0.689696,
+          "f1_score": 0.747579,
+          "support": 1679
+        }
+      },
+      "balanced_accuracy": 0.8373982180774753,
+      "average_precision": 0.8331137302322983
+    },
+    "majorityNegativeBaseline": {
+      "accuracy": 0.912534,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          17517,
+          0
+        ],
+        [
+          1679,
+          0
+        ]
+      ],
+      "roc_auc": null,
+      "per_class": {
+        "0": {
+          "precision": 0.912534,
+          "recall": 1.0,
+          "f1_score": 0.954267,
+          "support": 17517
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 1679
+        }
+      }
+    },
+    "aggregateConfusionCounts": [
+      17256,
+      261,
+      521,
+      1158
+    ]
+  },
+  "limitations": [
+    "Public Kaggle current-status classification with contemporaneous HbA1c and glucose.",
+    "Collection sites, labeling process and independent clinical provenance are not verified.",
+    "Four disjoint partitions of one source, not four real hospitals.",
+    "Benchmark runs in process; authenticated HTTP deployment requires separate rehearsal.",
+    "ROC-AUC and average precision are offline benchmark diagnostics; network clients send confusion counts only.",
+    "High negative prevalence makes a majority baseline essential. No clinical validity is established."
+  ],
+  "durationSeconds": 17.39
+}

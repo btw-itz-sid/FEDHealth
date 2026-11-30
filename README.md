@@ -63,7 +63,7 @@ Each hospital trains from the same starting model and sends **parameter changes 
 
 [examples/mock-hospitals](examples/mock-hospitals) contains four entirely fictional training CSVs (160, 200, 240 and 280 records), plus a separate deliberately invalid CSV for a missing-Outcome validation example. Follow [START_HERE.txt](examples/mock-hospitals/START_HERE.txt) for client connection and browser-simulation instructions. These files test application behavior and do not establish real-patient performance. Source checksums and local verification details are included in the folder.
 
-The [latest model improvement review](docs/MODEL_IMPROVEMENT_REVIEW.md) records the three-split threshold experiment. Tuning did not improve mean accuracy or F1 and remains disabled by default. The greater-than-90% accuracy target has not been achieved.
+The [PIMA model improvement review](docs/MODEL_IMPROVEMENT_REVIEW.md) records the three-split threshold experiment. Tuning did not improve mean accuracy or F1 and remains disabled by default for that profile. The separate [Kaggle clinical-demographic profile](docs/KAGGLE_CLINICAL_PROFILE.md) achieved 95.93% accuracy, 68.97% positive-class recall and 74.76% F1 in its reference held-out benchmark. It uses different features and current-status labels, so its scores cannot be presented as a PIMA or future-risk improvement. The source has a 91.25% negative-majority test baseline and no independently established clinical validity.
 
 ---
 

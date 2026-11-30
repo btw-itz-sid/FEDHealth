@@ -1,5 +1,6 @@
 import { PredictionsService } from './predictions.service';
 import { ConfigService } from '@nestjs/config';
+import { CLINICAL_FEATURES } from '../federation/clinical-protocol';
 
 describe('Assessment model selection', () => {
   let service: PredictionsService;
@@ -16,6 +17,19 @@ describe('Assessment model selection', () => {
     models.getActive.mockResolvedValue({ modelId: 'approved', status: 'ready' });
     const fetch = jest.spyOn(global, 'fetch');
     await expect(service.create({ modelId: '../unregistered' } as any, 'user')).rejects.toThrow('current active model');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it('returns the active input schema without exposing model artifact bytes', async () => {
+    models.getActive.mockResolvedValue({ modelId: 'clinical', modelVersion: 'v1', status: 'ready', featureColumns: CLINICAL_FEATURES, artifactBytes: 'private' });
+    const result = await service.modelInfo();
+    expect(result.inputProfile).toBe('clinical-demographic-v1');
+    expect(result.featureColumns).toEqual(CLINICAL_FEATURES);
+    expect(result).not.toHaveProperty('artifactBytes');
+  });
+  it('rejects stale PIMA forms when a clinical model becomes active', async () => {
+    models.getActive.mockResolvedValue({ modelId: 'clinical', status: 'ready', featureColumns: CLINICAL_FEATURES });
+    const fetch = jest.spyOn(global, 'fetch');
+    await expect(service.create({} as any, 'user')).rejects.toThrow('different input profile');
     expect(fetch).not.toHaveBeenCalled();
   });
 });

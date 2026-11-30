@@ -1,6 +1,6 @@
 # Model improvement review — 29 November 2026
 
-The greater-than-90% accuracy target has not been achieved. The current four-process network FedAvg run reports 69.87% accuracy, 75.00% recall and 64.12% F1 on hospital-local held-out counts. This review did not retrain, replace or activate that model.
+This review concerns the original PIMA profile, where the greater-than-90% accuracy target was not achieved. Its four-process network FedAvg run reported 69.87% accuracy, 75.00% recall and 64.12% F1 on hospital-local held-out counts. This experiment did not retrain, replace or activate that model. A later [separate Kaggle clinical-demographic profile](KAGGLE_CLINICAL_PROFILE.md) uses different features and labels and has its own benchmark; its results are not a comparable PIMA improvement.
 
 ## Bounded threshold experiment
 

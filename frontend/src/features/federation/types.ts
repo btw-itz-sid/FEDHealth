@@ -5,7 +5,7 @@ export interface Federation {
   participants: Participant[]; receivedCount: number; evaluatedCount: number;
   expiresAt: string; createdAt: string; modelId: string | null; protocolId: string;
   trainingCounts?: Record<string, number>; evaluations?: Record<string, { testCount: number }>;
-  rounds?: TraceRound[]; metrics?: { accuracy: number; recall: number; f1_score: number; num_test_samples: number } | null;
+  rounds?: TraceRound[]; metrics?: { accuracy: number; recall: number; f1_score: number; num_test_samples: number; precision?: number; confusion_matrix?: number[][] } | null;
   submittedHospitalIds?: string[];
 }
 export interface FederationCreated { session: Federation; credentials: (Participant & { key: string })[] }

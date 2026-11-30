@@ -1,5 +1,22 @@
 # Local four-client verification — 29 November 2026
 
+## Updated clinical-profile acceptance — 30 November 2026
+
+The newer Kaggle profile is now the approved model in the **local development workspace**. The original PIMA run below remains historical evidence, with its original scores and activation state at that time.
+
+- Clinical session: `2f1ca9e1-b254-48fa-bdf0-bedfef1abcc1`; candidate `network_fedavg_2f1ca9e1b25448fabdf0bedfef1abcc1`; version `network-clinical-v1-2f1ca9e1b254`.
+- Four separate Python client processes completed 40 authenticated HTTP rounds. Each read one 23,991-row public-data partition locally. Combined training: 61,412; reserved validation: 15,356; final test: 19,196.
+- Accuracy **95.93%**, precision **81.61%**, recall **68.97%**, F1 **74.76%**. Confusion matrix `[[17256,261],[521,1158]]`. Majority-negative baseline accuracy **91.25%** with zero positive recall. These scores are for a separate current-status classification task with HbA1c/glucose, not a PIMA accuracy improvement or clinical validation.
+- Every final parameter matched the frozen offline benchmark exactly (maximum absolute error 0). Actual candidate inference matched direct calculation. Evidence: `tmp/network-rehearsal-20261129-181455/evidence.json` and `candidate-parity.json`.
+- Administrator release review activated the candidate locally and retained the prior PIMA model for reviewed rollback. Public Render deployment remains on hold.
+- Browser walkthrough rejected an empty clinical form. Fictional example A returned **0.1%** (unrounded probability 0.001189), and its saved history showed all eight inputs and the clinical model version. Older PIMA history remained visible. This example is an application check, not an additional accuracy test.
+- Local readiness checks passed for DB/ML health and active model availability; unauthenticated history requests returned 401. Services were restarted for the walkthrough; no account role or credential changed.
+- An encrypted read-only source snapshot was restored into a new temporary loopback PostgreSQL cluster. All nine table counts and available artifact/CSV checksums matched. A separate restored API/ML pair retained login and served/saved a fictional clinical assessment. The source had 50 registry rows but only 15 available model artifacts; **35 inactive historical files were already missing** and are explicitly reported. Status: `passed-with-source-artifact-gaps`, evidence `tmp/database-restore-2026-11-30T05-19-18-022Z/evidence.json`. This is not a retained backup or public failover acceptance.
+
+The [clinical-profile report](KAGGLE_CLINICAL_PROFILE.md) documents source provenance, duplicate/conflict removal, validation-only selection, class imbalance and reproduction commands. The Windows client launcher passed syntax/dependency checks; its native GUI was not visually tested in this tool environment. Actual independent training was verified through the Python agents.
+
+## Original PIMA acceptance
+
 The existing local development administrator signed in through the actual React login form. The frontend ran at `http://127.0.0.1:5173`, Nest API at port 3001, and FastAPI at port 8000. The old ML worker was identified by its exact listener PID and this checkout's virtualenv parent, then restarted to load the new artifact route. No public release, database cutover, account role change or credential change was performed.
 
 ## Recorded run

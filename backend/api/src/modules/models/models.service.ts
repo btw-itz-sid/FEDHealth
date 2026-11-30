@@ -185,6 +185,8 @@ export class ModelsService implements OnModuleInit {
             modelType: mlModel.model_type,
             trainingMethod: mlModel.training_method,
             metrics: mlModel.metrics,
+            featureColumns: mlModel.feature_columns,
+            trainingConfig: mlModel.training_config,
           });
           synced++;
         }
