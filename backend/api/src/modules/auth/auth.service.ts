@@ -194,6 +194,7 @@ export class AuthService {
       lastName: user.lastName,
       role: user.role,
       isActive: user.isActive,
+      hospitalId: user.hospitalId,
       consentGiven: user.consentGiven,
       lastLoginAt: user.lastLoginAt,
       createdAt: user.createdAt,

@@ -1,4 +1,5 @@
 import { enumFilter, pagination } from '../../config/query-validation';
+import { ResearchActor, hospitalScope, assertHospitalAccess } from '../../config/research-access';
 import { mlRequestOptions } from '../../config/security';
 import {
   Injectable,
@@ -52,7 +53,8 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     );
   }
 
-  async create(dto: CreateExperimentDto, userId: string) {
+  async create(dto: CreateExperimentDto, userId: string, actor?: ResearchActor) {
+    const scope = actor ? hospitalScope(actor) : undefined;
     if (dto.hospitalDatasetIds) {
       if (dto.hospitalDatasetIds.length !== 4 || new Set(dto.hospitalDatasetIds).size !== 4) {
         throw new BadRequestException('Assign four distinct datasets to Hospital A–D');
@@ -68,6 +70,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
         if (!source || source.status !== DatasetStatus.VALID) {
           throw new BadRequestException('Every hospital needs an available validated dataset');
         }
+        if (actor) assertHospitalAccess(source, actor);
       }
     }
     const dataset = await this.datasetRepository.findOne({ where: { id: dto.datasetId } });
@@ -77,6 +80,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     if (dataset.status !== DatasetStatus.VALID) {
       throw new BadRequestException(`Dataset is not valid (status: ${dataset.status})`);
     }
+    if (actor) assertHospitalAccess(dataset, actor);
 
     const isCentralized = dto.trainingMethod === TrainingMethod.CENTRALIZED;
     let partitionType = dto.partitionType;
@@ -100,6 +104,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
 
     const experiment = this.experimentRepository.create({
       ...dto,
+      hospitalId: scope ?? null,
       partitionType,
       dpConfig,
       createdBy: userId,
@@ -283,6 +288,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
           modelType: result.model_type,
           trainingMethod: result.training_config?.dp_enabled ? 'fedavg_dp' : result.training_method,
           datasetId: experiment.datasetId,
+          hospitalId: experiment.hospitalId,
           experimentId,
           featureColumns: result.feature_columns,
           trainingConfig: result.training_config,
@@ -341,7 +347,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     limit?: number;
     status?: ExperimentStatus;
     trainingMethod?: TrainingMethod;
-  }) {
+  }, actor?: ResearchActor) {
     const { page, limit } = pagination(options);
     enumFilter(options.status, ExperimentStatus, 'status');
     enumFilter(options.trainingMethod, TrainingMethod, 'trainingMethod');
@@ -350,6 +356,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     const queryBuilder = this.experimentRepository
       .createQueryBuilder('exp')
       .orderBy('exp.createdAt', 'DESC');
+    if (actor) { const scope = hospitalScope(actor); if (scope) queryBuilder.andWhere('exp.hospitalId = :hospitalId', { hospitalId: scope }); }
 
     if (options.status) {
       queryBuilder.andWhere('exp.status = :status', { status: options.status });
@@ -368,16 +375,17 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     return { items, total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, actor?: ResearchActor) {
     const experiment = await this.experimentRepository.findOne({
       where: { id },
     });
     if (!experiment) throw new NotFoundException('Experiment not found');
+    if (actor) assertHospitalAccess(experiment, actor);
     return experiment;
   }
 
-  async getMetrics(id: string) {
-    const experiment = await this.findOne(id);
+  async getMetrics(id: string, actor?: ResearchActor) {
+    const experiment = await this.findOne(id, actor);
     return {
       experimentId: id,
       status: experiment.status,
@@ -387,8 +395,8 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     };
   }
 
-  async getRounds(id: string) {
-    await this.findOne(id);
+  async getRounds(id: string, actor?: ResearchActor) {
+    await this.findOne(id, actor);
     const rounds = await this.roundRepository.find({
       where: { experimentId: id },
       order: { roundNumber: 'ASC' },
@@ -396,8 +404,8 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     return { experimentId: id, rounds };
   }
 
-  async cancel(id: string, userId: string) {
-    const experiment = await this.findOne(id);
+  async cancel(id: string, userId: string, actor?: ResearchActor) {
+    const experiment = await this.findOne(id, actor);
     if (experiment.createdBy !== userId) throw new ForbiddenException('Only the creator can cancel this queued run');
     if (experiment.status !== ExperimentStatus.QUEUED) {
       throw new BadRequestException(

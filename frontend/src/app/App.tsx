@@ -38,6 +38,10 @@ function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?
     return <Navigate to="/" replace />;
   }
 
+  if (roles?.includes('researcher') && user?.role === 'researcher' && !user.hospitalId) {
+    return <section className="card"><h1 className="text-xl font-medium">Hospital assignment needed</h1><p className="text-sm text-[var(--color-text-secondary)] mt-3">Ask your workspace administrator to assign your research account to a hospital. This keeps each hospital’s research data separate.</p></section>;
+  }
+
   return <>{children}</>;
 }
 

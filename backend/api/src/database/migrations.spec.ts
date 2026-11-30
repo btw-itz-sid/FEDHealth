@@ -3,6 +3,7 @@ const { uuid_ossp } = require('@electric-sql/pglite/contrib/uuid_ossp');
 import { QueryRunner, DataSource } from 'typeorm';
 import { InitialSchema1795132800000 } from './migrations/1795132800000-InitialSchema';
 import { LaunchPersistence1795219200000 } from './migrations/1795219200000-LaunchPersistence';
+import { HospitalBoundaries1795996800000 } from './migrations/1795996800000-HospitalBoundaries';
 import { User } from '../modules/users/entities/user.entity';
 import { Prediction } from '../modules/predictions/entities/prediction.entity';
 
@@ -18,6 +19,7 @@ describe('Fresh staging PostgreSQL schema', () => {
     } as QueryRunner;
     await new InitialSchema1795132800000().up(runner);
     await new LaunchPersistence1795219200000().up(runner);
+    await new HospitalBoundaries1795996800000().up(runner);
   }, 60000);
   afterAll(async () => { await database?.close(); });
 
@@ -31,6 +33,15 @@ describe('Fresh staging PostgreSQL schema', () => {
 
   it('rejects initial migration over an existing workspace', async () => {
     await expect(new InitialSchema1795132800000().up(runner)).rejects.toThrow('empty database');
+  });
+
+  it('keeps legacy records unassigned and enforces valid hospital references', async () => {
+    const model = (await database.query<{ hospitalId: string | null }>('SELECT "hospitalId" FROM ml_models LIMIT 1')).rows[0];
+    expect(model.hospitalId).toBeNull();
+    await expect(database.query(`UPDATE ml_models SET "hospitalId" = '00000000-0000-4000-8000-000000000001'`)).rejects.toThrow();
+    const hospital = (await database.query<{ id: string }>(`INSERT INTO hospitals(name) VALUES ('Test institution') RETURNING id`)).rows[0];
+    await database.query('UPDATE ml_models SET "hospitalId" = $1', [hospital.id]);
+    await expect(database.query('DELETE FROM hospitals WHERE id = $1', [hospital.id])).rejects.toThrow();
   });
 
   it('builds valid PostgreSQL entity metadata for the hidden recovery hash', async () => {

@@ -4,6 +4,7 @@ import api from '@/lib/api';
 interface User {
   id: string; email: string; firstName: string; lastName: string;
   role: 'patient' | 'researcher' | 'admin'; isActive: boolean;
+  hospitalId?: string | null;
 }
 interface Registration { email: string; password: string; firstName: string; lastName: string }
 interface AuthContextType {

@@ -1,4 +1,5 @@
 import { enumFilter, pagination } from '../../config/query-validation';
+import { ResearchActor, hospitalScope, assertHospitalAccess } from '../../config/research-access';
 import { mlRequestOptions } from '../../config/security';
 import {
   Injectable,
@@ -49,7 +50,9 @@ export class DatasetsService implements OnModuleInit {
     name: string,
     description: string,
     userId: string,
+    actor?: ResearchActor,
   ) {
+    const hospitalId = actor ? hospitalScope(actor) ?? null : null;
     // Validate file type
     if (!file) throw new BadRequestException('Choose a CSV file to upload');
     if (typeof name !== 'string' || !name.trim() || name.length > 200 || typeof description !== 'string' || description.length > 2000) throw new BadRequestException('Dataset name is required (up to 200 characters); description must be at most 2000 characters');
@@ -76,6 +79,7 @@ export class DatasetsService implements OnModuleInit {
       }
     }
     const dataset = this.datasetRepository.create({
+      hospitalId,
       csvBytes,
       name: name.trim(),
       description: description.trim(),
@@ -153,12 +157,13 @@ export class DatasetsService implements OnModuleInit {
     }
   }
 
-  async findAll(options: { page?: number; limit?: number; userId?: string }) {
+  async findAll(options: { page?: number; limit?: number; userId?: string }, actor?: ResearchActor) {
     const { page, limit } = pagination(options);
 
     const skip = (page - 1) * limit;
 
     const where: any = {};
+    if (actor) { const scope = hospitalScope(actor); if (scope) where.hospitalId = scope; }
     if (options.userId) {
       where.uploadedBy = options.userId;
     }
@@ -173,7 +178,7 @@ export class DatasetsService implements OnModuleInit {
     return { items: items.map(({ filepath, ...dataset }) => dataset), total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, actor?: ResearchActor) {
     const dataset = await this.datasetRepository.findOne({
       where: { id },
     });
@@ -182,12 +187,13 @@ export class DatasetsService implements OnModuleInit {
       throw new NotFoundException('Dataset not found');
     }
 
+    if (actor) assertHospitalAccess(dataset, actor);
     const { filepath, ...publicDataset } = dataset;
     return publicDataset;
   }
 
-  async getValidation(id: string) {
-    const dataset = await this.findOne(id);
+  async getValidation(id: string, actor?: ResearchActor) {
+    const dataset = await this.findOne(id, actor);
     return {
       id: dataset.id,
       name: dataset.name,

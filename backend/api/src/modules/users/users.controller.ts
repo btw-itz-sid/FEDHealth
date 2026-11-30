@@ -4,12 +4,18 @@ import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard, Roles } from '../auth/guards/roles.guard';
 import { UserRole } from './entities/user.entity';
-import { IsEnum } from 'class-validator';
+import { IsEnum, IsUUID, ValidateIf } from 'class-validator';
 import { Request } from 'express';
 
 class UpdateRoleDto {
   @IsEnum(UserRole)
   role: UserRole;
+}
+
+class AssignHospitalDto {
+  @ValidateIf((_object, value) => value !== null)
+  @IsUUID()
+  hospitalId: string | null;
 }
 
 @ApiTags('Admin')
@@ -18,6 +24,12 @@ class UpdateRoleDto {
 @ApiCookieAuth()
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
+
+  @Patch(':id/hospital')
+  @Roles(UserRole.ADMIN)
+  assignHospital(@Param('id', ParseUUIDPipe) id: string, @Body() dto: AssignHospitalDto, @Req() req: Request) {
+    return this.usersService.assignHospital(id, dto.hospitalId, (req.user as any).id);
+  }
 
   @Get()
   @Roles(UserRole.ADMIN)

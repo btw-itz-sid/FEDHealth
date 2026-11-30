@@ -32,6 +32,9 @@ export enum PartitionType {
 
 @Entity('experiments')
 export class Experiment {
+  @Column('uuid', { nullable: true })
+  @Index()
+  hospitalId: string | null;
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -171,4 +174,3 @@ export class ExperimentRound {
   @CreateDateColumn()
   createdAt: Date;
 }
-

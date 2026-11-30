@@ -1,4 +1,5 @@
 import { join } from 'path';
+import { ResearchActor, hospitalScope, assertHospitalAccess } from '../../config/research-access';
 import { modelDirectory, readModelArtifacts, writeAtomically } from '../../config/persistent-files';
 import { OnModuleInit } from '@nestjs/common';
 import { enumFilter, pagination } from '../../config/query-validation';
@@ -9,9 +10,10 @@ import { DataSource, Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { MlModel, ModelStatus } from './entities/ml-model.entity';
 import { AuditService } from '../audit/audit.service';
-import { AuditAction } from '../audit/entities/audit-log.entity';
+import { AuditAction, AuditLog } from '../audit/entities/audit-log.entity';
 
 export interface RegisterModelInput {
+  hospitalId?: string | null;
   modelId: string;
   modelVersion: string;
   modelType: string;
@@ -53,12 +55,13 @@ export class ModelsService implements OnModuleInit {
     }
   }
 
-  async findAll(options: { page?: number; limit?: number; status?: ModelStatus }) {
+  async findAll(options: { page?: number; limit?: number; status?: ModelStatus }, actor?: ResearchActor) {
     const { page, limit } = pagination(options);
     enumFilter(options.status, ModelStatus, 'status');
     const skip = (page - 1) * limit;
 
     const where: any = {};
+    if (actor) { const scope = hospitalScope(actor); if (scope) where.hospitalId = scope; }
     if (options.status) where.status = options.status;
 
     const [items, total] = await this.modelRepository.findAndCount({
@@ -71,9 +74,10 @@ export class ModelsService implements OnModuleInit {
     return { items, total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, actor?: ResearchActor) {
     const model = await this.modelRepository.findOne({ where: { id } });
     if (!model) throw new NotFoundException('Model not found');
+    if (actor) assertHospitalAccess(model, actor);
     return model;
   }
 
@@ -100,16 +104,8 @@ export class ModelsService implements OnModuleInit {
       }),
     );
 
-    // The first model ever trained serves predictions until one is chosen.
-    // The partial unique index makes concurrent registrations race safely.
-    if (!(await this.modelRepository.exists({ where: { isActive: true } }))) {
-      try {
-        await this.modelRepository.update({ id: model.id }, { isActive: true });
-        model.isActive = true;
-      } catch {
-        // Another model became active first
-      }
-    }
+    // A ready artifact is a candidate. Only an explicit administrator action
+    // can promote it; training never changes the model serving assessments.
 
     await this.auditService.log({
       action: AuditAction.MODEL_CREATED,
@@ -122,7 +118,10 @@ export class ModelsService implements OnModuleInit {
     return publicModel;
   }
 
-  async activate(id: string, userId: string) {
+  async activate(id: string, userId: string, reason: string) {
+    if (typeof reason !== 'string' || reason.trim().length < 10 || reason.trim().length > 1000) {
+      throw new BadRequestException('Record a model review reason between 10 and 1000 characters');
+    }
     const model = await this.findOne(id);
     if (model.status !== ModelStatus.READY) {
       throw new BadRequestException(`Cannot activate a model with status '${model.status}'`);
@@ -146,16 +145,17 @@ export class ModelsService implements OnModuleInit {
     }
 
     await this.dataSource.transaction(async (manager) => {
+      // Serialize releases across API replicas. The unique active-model index
+      // remains a second constraint; a failed transaction preserves the old model.
+      await manager.query('SELECT pg_advisory_xact_lock(7854401)');
+      const previous = await manager.findOne(MlModel, { where: { isActive: true } });
       await manager.update(MlModel, { isActive: true }, { isActive: false });
       await manager.update(MlModel, { id }, { isActive: true });
-    });
-
-    await this.auditService.log({
-      action: AuditAction.ADMIN_ACTION,
-      userId,
-      resourceType: 'model',
-      resourceId: id,
-      metadata: { event: 'model_activated', modelId: model.modelId },
+      await manager.save(AuditLog, {
+        action: AuditAction.ADMIN_ACTION, userId, resourceType: 'model', resourceId: id,
+        metadata: { event: 'model_activated', modelId: model.modelId,
+          previousModelId: previous?.modelId ?? null, reason: reason.trim() },
+      });
     });
 
     return { ...model, isActive: true };

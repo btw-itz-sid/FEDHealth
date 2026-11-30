@@ -3,6 +3,7 @@ import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/commo
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User, UserRole } from './entities/user.entity';
+import { Hospital } from './entities/hospital.entity';
 import { AuditService } from '../audit/audit.service';
 import { AuditAction } from '../audit/entities/audit-log.entity';
 
@@ -12,6 +13,7 @@ export class UsersService {
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
     private readonly auditService: AuditService,
+    @InjectRepository(Hospital) private readonly hospitals: Repository<Hospital>,
   ) {}
 
   async findAll(options: { page?: number; limit?: number; role?: UserRole }) {
@@ -23,7 +25,7 @@ export class UsersService {
       .createQueryBuilder('user')
       .select([
         'user.id', 'user.email', 'user.firstName', 'user.lastName',
-        'user.role', 'user.isActive', 'user.createdAt', 'user.lastLoginAt',
+        'user.role', 'user.isActive', 'user.createdAt', 'user.lastLoginAt', 'user.hospitalId',
       ])
       .orderBy('user.createdAt', 'DESC');
 
@@ -56,6 +58,28 @@ export class UsersService {
     });
 
     return { id: user.id, email: user.email, role: user.role };
+  }
+
+  async listHospitals() {
+    return this.hospitals.find({ order: { name: 'ASC' }, take: 200 });
+  }
+
+  async createHospital(name: string, adminId: string) {
+    const hospital = await this.hospitals.save(this.hospitals.create({ name: name.trim() }));
+    await this.auditService.log({ action: AuditAction.ADMIN_ACTION, userId: adminId,
+      resourceType: 'hospital', resourceId: hospital.id, metadata: { event: 'hospital_created' } });
+    return hospital;
+  }
+
+  async assignHospital(userId: string, hospitalId: string | null, adminId: string) {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) throw new NotFoundException('User not found');
+    if (hospitalId && !await this.hospitals.exists({ where: { id: hospitalId } })) throw new NotFoundException('Hospital not found');
+    const previousHospitalId = user.hospitalId;
+    await this.userRepository.update(userId, { hospitalId });
+    await this.auditService.log({ action: AuditAction.ADMIN_ACTION, userId: adminId,
+      resourceType: 'user', resourceId: userId, metadata: { event: 'hospital_membership_changed', previousHospitalId, hospitalId } });
+    return { id: userId, hospitalId };
   }
 
   async deactivate(userId: string, adminId: string) {

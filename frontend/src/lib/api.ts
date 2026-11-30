@@ -171,8 +171,8 @@ class ApiClient {
     return this.request<any>(`/models/${id}`);
   }
 
-  async activateModel(id: string) {
-    return this.request<any>(`/models/${id}/activate`, { method: 'POST' });
+  async activateModel(id: string, reason: string) {
+    return this.request<any>(`/models/${id}/activate`, { method: 'POST', body: { reason } });
   }
 
   // ---- Admin ----
@@ -182,6 +182,16 @@ class ApiClient {
 
   async getUsers(page = 1, limit = 20) {
     return this.request<any>(`/users?page=${page}&limit=${limit}`);
+  }
+
+  async getHospitals() {
+    return this.request<{ id: string; name: string }[]>('/hospitals');
+  }
+  async createHospital(name: string) {
+    return this.request<{ id: string; name: string }>('/hospitals', { method: 'POST', body: { name } });
+  }
+  async assignHospital(userId: string, hospitalId: string | null) {
+    return this.request(`/users/${userId}/hospital`, { method: 'PATCH', body: { hospitalId } });
   }
 
   async updateUserRole(userId: string, role: string) {

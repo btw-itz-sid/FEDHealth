@@ -13,6 +13,7 @@ export enum UserRole {
 }
 
 export interface User {
+  hospitalId?: string | null;
   id: string;
   email: string;
   firstName: string;
