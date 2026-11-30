@@ -1,8 +1,8 @@
 # Public deployment candidate
 
-For the selected free staging/demo setup, follow [FREE_STAGING.md](FREE_STAGING.md). The instructions below describe the separate paid single-server profile. The free-staging image passed Linux build/runtime-package checks on 28 November; see `DEMO_VERIFICATION.md`. The paid Compose profile and public deployment still require their own acceptance run.
+For the selected free staging/demo setup, follow [FREE_STAGING.md](FREE_STAGING.md). The instructions below describe the separate paid single-server profile, which still requires its own acceptance run. The public free-staging release is documented in [PUBLIC_RELEASE_VERIFICATION.md](PUBLIC_RELEASE_VERIFICATION.md).
 
-This repository has a portable single-server deployment configuration. It has **not** been deployed to a public URL. Docker is unavailable on the current development machine, so image builds, fresh-database migration execution, HTTPS and volume restore still require a staging run.
+This document describes the separate paid single-server configuration, which has not been deployed or accepted. The free Render/Neon research demo is public; its exact release and acceptance evidence are in [PUBLIC_RELEASE_VERIFICATION.md](PUBLIC_RELEASE_VERIFICATION.md). Docker remains unavailable on the development machine; Linux CI builds the staging image. The paid profile still needs its own HTTPS, migration and volume-restore acceptance.
 
 ## Service layout
 

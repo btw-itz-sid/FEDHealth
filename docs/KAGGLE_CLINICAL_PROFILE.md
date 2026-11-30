@@ -1,5 +1,7 @@
 # Kaggle clinical-demographic research profile
 
+Public rollout update: a separate four-client public run completed and its reviewed model is active on Render. See [PUBLIC_RELEASE_VERIFICATION.md](PUBLIC_RELEASE_VERIFICATION.md) for its session, exact parameter parity, assessment and restart checks. Local model/session IDs below remain local evidence.
+
 The new `clinical-poly-logreg-v1` profile uses a separate schema from PIMA. The reference four-hospital experiment achieved **95.93% accuracy, 68.97% positive-class recall and 74.76% F1** on 19,196 held-out records. The negative-majority baseline achieved 91.25% accuracy with zero positive recall. These results do not establish clinical validity or a comparable improvement over the PIMA population.
 
 ## Source and audit
