@@ -1,0 +1,66 @@
+{
+  "syntheticOnly": true,
+  "checks": {
+    "allFourValidWithoutWarnings": true,
+    "uniqueFeatureRecordsAcrossHospitals": true,
+    "disjointReproducibleSplits": true,
+    "bothLabelsInEverySplit": true,
+    "invalidFileRejectedByValidatorAndClient": true,
+    "threeLocalClientUpdateRoundsAndFedAvgArithmetic": true,
+    "threeRoundBrowserSimulationMlPath": true
+  },
+  "verificationScope": "In-process application validator, hospital-client functions and ML simulation. No browser upload or four-process HTTP session was started with these new mock files.",
+  "hospitals": [
+    {
+      "file": "01_Hospital_A_MOCK.csv",
+      "rows": 160,
+      "train": 102,
+      "validation": 26,
+      "heldOutTest": 32,
+      "outcome0": 125,
+      "outcome1": 35,
+      "fedAvgTrainingWeight": 0.18149466192170818
+    },
+    {
+      "file": "02_Hospital_B_MOCK.csv",
+      "rows": 200,
+      "train": 128,
+      "validation": 32,
+      "heldOutTest": 40,
+      "outcome0": 134,
+      "outcome1": 66,
+      "fedAvgTrainingWeight": 0.2277580071174377
+    },
+    {
+      "file": "03_Hospital_C_MOCK.csv",
+      "rows": 240,
+      "train": 153,
+      "validation": 39,
+      "heldOutTest": 48,
+      "outcome0": 147,
+      "outcome1": 93,
+      "fedAvgTrainingWeight": 0.2722419928825623
+    },
+    {
+      "file": "04_Hospital_D_MOCK.csv",
+      "rows": 280,
+      "train": 179,
+      "validation": 45,
+      "heldOutTest": 56,
+      "outcome0": 131,
+      "outcome1": 149,
+      "fedAvgTrainingWeight": 0.3185053380782918
+    }
+  ],
+  "totals": {
+    "records": 880,
+    "train": 562,
+    "validation": 142,
+    "heldOutTest": 176
+  },
+  "invalidExample": {
+    "file": "validation-only/05_INVALID_missing_Outcome.csv",
+    "expectedError": "Missing required columns: Outcome"
+  },
+  "qualityNote": "Synthetic compatibility checks do not measure clinical accuracy. No deployed model was activated or replaced."
+}

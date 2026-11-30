@@ -1,8 +1,11 @@
 # FedHealth — application demo and viva guide
 
+## Latest architecture and measured results
+Use [LOCAL_NETWORK_VERIFICATION.md](LOCAL_NETWORK_VERIFICATION.md) for the 29 November four-process HTTP client run, actual results and local app path. [network-hospital-clients.md](network-hospital-clients.md) explains its data flow and operation. The older guide below describes previous simulation/baseline runs; its “current serving model” references are historical. Check the live local registry before presenting a model/version.
+
 Use this alongside the working app. Report and PPT preparation are handled separately.
 
-**Current serving model:** the accuracy-focused follow-up added a separately labeled centralized Random Forest prediction baseline. It is active for assessments at 75.97% test accuracy on seed 42. The original FedAvg proof is still 72.73%, with its original nine-parameter trace. Do not describe the Random Forest as FedAvg. See `MODEL_IMPROVEMENT.md` for methods, different development-training budgets and exploratory-evaluation limits.
+**Historical prediction baseline:** the accuracy-focused follow-up added a separately labeled centralized Random Forest prediction baseline. It previously served assessments and measured 75.97% test accuracy on seed 42. The original FedAvg proof is still 72.73%, with its original nine-parameter trace. Do not describe the Random Forest as FedAvg. See `MODEL_IMPROVEMENT.md` for methods, different development-training budgets and exploratory-evaluation limits.
 
 ## Your opening explanation (about 45 seconds)
 

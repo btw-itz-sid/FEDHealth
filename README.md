@@ -2,9 +2,9 @@
 
 # 🏥 FedHealth
 
-### Privacy-Preserving Federated Learning for Diabetes Risk Prediction
+### Federated Learning for Diabetes Research
 
-A full-stack research application that simulates collaborative model training across hospital partitions of public data. FedAvg combines parameter updates and sample counts; the current simulation runs in one process.
+A full-stack research application with four independent hospital clients and a persistent FedAvg coordinator, alongside a separately labelled CSV training simulator. Clients train on local CSVs and send parameter updates and sample counts. Use public or fictional records for the research demo.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white)](https://react.dev/)
@@ -18,13 +18,13 @@ A full-stack research application that simulates collaborative model training ac
 
 ## 📖 What is FedHealth?
 
-FedHealth is a research platform built for a final-year engineering project. It shows how **Federated Learning (FL)** can be applied to healthcare — specifically diabetes risk prediction — while keeping patient data private.
+FedHealth is a research platform built for a final-year engineering project. It demonstrates **Federated Learning (FL)** for diabetes research. In the independent-client workflow, raw CSV rows remain on each client machine. The coordinator can see individual updates, so the project does not provide a complete privacy guarantee.
 
 ### The Problem
-Hospitals have valuable patient data that could improve ML models, but **they can't share it** due to privacy regulations (HIPAA, GDPR).
+Hospitals may have different datasets and data-sharing restrictions. The project explores how they can collaborate through model updates while retaining raw records locally.
 
 ### The Solution — Federated Learning
-Instead of sending data to a central server, each hospital trains a model locally and sends only the **model weight updates** (numbers, not records) to a central aggregator. The aggregator combines updates using **FedAvg** and sends the improved global model back.
+Each hospital trains from the same starting model and sends **parameter changes and training counts** to a central aggregator. The aggregator combines them using **sample-weighted FedAvg** and sends updated global parameters back. Model quality is measured on held-out records. The following sketch is illustrative; the implemented network workflow has four hospitals, as shown in the [client architecture](docs/network-hospital-clients.md).
 
 ```
   Hospital A          Hospital B          Hospital C
@@ -57,7 +57,13 @@ Instead of sending data to a central server, each hospital trains a model locall
                      └─────────────┘
 ```
 
-> **Implementation scope**: the FedAvg aggregation function receives parameter updates and sample counts, not patient records. Hospitals are simulated partitions of a public CSV in one Python process; preprocessing uses pooled training statistics. This does not establish network isolation or a privacy guarantee.
+> **Implementation scope**: Hospital federation uses four independent Python clients, authenticated HTTP and shared fixed preprocessing constants. Training simulations run inside one ML service and store uploaded CSVs. The legacy single-CSV simulator fits preprocessing on pooled training records; separate-hospital mode uses fixed constants. Secure aggregation and clinical validation are not implemented. See the [actual local verification](docs/LOCAL_NETWORK_VERIFICATION.md) for tested scope.
+
+### Mock files for a fresh clone
+
+[examples/mock-hospitals](examples/mock-hospitals) contains four entirely fictional training CSVs (160, 200, 240 and 280 records), plus a separate deliberately invalid CSV for a missing-Outcome validation example. Follow [START_HERE.txt](examples/mock-hospitals/START_HERE.txt) for client connection and browser-simulation instructions. These files test application behavior and do not establish real-patient performance. Source checksums and local verification details are included in the folder.
+
+The [PIMA model improvement review](docs/MODEL_IMPROVEMENT_REVIEW.md) records the three-split threshold experiment. Tuning did not improve mean accuracy or F1 and remains disabled by default for that profile. The separate [Kaggle clinical-demographic profile](docs/KAGGLE_CLINICAL_PROFILE.md) achieved 95.93% accuracy, 68.97% positive-class recall and 74.76% F1 in its reference held-out benchmark. It uses different features and current-status labels, so its scores cannot be presented as a PIMA or future-risk improvement. The source has a 91.25% negative-majority test baseline and no independently established clinical validity.
 
 ---
 
@@ -219,7 +225,7 @@ Public registration creates a personal account. For a new database, run the init
 
 The live application focuses on assessments, datasets, training and results. Presentation routes and contextual viva drawers are removed from normal navigation. Offline explanation material remains in `docs/VIVA_GUIDE.md` and `docs/architecture.md`. Recorded FedAvg payloads remain available inside completed experiment evidence.
 
-The default application flow is **Train model → Results → Assessment**; dataset/registry controls and detailed charts are under advanced disclosures. The [prediction improvement](docs/MODEL_IMPROVEMENT.md) adds development-only CV model selection and a separately labeled centralized Random Forest baseline (75.97% on the existing seed-42 holdout; 78.35% mean over three overlapping holdouts). It is the current assessment model; the original FedAvg proof remains a separate research experiment. These exploratory measurements do not establish clinical validity.
+The research entry point is **Hospital federation → Model registry review → Assessment**. Four independently run Python clients keep their CSVs local; see [client setup](docs/network-hospital-clients.md) and the [actual local verification](docs/LOCAL_NETWORK_VERIFICATION.md). Central CSV training remains separately labeled **Training simulations**; dataset/registry controls and detailed charts are under advanced disclosures. The [prediction improvement](docs/MODEL_IMPROVEMENT.md) adds development-only CV model selection and a separately labeled centralized Random Forest baseline (75.97% on the existing seed-42 holdout; 78.35% mean over three overlapping holdouts). These are historical baseline measurements; the model registry identifies the currently approved assessment model. The original FedAvg simulation remains separate from independent network-client sessions. These exploratory measurements do not establish clinical validity.
 
 New experiments use protocol v2: **491 training / 123 validation / 154 final test** records at the default PIMA settings. Rounds use validation; final cards use test. Legacy results are preserved and comparison mismatches are flagged.
 
@@ -275,7 +281,7 @@ The app uses HttpOnly cookie sessions, and a private service key is required bet
 | **Audit Logging** | All security-relevant events logged |
 | **Ownership Scoping** | Patients only see their own predictions |
 | **Noise experiment** | Optional seeded clipping and Gaussian noise; not certified DP |
-| **Aggregation contract** | FedAvg receives updates and counts; logical hospital partitions share one process |
+| **Aggregation contract** | Hospital federation receives updates/counts over authenticated HTTP; CSV simulation remains a separate mode |
 
 ---
 

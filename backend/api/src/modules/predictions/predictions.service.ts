@@ -14,6 +14,9 @@ import { AuditService } from '../audit/audit.service';
 import { AuditAction } from '../audit/entities/audit-log.entity';
 import { CreatePredictionDto } from './dto/prediction.dto';
 import { ModelsService } from '../models/models.service';
+import { ClinicalPredictionDto } from './dto/clinical-prediction.dto';
+import { CLINICAL_FEATURES } from '../federation/clinical-protocol';
+import { PROTOCOL } from '../federation/protocol';
 
 @Injectable()
 export class PredictionsService {
@@ -33,25 +36,46 @@ export class PredictionsService {
   }
 
   async create(dto: CreatePredictionDto, userId: string) {
+    const { modelId, ...features } = dto;
+    return this.createFeatures(features, modelId, userId, false);
+  }
+
+  async createClinical(dto: ClinicalPredictionDto, userId: string) {
+    const { modelId, ...features } = dto;
+    return this.createFeatures(features, modelId, userId, true);
+  }
+
+  private clinicalModel(model: { featureColumns?: string[] }) {
+    const columns = model.featureColumns?.length ? model.featureColumns : PROTOCOL.features;
+    const same = (features: string[]) => columns.length === features.length && features.every(name => columns.includes(name));
+    if (same(CLINICAL_FEATURES)) return true;
+    if (same(PROTOCOL.features)) return false;
+    throw new ServiceUnavailableException('The active model has an unsupported input profile. Ask an administrator to review it.');
+  }
+
+  async modelInfo() {
+    const active = await this.modelsService.getActive();
+    if (!active || active.status !== 'ready') throw new ServiceUnavailableException('No active assessment model is ready.');
+    const clinical = this.clinicalModel(active);
+    return { modelId: active.modelId, modelVersion: active.modelVersion, trainingMethod: active.trainingMethod,
+      inputProfile: clinical ? 'clinical-demographic-v1' : 'pima-v1',
+      featureColumns: clinical ? CLINICAL_FEATURES : PROTOCOL.features };
+  }
+
+  private async createFeatures(features: Record<string, string | number>, requestedModel: string | undefined, userId: string, clinical: boolean) {
     const active = await this.modelsService.getActive();
     if (!active || active.status !== 'ready') throw new ServiceUnavailableException('Assessments are temporarily unavailable because no active model is ready.');
-    if (dto.modelId && dto.modelId !== active.modelId) throw new BadRequestException('Assessments use the current active model. Refresh the page and try again.');
+    if (requestedModel && requestedModel !== active.modelId) throw new BadRequestException('Assessments use the current active model. Refresh the page and try again.');
+    if (this.clinicalModel(active) !== clinical) throw new BadRequestException('The active model uses a different input profile. Refresh the assessment form.');
     const modelId = active.modelId;
 
     let mlResponse: Response;
     try {
-      mlResponse = await fetch(`${this.mlServiceUrl}/api/v1/ml/predict`, {
+      mlResponse = await fetch(`${this.mlServiceUrl}/api/v1/ml/predict${clinical ? '/clinical' : ''}`, {
         method: 'POST',
         ...mlRequestOptions(this.configService),
         body: JSON.stringify({
-          Pregnancies: dto.Pregnancies,
-          Glucose: dto.Glucose,
-          BloodPressure: dto.BloodPressure,
-          SkinThickness: dto.SkinThickness,
-          Insulin: dto.Insulin,
-          BMI: dto.BMI,
-          DiabetesPedigreeFunction: dto.DiabetesPedigreeFunction,
-          Age: dto.Age,
+          ...features,
           model_id: modelId,
         }),
       });
@@ -71,16 +95,7 @@ export class PredictionsService {
       modelId: mlResult.model_id,
       modelVersion: mlResult.model_version,
       trainingMethod: mlResult.training_method,
-      inputFeatures: {
-        Pregnancies: dto.Pregnancies,
-        Glucose: dto.Glucose,
-        BloodPressure: dto.BloodPressure,
-        SkinThickness: dto.SkinThickness,
-        Insulin: dto.Insulin,
-        BMI: dto.BMI,
-        DiabetesPedigreeFunction: dto.DiabetesPedigreeFunction,
-        Age: dto.Age,
-      },
+      inputFeatures: features,
       prediction: mlResult.prediction,
       probability: mlResult.probability,
       riskLevel: mlResult.risk_level,

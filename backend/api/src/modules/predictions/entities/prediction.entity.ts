@@ -32,7 +32,7 @@ export class Prediction {
   trainingMethod: string;
 
   @Column('jsonb')
-  inputFeatures: Record<string, number>;
+  inputFeatures: Record<string, string | number>;
 
   @Column('int')
   prediction: number;

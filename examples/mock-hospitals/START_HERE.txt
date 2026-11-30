@@ -1,0 +1,64 @@
+FEDHEALTH MOCK DEMO FILES
+
+All records are fictional, generated with seed 20261129. These files demonstrate the software workflow. They are not real records from four hospitals. Scores on them do not establish clinical performance or improve the evidence for the production model.
+
+FOUR TRAINING FILES
+01_Hospital_A_MOCK.csv: 160 records
+02_Hospital_B_MOCK.csv: 200 records
+03_Hospital_C_MOCK.csv: 240 records
+04_Hospital_D_MOCK.csv: 280 records
+Total: 880 unique fictional records. Each file contains both Outcome labels.
+
+HOW TO SHOW FOUR INDEPENDENT CLIENTS
+1. Run the local frontend, API and ML services. Sign in with your existing administrator account.
+2. Open Hospital federation (/federation). Select four distinct hospital entries. Tell the guide the files represent simulated hospitals. For a short demo choose 3 rounds, or 20 rounds for the fixed training schedule.
+3. Create a session. Keep the page open. Each hospital receives a different one-time key. Keys expire after six hours and are lost on refresh.
+4. Open four PowerShell terminals in the project folder. Use the connection command shown on that session page, once per hospital. Replace the CSV path with that hospital's file below. Enter only that hospital's key at the secure prompt. Use your installed hospital-client Python environment with backend/hospital-client/requirements.txt.
+
+Hospital A CSV: examples/mock-hospitals/01_Hospital_A_MOCK.csv
+Hospital B CSV: examples/mock-hospitals/02_Hospital_B_MOCK.csv
+Hospital C CSV: examples/mock-hospitals/03_Hospital_C_MOCK.csv
+Hospital D CSV: examples/mock-hospitals/04_Hospital_D_MOCK.csv
+
+Client command structure (replace placeholders before running):
+python backend/hospital-client/agent.py --server http://127.0.0.1:5173 --session SESSION_ID --csv "examples/mock-hospitals/01_Hospital_A_MOCK.csv"
+
+The session page also shows the secure PowerShell prompt that sets FEDHEALTH_CLIENT_KEY. Do not put actual keys in these files. Choose the Python interpreter where the hospital-client dependencies are installed. Repeat in the other terminals using B, C and D paths and their matching keys.
+
+5. Watch all four clients submit updates. The coordinator waits for all four per round. Open the numerical round inspector to show the calculation.
+6. Each client keeps a separate train/validation/test split. FedAvg weights use TRAINING counts, not each file's total rows. Final testing uses held-out rows only. See verification.json for the exact split counts and weights.
+
+EXPLAIN IT TO THE GUIDE
+"Ye four fictional hospital datasets hain. Har client apni local CSV se same architecture ka model train karta hai. All four start from the same global model weights. Client nine parameter changes aur training sample count server ko bhejta hai. FedAvg un changes ka sample-weighted average add karke next global model banata hai. Raw CSV rows client machine par rehti hain. Is laptop demo mein four separate processes chal rahe hain."
+
+Formula: next_global = current_global + sum(training_count_i * delta_i) / sum(training_count_i).
+The server sees individual updates. This research pilot does not implement secure aggregation or differential privacy. Do not claim that updates cannot leak information.
+
+BROWSER-ONLY ALTERNATIVE: CSV SIMULATION
+If you want to select files entirely in the browser: open Datasets, upload A-D individually, then Train model, choose Federated hospital model / FedAvg, choose Four separate hospital CSVs, assign A-D, and start.
+Important: in this simulation the application stores uploaded CSVs and trains in one service. Describe it as a simulation. Use Hospital federation plus four local clients to demonstrate that raw CSVs stay with each client.
+
+VALIDATION DEMO ONLY
+validation-only/05_INVALID_missing_Outcome.csv deliberately omits the Outcome column. Try it in Datasets to show required-column rejection. Expected validation error mentions missing Outcome. Do not assign it as a fifth hospital and do not include it in training. This file reuses 40 feature rows from A solely to demonstrate a missing-label error.
+
+NEW ASSESSMENT IS A DIFFERENT SCREEN
+New assessment (/assess) accepts eight measurements manually for one research estimate. It does not train from these CSV files. Outcome is a known training label, not a field to enter for a new prediction. No estimate on a fictional record is a diagnosis.
+
+COLUMN DEFINITIONS (keep headers exactly as supplied)
+Pregnancies: count
+Glucose: synthetic PIMA-style glucose measurement, mg/dL
+BloodPressure: synthetic diastolic blood pressure, mm Hg
+SkinThickness: synthetic skinfold thickness, mm
+Insulin: synthetic serum insulin, micro-U/mL
+BMI: kg/m^2
+DiabetesPedigreeFunction: dimensionless synthetic numeric feature
+Age: years
+Outcome: artificial training label, 0 or 1
+
+Files are UTF-8 comma-separated numeric data. No names, patient identifiers or extra columns are included. Feature ranges are generation bounds, not recommended clinical thresholds. manifest.json records provenance and SHA-256 hashes. verification.json records checks using the app's actual CSV validator and hospital client.
+
+VERIFIED LOCAL CLIENT SPLITS (seed 42)
+01_Hospital_A_MOCK.csv: 102 train / 26 validation / 32 held-out test. FedAvg training weight: 102/562 = 18.1495%.
+02_Hospital_B_MOCK.csv: 128 train / 32 validation / 40 held-out test. FedAvg training weight: 128/562 = 22.7758%.
+03_Hospital_C_MOCK.csv: 153 train / 39 validation / 48 held-out test. FedAvg training weight: 153/562 = 27.2242%.
+04_Hospital_D_MOCK.csv: 179 train / 45 validation / 56 held-out test. FedAvg training weight: 179/562 = 31.8505%.

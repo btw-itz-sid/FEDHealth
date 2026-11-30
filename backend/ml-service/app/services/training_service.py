@@ -168,8 +168,10 @@ def train_centralized(
     training_duration = round(time.time() - start_time, 3)
 
     # 6. Evaluate
-    y_pred = pipeline.predict(X_test)
     y_proba = pipeline.predict_proba(X_test)[:, 1]
+    cutoff = optimization.get("decision_threshold") if optimization else None
+    decision_threshold = float(cutoff) if cutoff is not None else None
+    y_pred = (y_proba >= decision_threshold).astype(int) if decision_threshold is not None else pipeline.predict(X_test)
 
     metrics = compute_metrics(y_true=y_test, y_pred=y_pred, y_proba=y_proba)
     metrics["num_train_samples"] = int(len(X_train))
@@ -182,7 +184,11 @@ def train_centralized(
         metrics["evaluation_manifest"].update(protocol=optimization["protocol"], round_metrics_split="development_cv3_selection",
             validation_fraction_of_development=0, selection="3-fold CV within development; refit on development")
         metrics["optimization"] = optimization
-        metrics["validation_metrics"] = {"accuracy": optimization["selected"]["accuracy"],
+        if decision_threshold is not None:
+            metrics["decision_threshold"] = decision_threshold
+        selection_metrics = optimization.get("threshold_tuning", {}).get("selected_metrics", optimization["selected"])
+        metrics["validation_metrics"] = {**{key: selection_metrics[key] for key in ("accuracy", "precision", "recall") if key in selection_metrics},
+            **({"f1_score": selection_metrics["f1"]} if "f1" in selection_metrics else {}),
             "evaluation_split": "development_cv3_selection", "selection_estimate_only": True}
     else:
         metrics["validation_metrics"] = compute_metrics(
@@ -191,8 +197,8 @@ def train_centralized(
     metrics["training_duration_seconds"] = training_duration
 
     # Also compute training metrics for loss/convergence tracking
-    y_train_pred = pipeline.predict(X_train)
     y_train_proba = pipeline.predict_proba(X_train)[:, 1]
+    y_train_pred = (y_train_proba >= decision_threshold).astype(int) if decision_threshold is not None else pipeline.predict(X_train)
     train_metrics = compute_metrics(y_true=y_train, y_pred=y_train_pred, y_proba=y_train_proba)
     metrics["train_accuracy"] = train_metrics["accuracy"]
     metrics["train_roc_auc"] = train_metrics["roc_auc"]
@@ -215,6 +221,7 @@ def train_centralized(
         "training_method": "centralized",
         "feature_columns": PIMA_FEATURE_COLUMNS,
         "target_column": PIMA_TARGET_COLUMN,
+        **({"decision_threshold": decision_threshold} if decision_threshold is not None else {}),
         "preprocessing": {
             "zero_to_nan_columns": PIMA_ZERO_INVALID_COLUMNS,
             "imputer_strategy": "median",
@@ -226,6 +233,7 @@ def train_centralized(
             "test_size": test_size,
             "selected_estimator": type(pipeline.named_steps["classifier"]).__name__,
             "optimize": optimize,
+            **({"decision_threshold": decision_threshold} if decision_threshold is not None else {}),
             "balance_classes": bool(pipeline.named_steps["classifier"].get_params().get("class_weight")),
             "evaluation_protocol": metrics["evaluation_protocol"],
             "validation_fraction_of_development": 0 if optimize else VALIDATION_FRACTION,

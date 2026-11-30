@@ -1,6 +1,6 @@
 """FedHealth ML Service — Pydantic Schemas for API validation"""
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Any, Literal, Optional
 
 
@@ -102,6 +102,19 @@ class PredictionRequest(BaseModel):
     model_id: Optional[str] = Field(None, description="Specific model ID. If null, uses latest.")
 
 
+class ClinicalPredictionRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    gender: Literal['Female', 'Male', 'Other']
+    age: float = Field(ge=.01, le=120, allow_inf_nan=False)
+    hypertension: Literal[0, 1]
+    heart_disease: Literal[0, 1]
+    smoking_history: Literal['No Info', 'never', 'former', 'current', 'not current', 'ever']
+    bmi: float = Field(ge=10, le=100, allow_inf_nan=False)
+    HbA1c_level: float = Field(ge=2, le=20, allow_inf_nan=False)
+    blood_glucose_level: float = Field(ge=20, le=500, allow_inf_nan=False)
+    model_id: str = Field(min_length=1, max_length=128)
+
+
 class PredictionResponse(BaseModel):
     prediction: int
     probability: float
@@ -125,6 +138,8 @@ class ModelSummary(BaseModel):
     created_at: str
     status: str
     metrics: Optional[dict[str, Any]] = None
+    feature_columns: list[str] = []
+    training_config: Optional[dict[str, Any]] = None
 
 
 class ModelListResponse(BaseModel):

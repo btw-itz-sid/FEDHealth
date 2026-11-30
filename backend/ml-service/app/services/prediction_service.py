@@ -80,7 +80,7 @@ def load_model(model_id: str) -> tuple[Any, dict[str, Any]]:
 
 
 def predict(
-    features: dict[str, float],
+    features: dict[str, float | str],
     model_id: Optional[str] = None,
 ) -> dict[str, Any]:
     """Run a single prediction using a trained model.
@@ -109,7 +109,8 @@ def predict(
         raise ValueError(f"Missing required features: {missing}")
 
     # Build feature array in the EXACT order the model expects
-    X = np.array([[features[col] for col in feature_columns]], dtype=np.float64)
+    clinical = metadata.get('input_profile') == 'clinical-demographic-v1'
+    X = np.array([[features[col] for col in feature_columns]], dtype=object if clinical else np.float64)
 
     # Apply the same zero→NaN preprocessing as training
     zero_to_nan = metadata.get("preprocessing", {}).get("zero_to_nan_columns", [])
@@ -141,5 +142,7 @@ def predict(
         "model_type": metadata.get("model_type", "unknown"),
         "training_method": metadata.get("training_method", "unknown"),
         "feature_columns": feature_columns,
-        "disclaimer": DISCLAIMER,
+        "disclaimer": ('RESEARCH ESTIMATE ONLY. Current-status classification using contemporaneous HbA1c and blood glucose. '
+                       'Not a future-risk forecast or clinical diagnosis. Dataset collection and label provenance have not been independently verified. '
+                       'Consult a qualified healthcare professional for medical decisions.') if clinical else DISCLAIMER,
     }

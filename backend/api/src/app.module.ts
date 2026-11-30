@@ -14,6 +14,7 @@ import { ExperimentsModule } from './modules/experiments/experiments.module';
 import { ModelsModule } from './modules/models/models.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { HealthModule } from './modules/health/health.module';
+import { FederationModule } from './modules/federation/federation.module';
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { HealthModule } from './modules/health/health.module';
     ModelsModule,
     AuditModule,
     HealthModule,
+    FederationModule,
   ],
   providers: [
     {
