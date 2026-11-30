@@ -1,5 +1,7 @@
 # Local four-client verification — 29 November 2026
 
+Public rollout resumed with the user's authorization on 30 November 2026 and completed; see [PUBLIC_RELEASE_VERIFICATION.md](PUBLIC_RELEASE_VERIFICATION.md). References below to paused deployment describe the earlier local-only phase.
+
 ## Updated clinical-profile acceptance — 30 November 2026
 
 The newer Kaggle profile is now the approved model in the **local development workspace**. The original PIMA run below remains historical evidence, with its original scores and activation state at that time.

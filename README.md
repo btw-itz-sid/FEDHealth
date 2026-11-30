@@ -6,6 +6,8 @@
 
 A full-stack research application with four independent hospital clients and a persistent FedAvg coordinator, alongside a separately labelled CSV training simulator. Clients train on local CSVs and send parameter updates and sample counts. Use public or fictional records for the research demo.
 
+[Open the public research demo](https://fedhealth-demo.onrender.com) · [Deployment verification](docs/PUBLIC_RELEASE_VERIFICATION.md). Free hosting can take a minute to wake after inactivity.
+
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)](https://nestjs.com/)
@@ -24,37 +26,21 @@ FedHealth is a research platform built for a final-year engineering project. It 
 Hospitals may have different datasets and data-sharing restrictions. The project explores how they can collaborate through model updates while retaining raw records locally.
 
 ### The Solution — Federated Learning
-Each hospital trains from the same starting model and sends **parameter changes and training counts** to a central aggregator. The aggregator combines them using **sample-weighted FedAvg** and sends updated global parameters back. Model quality is measured on held-out records. The following sketch is illustrative; the implemented network workflow has four hospitals, as shown in the [client architecture](docs/network-hospital-clients.md).
+Each hospital trains from the same starting model and sends **parameter changes and training counts** to a central aggregator. The aggregator combines them using **sample-weighted FedAvg** and sends updated global parameters back. Each client evaluates its own held-out records and sends confusion counts. See the [client architecture](docs/network-hospital-clients.md) for the exact protocols.
 
-```
-  Hospital A          Hospital B          Hospital C
-  ┌─────────┐         ┌─────────┐         ┌─────────┐
-  │ Patient  │         │ Patient  │         │ Patient  │
-  │  Data    │         │  Data    │         │  Data    │
-  └────┬─────┘         └────┬─────┘         └────┬─────┘
-       │                    │                    │
-  ┌────▼─────┐         ┌────▼─────┐         ┌────▼─────┐
-  │  Local   │         │  Local   │         │  Local   │
-  │  Model   │         │  Model   │         │  Model   │
-  └────┬─────┘         └────┬─────┘         └────┬─────┘
-       │  weight updates    │                    │
-       └────────────────────┼────────────────────┘
-                            ▼
-                   ┌─────────────────┐
-                   │ Central Server  │
-                   │ (FedAvg)        │
-                   │                 │
-                   │ Aggregates      │
-                   │ updates →       │
-                   │ Global Model    │
-                   └────────┬────────┘
-                            │
-                     ┌──────▼──────┐
-                     │ Evaluation  │
-                     │ (Test Set)  │
-                     │ 20% held    │
-                     │ out data    │
-                     └─────────────┘
+```mermaid
+flowchart LR
+  A[Hospital A: local CSV and trainer] -->|deltas and training count| S[Authenticated FedAvg coordinator]
+  B[Hospital B: local CSV and trainer] -->|deltas and training count| S
+  C[Hospital C: local CSV and trainer] -->|deltas and training count| S
+  D[Hospital D: local CSV and trainer] -->|deltas and training count| S
+  S -->|next shared parameters| A
+  S -->|next shared parameters| B
+  S -->|next shared parameters| C
+  S -->|next shared parameters| D
+  S --> DB[(Neon: rounds and aggregate evaluation)]
+  S --> R[Candidate model: administrator release review]
+  R --> P[Versioned research assessments]
 ```
 
 > **Implementation scope**: Hospital federation uses four independent Python clients, authenticated HTTP and shared fixed preprocessing constants. Training simulations run inside one ML service and store uploaded CSVs. The legacy single-CSV simulator fits preprocessing on pooled training records; separate-hospital mode uses fixed constants. Secure aggregation and clinical validation are not implemented. See the [actual local verification](docs/LOCAL_NETWORK_VERIFICATION.md) for tested scope.
