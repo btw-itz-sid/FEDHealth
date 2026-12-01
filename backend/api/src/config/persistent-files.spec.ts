@@ -2,9 +2,11 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { ConfigService } from '@nestjs/config';
+import { PGlite } from '@electric-sql/pglite';
+import { DataSource, QueryResult } from 'typeorm';
 import { ModelsService } from '../modules/models/models.service';
 import { DatasetsService } from '../modules/datasets/datasets.service';
-import { DatasetStatus } from '../modules/datasets/entities/dataset.entity';
+import { Dataset, DatasetStatus } from '../modules/datasets/entities/dataset.entity';
 import { readModelArtifacts, modelDirectory } from './persistent-files';
 
 describe('Restore persistent research files after a restart', () => {
@@ -73,6 +75,56 @@ describe('Restore persistent research files after a restart', () => {
       { id: 'missing', name: 'Missing CSV', fileSize: 20, fileAvailable: false },
     ]);
     await expect(service.ensureTrainingFile(datasets[1] as any)).rejects.toThrow('Upload the original CSV');
+  });
+  it('keeps saved CSV bytes when validation updates the dataset metadata', async () => {
+    const database = new PGlite();
+    const mockValidation = jest.spyOn(global, 'fetch').mockResolvedValue(new Response(JSON.stringify({
+      is_valid: true, stats: { num_rows: 2, num_columns: 2, class_balance: 0 },
+    })));
+    try {
+      await database.exec(`
+        CREATE TYPE datasets_status_enum AS ENUM ('pending', 'validating', 'valid', 'invalid');
+        CREATE TABLE datasets (
+          id uuid PRIMARY KEY, "hospitalId" uuid, name varchar, description varchar,
+          filename varchar, filepath varchar, "csvBytes" bytea, "fileSize" integer, "uploadedBy" uuid,
+          status datasets_status_enum DEFAULT 'pending', "validationResult" jsonb, "numRows" integer,
+          "numColumns" integer, "classDistribution" jsonb, "classBalance" float8, fingerprint varchar,
+          "createdAt" timestamp DEFAULT now(), "updatedAt" timestamp DEFAULT now()
+        );
+      `);
+      class TestDataSource extends DataSource { buildEntityMetadata() { return this.buildMetadatas(); } }
+      const source = new TestDataSource({ type: 'postgres', entities: [Dataset] });
+      await source.buildEntityMetadata();
+      const runner = source.createQueryRunner();
+      async function query(sql: string, params: unknown[] | undefined, structured: true): Promise<QueryResult>;
+      async function query(sql: string, params?: unknown[]): Promise<unknown[]>;
+      async function query(sql: string, params?: unknown[], structured?: true) {
+        const { rows, affectedRows } = await database.query(sql, params);
+        if (!structured) return rows;
+        const result = new QueryResult();
+        result.records = result.raw = rows;
+        result.affected = affectedRows;
+        return result;
+      }
+      runner.query = query;
+      const repository = source.createEntityManager(runner).getRepository(Dataset);
+      const service = new DatasetsService(repository, new ConfigService({ ARTIFACT_STORAGE: 'database' }), { log: jest.fn() } as any);
+      const id = '11111111-1111-4111-8111-111111111111';
+      const bytes = Buffer.from('Glucose,Outcome\n100,0\n150,0\n');
+      const filepath = join(process.env.DATASET_UPLOAD_DIR!, 'demo.csv');
+      await mkdir(process.env.DATASET_UPLOAD_DIR!);
+      await writeFile(filepath, bytes);
+      await database.query('INSERT INTO datasets (id, name, filepath, "csvBytes", "fileSize") VALUES ($1, $2, $3, $4, $5)',
+        [id, 'Demo CSV', filepath, new Uint8Array(bytes), bytes.length]);
+
+      await service['validateDatasetAsync'](id);
+
+      const { rows } = await database.query('SELECT status, "classBalance", "csvBytes" FROM datasets WHERE id = $1', [id]);
+      expect(rows).toEqual([{ status: 'valid', classBalance: 0, csvBytes: new Uint8Array(bytes) }]);
+    } finally {
+      mockValidation.mockRestore();
+      await database.close();
+    }
   });
   it('rejects path traversal and mismatched model metadata', async () => {
     expect(() => modelDirectory('../outside')).toThrow('Invalid model');
