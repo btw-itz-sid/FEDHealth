@@ -24,17 +24,14 @@ import {
 } from '@nestjs/swagger';
 import { diskStorage } from 'multer';
 import { mkdirSync } from 'fs';
-import { extname, resolve } from 'path';
+import { extname } from 'path';
 import { randomUUID } from 'crypto';
+import { datasetUploadDirectory } from '../../config/persistent-files';
 import { DatasetsService } from './datasets.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard, Roles } from '../auth/guards/roles.guard';
 import { UserRole } from '../users/entities/user.entity';
 import { Request } from 'express';
-
-function datasetUploadDir(): string {
-  return process.env.DATASET_UPLOAD_DIR || resolve(process.cwd(), '../../data/uploads');
-}
 
 @ApiTags('Datasets')
 @Controller('datasets')
@@ -50,7 +47,7 @@ export class DatasetsController {
       storage: diskStorage({
         // Shared with the ML service, which resolves datasets from data/uploads
         destination: (_req, _file, cb) => {
-          const dir = datasetUploadDir();
+          const dir = datasetUploadDirectory();
           mkdirSync(dir, { recursive: true });
           cb(null, dir);
         },

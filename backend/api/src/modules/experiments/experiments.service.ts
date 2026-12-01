@@ -13,7 +13,6 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
-import { basename } from 'path';
 import {
   Experiment,
   ExperimentRound,
@@ -22,6 +21,7 @@ import {
   PartitionType,
 } from './entities/experiment.entity';
 import { Dataset, DatasetStatus } from '../datasets/entities/dataset.entity';
+import { DatasetsService } from '../datasets/datasets.service';
 import { AuditService } from '../audit/audit.service';
 import { AuditAction } from '../audit/entities/audit-log.entity';
 import { ModelsService } from '../models/models.service';
@@ -46,6 +46,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     private readonly configService: ConfigService,
     private readonly auditService: AuditService,
     private readonly modelsService: ModelsService,
+    private readonly datasetsService: DatasetsService,
   ) {
     this.mlServiceUrl = this.configService.get<string>(
       'ML_SERVICE_URL',
@@ -55,6 +56,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
 
   async create(dto: CreateExperimentDto, userId: string, actor?: ResearchActor) {
     const scope = actor ? hospitalScope(actor) : undefined;
+    const hospitalSources: Dataset[] = [];
     if (dto.hospitalDatasetIds) {
       if (dto.hospitalDatasetIds.length !== 4 || new Set(dto.hospitalDatasetIds).size !== 4) {
         throw new BadRequestException('Assign four distinct datasets to Hospital A–D');
@@ -71,9 +73,10 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
           throw new BadRequestException('Every hospital needs an available validated dataset');
         }
         if (actor) assertHospitalAccess(source, actor);
+        hospitalSources.push(source);
       }
     }
-    const dataset = await this.datasetRepository.findOne({ where: { id: dto.datasetId } });
+    const dataset = hospitalSources[0] ?? await this.datasetRepository.findOne({ where: { id: dto.datasetId } });
     if (!dataset) {
       throw new BadRequestException('Dataset not found');
     }
@@ -115,6 +118,10 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     }
     if (dto.dirichletAlpha !== undefined && partitionType !== PartitionType.NON_IID) {
       throw new BadRequestException('The Dirichlet concentration applies only to Non-IID partitions');
+    }
+
+    for (const source of hospitalSources.length ? hospitalSources : [dataset]) {
+      await this.datasetsService.ensureTrainingFile(source);
     }
 
     const dpConfig = dto.differentialPrivacy ? { ...DP_DEFAULTS, ...dto.dpConfig } : undefined;
@@ -180,7 +187,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
         await this.experimentRepository.update({ id: next.id, status: ExperimentStatus.QUEUED }, { status: ExperimentStatus.FAILED, completedAt: new Date(), errorMessage: 'The selected dataset is no longer available or valid.' });
         return;
       }
-      await this.runExperimentAsync(next.id, basename(dataset.filepath));
+      await this.runExperimentAsync(next.id, dataset);
     } finally { this.working = false; if (continueQueue) this.scheduleWork(); }
   }
 
@@ -228,7 +235,7 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     };
   }
 
-  private async runExperimentAsync(experimentId: string, datasetFile: string) {
+  private async runExperimentAsync(experimentId: string, dataset: Dataset) {
     const experiment = await this.experimentRepository.findOne({
       where: { id: experimentId },
     });
@@ -248,14 +255,16 @@ export class ExperimentsService implements OnModuleInit, OnModuleDestroy, OnAppl
     });
 
     try {
+      const datasetFile = await this.datasetsService.ensureTrainingFile(dataset);
       let hospitalSources: { path: string; name: string }[] | undefined;
       const sourceIds = experiment.configSnapshot?.hospitalDatasetIds;
       if (sourceIds) {
         hospitalSources = [];
         for (const id of sourceIds) {
-          const source = await this.datasetRepository.findOne({ where: { id } });
+          const source = id === dataset.id ? dataset : await this.datasetRepository.findOne({ where: { id } });
           if (!source || source.status !== DatasetStatus.VALID) throw new Error('A hospital dataset is no longer valid or available');
-          hospitalSources.push({ path: basename(source.filepath), name: source.name });
+          const path = source === dataset ? datasetFile : await this.datasetsService.ensureTrainingFile(source);
+          hospitalSources.push({ path, name: source.name });
         }
       }
       const { endpoint, body } = this.buildTrainingRequest(experiment, datasetFile, hospitalSources);

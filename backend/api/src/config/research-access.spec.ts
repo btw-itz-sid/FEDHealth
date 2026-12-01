@@ -37,7 +37,7 @@ describe('Hospital research boundaries', () => {
     const save = jest.fn();
     const service = new ExperimentsService({ save } as any, {} as any,
       { findOne: jest.fn().mockResolvedValue({ hospitalId: b.hospitalId, status: 'valid' }) } as any,
-      new ConfigService(), {} as any, {} as any);
+      new ConfigService(), {} as any, {} as any, {} as any);
     await expect(service.create({ name: 'foreign source', datasetId: 'foreign', trainingMethod: TrainingMethod.FEDAVG,
       partitionType: PartitionType.IID }, a.id, a)).rejects.toThrow('not found');
     expect(save).not.toHaveBeenCalled();
@@ -46,7 +46,7 @@ describe('Hospital research boundaries', () => {
   it('protects experiment metrics and round evidence from direct IDs', async () => {
     const rounds = { find: jest.fn() };
     const service = new ExperimentsService({ findOne: jest.fn().mockResolvedValue({ hospitalId: b.hospitalId }) } as any,
-      rounds as any, {} as any, new ConfigService(), {} as any, {} as any);
+      rounds as any, {} as any, new ConfigService(), {} as any, {} as any, {} as any);
     await expect(service.findOne('foreign', a)).rejects.toThrow('not found');
     await expect(service.getMetrics('foreign', a)).rejects.toThrow('not found');
     await expect(service.getRounds('foreign', a)).rejects.toThrow('not found');
