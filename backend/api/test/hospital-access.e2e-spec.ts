@@ -23,6 +23,7 @@ describe('Hospital boundaries over authenticated HTTP', () => {
   const users = [aHospital, bHospital, null].map(hospitalId => ({ id: randomUUID(), hospitalId,
     email: `${randomUUID()}@example.org`, role: 'researcher', isActive: true, passwordHash: randomUUID() }));
   const records = [aHospital, bHospital, null].map(hospitalId => ({ id: randomUUID(), hospitalId,
+    filepath: `${randomUUID()}.csv`, fileSize: 100,
     status: 'valid', name: 'isolated research record', metrics: {}, finalMetrics: {}, validationResult: {} }));
   users.push({ id: randomUUID(), hospitalId: null, email: `${randomUUID()}@example.org`, role: 'admin', isActive: true, passwordHash: randomUUID() });
   const tokens: string[] = [];
@@ -45,7 +46,7 @@ describe('Hospital boundaries over authenticated HTTP', () => {
         { provide: DatasetsService, useValue: new DatasetsService(repository as any, config, {} as any) },
         { provide: ModelsService, useValue: new ModelsService(repository as any, {} as any, config, {} as any) },
         { provide: ExperimentsService, useValue: new ExperimentsService(repository as any,
-          { find: async () => [{ privateRoundEvidence: true }] } as any, repository as any, config, {} as any, {} as any) }],
+          { find: async () => [{ privateRoundEvidence: true }] } as any, repository as any, config, {} as any, {} as any, {} as any) }],
     }).compile();
     const jwt = module.get(JwtService);
     users.forEach(user => tokens.push(jwt.sign({ sub: user.id,

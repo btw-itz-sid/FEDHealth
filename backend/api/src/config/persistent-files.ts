@@ -1,6 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
-import { mkdir, readFile, rename, writeFile } from 'fs/promises';
+import { randomUUID } from 'crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'fs/promises';
 import { dirname, join, resolve } from 'path';
+
+export function datasetUploadDirectory() {
+  return resolve(process.env.DATASET_UPLOAD_DIR || '../../data/uploads');
+}
 
 export function modelDirectory(modelId: string) {
   if (!/^[A-Za-z0-9_-]{1,128}$/.test(modelId)) throw new BadRequestException('Invalid model identifier');
@@ -9,9 +14,13 @@ export function modelDirectory(modelId: string) {
 
 export async function writeAtomically(path: string, content: Buffer | string) {
   await mkdir(dirname(path), { recursive: true });
-  const temporary = `${path}.restoring`;
-  await writeFile(temporary, content, { mode: 0o600 });
-  await rename(temporary, path);
+  const temporary = `${path}.${randomUUID()}.restoring`;
+  try {
+    await writeFile(temporary, content, { mode: 0o600 });
+    await rename(temporary, path);
+  } finally {
+    await rm(temporary, { force: true });
+  }
 }
 
 export async function readModelArtifacts(modelId: string) {

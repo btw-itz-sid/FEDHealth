@@ -6,7 +6,7 @@ describe('Experiment optimization routing', () => {
   const datasetRepository = { findOne: jest.fn() };
   const config = { get: (_key: string, fallback: string) => fallback };
   const service = new ExperimentsService({} as any, {} as any,
-    datasetRepository as any, config as any, {} as any, {} as any);
+    datasetRepository as any, config as any, {} as any, {} as any, {} as any);
 
   it('passes automatic selection to the centralized prediction route', () => {
     const request = (service as any).buildTrainingRequest({
