@@ -157,8 +157,7 @@ export class DatasetsService implements OnModuleInit {
     });
     if (!dataset) return;
 
-    dataset.status = DatasetStatus.VALIDATING;
-    await this.datasetRepository.save(dataset);
+    await this.datasetRepository.update(datasetId, { status: DatasetStatus.VALIDATING });
 
     try {
       const filename = await this.ensureTrainingFile(dataset);
@@ -173,30 +172,31 @@ export class DatasetsService implements OnModuleInit {
 
       const result = await response.json();
 
-      dataset.status = result.is_valid
-        ? DatasetStatus.VALID
-        : DatasetStatus.INVALID;
-      dataset.validationResult = result;
-      dataset.numRows = result.stats?.num_rows || null;
-      dataset.numColumns = result.stats?.num_columns || null;
-      dataset.classDistribution = result.stats?.class_distribution || null;
-      dataset.classBalance = result.stats?.class_balance || null;
-
-      await this.datasetRepository.save(dataset);
+      const status = result.is_valid ? DatasetStatus.VALID : DatasetStatus.INVALID;
+      await this.datasetRepository.update(datasetId, {
+        status,
+        validationResult: result,
+        numRows: result.stats?.num_rows ?? null,
+        numColumns: result.stats?.num_columns ?? null,
+        classDistribution: result.stats?.class_distribution ?? null,
+        classBalance: result.stats?.class_balance ?? null,
+      });
 
       await this.auditService.log({
         action: AuditAction.DATASET_VALIDATED,
         resourceType: 'dataset',
         resourceId: datasetId,
-        metadata: { status: dataset.status },
+        metadata: { status },
       });
     } catch (error) {
-      dataset.status = DatasetStatus.INVALID;
-      dataset.validationResult = {
+      const validationResult: Dataset['validationResult'] = {
         is_valid: false,
         errors: [`Validation failed: ${(error as Error).message}`],
       };
-      await this.datasetRepository.save(dataset);
+      await this.datasetRepository.update(datasetId, {
+        status: DatasetStatus.INVALID,
+        validationResult,
+      });
     }
   }
 
