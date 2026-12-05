@@ -16,6 +16,8 @@ from sklearn.preprocessing import StandardScaler
 from ..config import MODELS_DIR, PIMA_FEATURE_COLUMNS, PIMA_ZERO_INVALID_COLUMNS
 from ..services.federated_service import _save_model
 from ..services.clinical_profile import PROTOCOL as CLINICAL_PROTOCOL, FEATURES as CLINICAL_FEATURES, PARAMETERS as CLINICAL_PARAMETERS, ClinicalEncoder
+from ..services.iraqi_profile import PROTOCOL as IRAQI_PROTOCOL, FEATURES as IRAQI_FEATURES, PARAMETER_COUNT as IRAQI_PARAMETER_COUNT, IraqiEncoder, IraqiMLPClassifier, IraqiResearchPipeline
+from ..services.iraqi_research_profile import PROTOCOL as IRAQI_RESEARCH_PROTOCOL, encoder as research_encoder
 from .training import training_slot
 from fastapi import Depends
 
@@ -25,14 +27,14 @@ router = APIRouter(dependencies=[Depends(training_slot)])
 class FederationArtifactRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     session_id: UUID
-    protocol_id: Literal['pima-logreg-fixed-v1', 'clinical-poly-logreg-v1']
-    parameters: Annotated[list[FiniteFloat], Field(min_length=9, max_length=19)]
+    protocol_id: Literal['pima-logreg-fixed-v1', 'clinical-poly-logreg-v1', 'iraqi-mlp-fedavg-v1', 'iraqi-research-mlp-fedavg-v2']
+    parameters: Annotated[list[FiniteFloat], Field(min_length=9, max_length=7000)]
     num_rounds: Annotated[int, Field(ge=1, le=50)]
     metrics: dict
 
     @model_validator(mode='after')
     def check_parameter_schema(self):
-        expected = len(CLINICAL_PARAMETERS) if self.protocol_id == CLINICAL_PROTOCOL['id'] else 9
+        expected = IRAQI_RESEARCH_PROTOCOL['parameterCount'] if self.protocol_id == IRAQI_RESEARCH_PROTOCOL['id'] else IRAQI_PARAMETER_COUNT if self.protocol_id == IRAQI_PROTOCOL['id'] else len(CLINICAL_PARAMETERS) if self.protocol_id == CLINICAL_PROTOCOL['id'] else 9
         if len(self.parameters) != expected:
             raise ValueError('Parameter vector does not match the selected protocol')
         return self
@@ -71,6 +73,30 @@ def register_federation(request: FederationArtifactRequest):
         folder.mkdir(parents=True, exist_ok=True)
         joblib.dump(pipeline, folder / 'pipeline.joblib')
         (folder / 'metadata.json').write_text(json.dumps(metadata, indent=2), encoding='utf8')
+        return metadata
+    if request.protocol_id in (IRAQI_PROTOCOL['id'], IRAQI_RESEARCH_PROTOCOL['id']):
+        protocol = IRAQI_RESEARCH_PROTOCOL if request.protocol_id == IRAQI_RESEARCH_PROTOCOL['id'] else IRAQI_PROTOCOL
+        classifier=IraqiMLPClassifier(protocol=protocol).set_parameters(request.parameters)
+        pipeline=IraqiResearchPipeline(research_encoder() if protocol is IRAQI_RESEARCH_PROTOCOL else IraqiEncoder().fit(None),classifier)
+        metadata={
+            'model_id':model_id,'model_version':f'iraqi-network-{protocol["architecture"][0]}-{request.session_id.hex[:12]}',
+            'model_type':'fedavg_iraqi_mlp','training_method':'fedavg','input_profile':'iraqi-clinical-v1',
+            'feature_columns':IRAQI_FEATURES,'target_column':'CLASS','dataset_fingerprint':None,
+            'preprocessing':{'encoder':protocol['encoder'],'centers':protocol['centers'],'scales':protocol['scales'],
+                'hinge_knots':protocol.get('hingeKnots'), 'encoder_provenance':protocol.get('encoderProvenance'),
+                'excluded_columns':IRAQI_PROTOCOL['excludedColumns'],'positive_label':'Y','negative_labels':['N','P']},
+            'training_config':{'hospital_data_mode':'independent_network_clients','protocol_id':request.protocol_id,
+                'federation_session_id':str(request.session_id),'num_clients':4,'num_rounds':request.num_rounds,
+                'architecture':protocol['architecture'],'activation':protocol['activation'],
+                'optimizer':protocol['optimizer'],'learning_rate':protocol['learningRate'],
+                'batch_size':protocol['batchSize'],'local_epochs':protocol['localEpochs'],
+                'final_parameters':request.parameters,'decision_threshold':protocol['decisionThreshold'],
+                'protocol':protocol,'preprocessing_scope':protocol.get('encoderProvenance',{}).get('evaluationRestriction','fixed_shared_public_iraqi_coordinates_v1')},
+            'metrics':request.metrics,'decision_threshold':IRAQI_PROTOCOL['decisionThreshold'],
+            'created_at':datetime.now(timezone.utc).isoformat(),'status':'ready',
+            'research_context':'Public Iraqi dataset profile. N and P are grouped as not currently classified diabetic; not a clinical diagnosis or future-risk forecast.'}
+        folder=MODELS_DIR/model_id;folder.mkdir(parents=True,exist_ok=True)
+        joblib.dump(pipeline,folder/'pipeline.joblib');(folder/'metadata.json').write_text(json.dumps(metadata,indent=2),encoding='utf8')
         return metadata
     centers = np.array([0., 100., 70., 20., 100., 25., .5, 40.])
     scales = np.array([5., 50., 30., 20., 100., 15., .5, 20.])

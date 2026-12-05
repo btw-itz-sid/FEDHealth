@@ -7,6 +7,8 @@ import { FederationSession, Participant } from './entities/federation-session.en
 import { CreateFederationDto, SubmitEvaluationDto, SubmitUpdateDto } from './federation.dto';
 import { PROTOCOL, aggregateRound, digest } from './protocol';
 import { CLINICAL_PROTOCOL } from './clinical-protocol';
+import { IRAQI_PROTOCOL, initializeIraqiParameters } from './iraqi-protocol';
+import { IRAQI_RESEARCH_PROTOCOL } from './iraqi-research-protocol';
 import { ResearchActor, hospitalScope } from '../../config/research-access';
 import { AuditAction, AuditLog } from '../audit/entities/audit-log.entity';
 import { ModelsService } from '../models/models.service';
@@ -29,14 +31,14 @@ export class FederationService {
       participants.push({ hospitalId: id, name: hospital.name, clientId: index });
     }
     const credentials = participants.map(p => ({ ...p, key: `fhc_${randomBytes(32).toString('hex')}` }));
-    const protocol = dto.protocolId === CLINICAL_PROTOCOL.id ? CLINICAL_PROTOCOL : PROTOCOL;
-    const parameterCount = 'parameterNames' in protocol ? protocol.parameterNames.length : 9;
+    const protocol = dto.protocolId === IRAQI_RESEARCH_PROTOCOL.id ? IRAQI_RESEARCH_PROTOCOL : dto.protocolId === IRAQI_PROTOCOL.id ? IRAQI_PROTOCOL : dto.protocolId === CLINICAL_PROTOCOL.id ? CLINICAL_PROTOCOL : PROTOCOL;
+    const parameterCount = 'parameterCount' in protocol ? protocol.parameterCount : 'parameterNames' in protocol ? protocol.parameterNames.length : 9;
     const session = await this.database.transaction(async manager => {
       const repository = manager.getRepository(FederationSession);
       const saved = await repository.save(repository.create({ name: dto.name, createdBy: actor.id,
         config: protocol, participants, numRounds: dto.numRounds, currentRound: 1, status: 'training',
         secretHashes: Object.fromEntries(credentials.map(c => [c.hospitalId, hashKey(c.key)])),
-        parameters: Array(parameterCount).fill(0), updates: {}, trainingCounts: {}, evaluations: {}, rounds: [],
+        parameters: 'architecture' in protocol ? initializeIraqiParameters(protocol) : Array(parameterCount).fill(0), updates: {}, trainingCounts: {}, evaluations: {}, rounds: [],
         expiresAt: new Date(Date.now() + 6 * 60 * 60 * 1000),
       }));
       await manager.save(AuditLog, { action: AuditAction.ADMIN_ACTION, userId: actor.id,
@@ -124,7 +126,8 @@ export class FederationService {
     return this.locked(id, async session => {
       const client = this.client(session, token); this.expire(session);
       if (Date.now() > new Date(session.expiresAt).getTime() || ['cancelled', 'expired'].includes(session.status)) throw new GoneException('This federation is no longer accepting updates');
-      if (dto.delta.length !== session.parameters.length || !dto.delta.every(Number.isFinite) || Math.hypot(...dto.delta) > session.config.clipNorm + 1e-8) {
+      const norm = Math.sqrt(dto.delta.reduce((sum,value)=>sum+value*value,0));
+      if (dto.delta.length !== session.parameters.length || !dto.delta.every(Number.isFinite) || !Number.isFinite(norm) || norm > session.config.clipNorm + 1e-8) {
         throw new BadRequestException('Invalid parameter update or clipping bound exceeded');
       }
       const receipt = digest([dto.round, dto.baseModelHash, dto.numSamples, dto.delta]);
@@ -175,7 +178,10 @@ export class FederationService {
     Object.values(session.evaluations).forEach(e => e.confusionMatrix.flat().forEach((value, i) => { counts[i] += value; }));
     const [tn, fp, fn, tp] = counts, total = tn + fp + fn + tp;
     const precision = tp / (tp + fp || 1), recall = tp / (tp + fn || 1);
-    return { accuracy: (tn + tp) / (total || 1), precision, recall, f1_score: 2 * precision * recall / (precision + recall || 1),
+    const specificity=tn/(tn+fp||1),negativePrecision=tn/(tn+fn||1),negativeF1=2*negativePrecision*specificity/(negativePrecision+specificity||1);
+    const positiveF1=2*precision*recall/(precision+recall||1);
+    return { accuracy: (tn + tp) / (total || 1), precision, recall, specificity, balanced_accuracy:(recall+specificity)/2,
+      f1_score:positiveF1, negative_precision:negativePrecision, negative_f1:negativeF1, macro_f1:(positiveF1+negativeF1)/2,
       confusion_matrix: [[tn, fp], [fn, tp]], num_test_samples: total,
       num_train_samples: Object.values(session.trainingCounts).reduce((sum, n) => sum + n, 0),
       evaluation_protocol: 'hospital_local_holdout_counts_v1', evaluation_source: 'client_reported_counts',

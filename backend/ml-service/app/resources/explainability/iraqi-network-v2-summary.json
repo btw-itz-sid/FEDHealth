@@ -1,0 +1,50 @@
+{
+  "model_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+  "global_importance": [
+    {
+      "feature": "HbA1c",
+      "mean_absolute_shap": 0.13931070623077654
+    },
+    {
+      "feature": "BMI",
+      "mean_absolute_shap": 0.13008783147749986
+    },
+    {
+      "feature": "Chol",
+      "mean_absolute_shap": 0.04163443477759241
+    },
+    {
+      "feature": "AGE",
+      "mean_absolute_shap": 0.04090707443313626
+    },
+    {
+      "feature": "TG",
+      "mean_absolute_shap": 0.015804644270634154
+    },
+    {
+      "feature": "LDL",
+      "mean_absolute_shap": 0.012101544827722069
+    },
+    {
+      "feature": "Urea",
+      "mean_absolute_shap": 0.010845782921589558
+    },
+    {
+      "feature": "HDL",
+      "mean_absolute_shap": 0.008458470730360336
+    },
+    {
+      "feature": "Gender",
+      "mean_absolute_shap": 0.007849329899221403
+    },
+    {
+      "feature": "Cr",
+      "mean_absolute_shap": 0.005438399617799034
+    },
+    {
+      "feature": "VLDL",
+      "mean_absolute_shap": 0.004060350802978264
+    }
+  ],
+  "scope": "All 199 frozen held-out records; explanation evaluation only, not model selection"
+}

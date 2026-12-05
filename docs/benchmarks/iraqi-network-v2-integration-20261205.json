@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-05",
+  "status": "passed",
+  "implementation_scope": "Architecture alignment and isolated database-backed integration; no optimization or deployment",
+  "architecture_selected": {
+    "id": "iraqi-research-mlp-fedavg-v2",
+    "featureProfile": "iraqi-clinical-v1",
+    "features": [
+      "Gender",
+      "AGE",
+      "Urea",
+      "Cr",
+      "HbA1c",
+      "Chol",
+      "TG",
+      "HDL",
+      "LDL",
+      "VLDL",
+      "BMI"
+    ],
+    "target": "CLASS",
+    "positiveLabel": "Y",
+    "negativeLabels": [
+      "N",
+      "P"
+    ],
+    "excludedColumns": [
+      "ID",
+      "No_Pation"
+    ],
+    "encoder": "iraqi_fold0_dev_reference_hinges_v1",
+    "centers": [
+      0.568039950062422,
+      53.54307116104869,
+      5.1133121098626715,
+      69.60049937578027,
+      8.308189762796504,
+      4.894007490636704,
+      2.3870536828963798,
+      1.1929088639200998,
+      2.670212234706617,
+      1.8998751560549312,
+      29.604182272159797
+    ],
+    "scales": [
+      0.495348932769117,
+      8.537408615841079,
+      3.0907841834847622,
+      64.87294948806637,
+      2.4934450582721475,
+      1.3035968851202435,
+      1.4197059913894357,
+      0.6474267920930773,
+      1.1379165225905825,
+      3.767210193709666,
+      4.929094860271851
+    ],
+    "hingeKnots": [
+      [
+        42.0,
+        2.7,
+        38.0,
+        5.0,
+        3.5,
+        1.0,
+        0.75,
+        1.3,
+        0.5,
+        23.0
+      ],
+      [
+        51.0,
+        3.6,
+        48.0,
+        6.5,
+        4.1,
+        1.5,
+        0.9,
+        1.9,
+        0.7,
+        26.0
+      ],
+      [
+        55.0,
+        4.5,
+        60.0,
+        8.0,
+        4.8,
+        2.03,
+        1.1,
+        2.5,
+        0.9,
+        30.0
+      ],
+      [
+        59.0,
+        5.7,
+        72.0,
+        10.2,
+        5.6,
+        3.0,
+        1.3,
+        3.3,
+        1.5,
+        33.0
+      ],
+      [
+        61.0,
+        7.5,
+        88.0,
+        11.6,
+        6.5,
+        4.3,
+        1.7,
+        4.1,
+        2.0,
+        36.6
+      ]
+    ],
+    "architecture": [
+      61,
+      64,
+      32,
+      1
+    ],
+    "activation": "relu",
+    "optimizer": "adam",
+    "learningRate": 0.003,
+    "batchSize": 32,
+    "localEpochs": 2,
+    "rounds": 13,
+    "seed": 20261205,
+    "classWeights": {
+      "negative": 1.5,
+      "positive": 1
+    },
+    "weightDecay": 0.0001,
+    "clipNorm": 5,
+    "decisionThreshold": 0.5,
+    "parameterCount": 6081,
+    "parameterLayout": [
+      "W1[64x61],b1[64]",
+      "W2[32x64],b2[32]",
+      "W3[1x32],b3[1]"
+    ],
+    "testFraction": 0.2,
+    "validationFraction": 0.2,
+    "encoderProvenance": {
+      "source": "iraqi-bounded-v1 fold-0 development-only reference",
+      "sourceEncoderSha256": "d383690e131a436f4bc5886ca3379fba995b41a8064d301b6afa661ce996bfcb",
+      "evaluationRestriction": "Public reference encoder; only frozen fold-0 outer-test groups are independent of its fit. New hospital data require independent validation."
+    },
+    "initialization": "xorshift32_xavier_uniform_row_major_v1",
+    "optimizerState": "reset_at_each_client_round"
+  },
+  "original_compact_protocol_preserved": "iraqi-mlp-fedavg-v1 (929 parameters); no CV scores assigned",
+  "evaluation_scopes": {
+    "grouped_five_fold_procedure": {
+      "scope": "Five selected fold-specific models, not one checkpoint",
+      "metrics": {
+        "accuracy": 0.944,
+        "precision": 0.9758454106280193,
+        "recall": 0.957345971563981,
+        "f1": 0.9665071770334929,
+        "specificity": 0.8717948717948718,
+        "balanced_accuracy": 0.9145704216794264,
+        "roc_auc": 0.9769337100498239,
+        "average_precision": 0.9955936881821386,
+        "log_loss": 0.14524359377554127,
+        "confusion_matrix": [
+          [
+            136,
+            20
+          ],
+          [
+            36,
+            808
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7906976744186046,
+            "recall": 0.8717948717948718,
+            "f1-score": 0.8292682926829268,
+            "support": 156.0
+          },
+          "Y": {
+            "precision": 0.9758454106280193,
+            "recall": 0.957345971563981,
+            "f1-score": 0.9665071770334929,
+            "support": 844.0
+          },
+          "accuracy": 0.944,
+          "macro avg": {
+            "precision": 0.883271542523312,
+            "recall": 0.9145704216794264,
+            "f1-score": 0.8978877348582098,
+            "support": 1000.0
+          },
+          "weighted avg": {
+            "precision": 0.9469623637793506,
+            "recall": 0.944,
+            "f1-score": 0.9450979110748046,
+            "support": 1000.0
+          }
+        },
+        "samples": 1000,
+        "threshold": null
+      }
+    },
+    "exported_fold0_checkpoint": {
+      "scope": "Original outer fold-0 simulation checkpoint, not a full-dataset final refit",
+      "metrics": {
+        "accuracy": 0.9396984924623115,
+        "precision": 0.9698795180722891,
+        "recall": 0.9583333333333334,
+        "f1": 0.9640718562874252,
+        "specificity": 0.8387096774193549,
+        "balanced_accuracy": 0.8985215053763441,
+        "roc_auc": 0.9844470046082949,
+        "average_precision": 0.9972392405211596,
+        "log_loss": 0.1306902808631948,
+        "confusion_matrix": [
+          [
+            26,
+            5
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7878787878787878,
+            "recall": 0.8387096774193549,
+            "f1-score": 0.8125,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9698795180722891,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9640718562874252,
+            "support": 168.0
+          },
+          "accuracy": 0.9396984924623115,
+          "macro avg": {
+            "precision": 0.8788791529755384,
+            "recall": 0.8985215053763441,
+            "f1-score": 0.8882859281437125,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9415276455295829,
+            "recall": 0.9396984924623115,
+            "f1-score": 0.9404601600818464,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "f1_score": 0.9640718562874252,
+        "num_test_samples": 199,
+        "evaluation_protocol": "grouped_outer_fold0_once",
+        "evaluation_scope": "one held-out group-disjoint fold; not the pooled nested-CV procedure"
+      }
+    },
+    "independent_network_v2": {
+      "scope": "Four Python client processes, real Nest/FastAPI/PostgreSQL, fixed 13 rounds, 801 frozen development records and 199 frozen group-disjoint outer-test records",
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.983678955453149,
+        "average_precision": 0.9970956297551272,
+        "log_loss": 0.1474367197742863,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "evaluation_scope": "Actual four-process HTTP FedAvg; frozen outer fold-0 groups; public reference development encoder; no test selection",
+        "model_id": "network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb",
+        "protocol_id": "iraqi-research-mlp-fedavg-v2",
+        "prediction_reload_parity": true,
+        "encoder_exact_parity": true
+      },
+      "auc_scope": "ROC-AUC computed separately on the public frozen held-out set from the saved network artifact; not provided by hospital confusion-count aggregation"
+    }
+  },
+  "checks": {
+    "migrations": true,
+    "browser_login": true,
+    "frontend_session_creation": true,
+    "cross_language_initialization": true,
+    "invalid_hospital_key_rejected": true,
+    "vite_client_route_proxy": true,
+    "inflight_api_restart_recovery": true,
+    "local_backpropagation": true,
+    "all_6081_parameters_aggregation": true,
+    "global_redistribution": true,
+    "postgres_rounds_persisted": 13,
+    "frontend_aggregation_inspector": true,
+    "inactive_candidate_database_artifact": true,
+    "postgres_ml_api_restart_prediction_parity": true,
+    "frontend_all_parameter_inspector": true,
+    "frontend_registry_provenance": true,
+    "frontend_iraqi_assessment": true,
+    "frontend_csv_batch_classwise_metrics": true,
+    "frontend_zip_batch_classwise_metrics": true,
+    "browser_uncaught_errors": 0,
+    "final_candidate_inactive": true
+  },
+  "verification_counts": {
+    "python_tests": 40,
+    "api_unit_tests": 16,
+    "pima_kaggle_federation_e2e_tests": 5
+  },
+  "files_modified_or_added_this_task": [
+    {
+      "path": "backend/api/src/main.ts",
+      "sha256": "befcf64003ac11600a9bacc7d1dceadc6f0222d616ee03398c55dd2f0622aa1f"
+    },
+    {
+      "path": "backend/api/src/modules/federation/federation.dto.ts",
+      "sha256": "2af0cd70145801bef18e378eb4cf7ed856c7f94c23f3b031f2b962aebf96c9b2"
+    },
+    {
+      "path": "backend/api/src/modules/federation/federation.service.ts",
+      "sha256": "a94f18594fa159965315ea518287a9ee8916294ef26be8c13e35cf41ec4d1027"
+    },
+    {
+      "path": "backend/api/src/modules/federation/iraqi-protocol.ts",
+      "sha256": "432b75ae4c7ee058691ba2d1433ce02f813ce302c15c2cb4fcf6f34914459dd8"
+    },
+    {
+      "path": "backend/api/src/modules/federation/iraqi-protocol.spec.ts",
+      "sha256": "7729816a6fe51c6a7f962c37fbaf1a73fb41bcf6a8ab647556e336c20d00afe0"
+    },
+    {
+      "path": "backend/api/src/modules/federation/iraqi-research-protocol.ts",
+      "sha256": "302886e881b208c4eba6f27ccfbcf90f8c1aa9ac506e828ffa5777922c6d1ced"
+    },
+    {
+      "path": "backend/api/test/run-iraqi-stack.ts",
+      "sha256": "b507c25117dab42f145389b0ba9ab8df609905f38ed1962323f67e062368fc70"
+    },
+    {
+      "path": "backend/api/test/verify-iraqi-frontend.ts",
+      "sha256": "f8594c33400b31b34a1bdf2c374abc3991fdf7d930948b822452102923e47c83"
+    },
+    {
+      "path": "backend/hospital-client/agent.py",
+      "sha256": "c9008737f5583819b8e1d9c31f5d5285631818a8a8121f18bf198ab18a5ca539"
+    },
+    {
+      "path": "backend/hospital-client/tests/iraqi_stack_data.py",
+      "sha256": "25bb8f90e33a72405fb7e7a7bc6b49a37cab855ba515757cdcf43ab6be3ceca5"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_profile.py",
+      "sha256": "dc9f8db047978ffab4be197a645fb51634c0d570fb1fc1a3586e78ad3d6f47bc"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_research_profile.py",
+      "sha256": "c7dfcd5dbdabcfaaf3bed9ed002a8afbca05f7dad48b49542c1fd75c4484b573"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_research_protocol.json",
+      "sha256": "63c74554c0a6c6f0ba168941cf8868e351b7c0d265ec0a5a98b95083aa9b7bc1"
+    },
+    {
+      "path": "backend/ml-service/app/routers/federation.py",
+      "sha256": "18d96638df971a105aa60a1e7682eed2da8017ebb9f43f18b9edc270001f083d"
+    },
+    {
+      "path": "backend/ml-service/app/services/batch_evaluation_service.py",
+      "sha256": "5f79098f4a775ea952868c40d9731d49b5aa12b9154760979cd0fac02acad823"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_research_network.py",
+      "sha256": "a822b2775ee442dfe43dd68b798cdda70e9296db5de156de0316089238412fd9"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_serving.py",
+      "sha256": "394da6037a70c133ad613fb532375690b5e4ead40b6483a5e28d1125beb53a81"
+    },
+    {
+      "path": "backend/ml-service/tests/test_batch_evaluation.py",
+      "sha256": "4588634bb0c254661445834686f15403ef3e76c6b032088709055c8be18e9963"
+    },
+    {
+      "path": "frontend/src/components/FederationRoundInspector.tsx",
+      "sha256": "10f89f6e532e9bcbf43837b933c43b43f72df646a8a5b97d17091bb8b053ed78"
+    },
+    {
+      "path": "frontend/src/features/federation/FederationPage.tsx",
+      "sha256": "67b1e8de1a26d5447601e489ccbd646e928a7a3d6d7116ebff7c7ab8b8967107"
+    },
+    {
+      "path": "frontend/src/features/federation/types.ts",
+      "sha256": "b5df73417caa047876742567480b1ed761ec0281f7b8f042d20547800d5777fe"
+    },
+    {
+      "path": "frontend/src/features/models/ModelsPage.tsx",
+      "sha256": "d146c79fbf103bfc06b4462d83abaf7daa2782019b06290ec5452e8d4fd6a905"
+    },
+    {
+      "path": "frontend/src/features/batch/BatchTestPage.tsx",
+      "sha256": "480611269b2778a9dfa6a571fe72f5eee334c31d11c8bee14856090dd86b945e"
+    },
+    {
+      "path": "frontend/src/features/batch/types.ts",
+      "sha256": "87b0f9b32587de43d97678fb911d273d4826fddf390e8e2119df621f301279b3"
+    },
+    {
+      "path": "scripts/build_hospital_client_kit.py",
+      "sha256": "9607e12d5e9cd57b21db24b17ff3edb9ce6d0809e200903eb40a62cfd689c0c9"
+    },
+    {
+      "path": "docs/HOSPITAL_OPERATOR_QUICKSTART.md",
+      "sha256": "38607d191f53a201fad29b34ab08c09bb7f84edd8690489394ba4affe09fdc77"
+    }
+  ],
+  "artifacts": {
+    "evidence": "tmp/iraqi-real-stack-EPO6ti/combined-final-result.json",
+    "network_evaluation": "tmp/iraqi-real-stack-EPO6ti/network-evaluation.json",
+    "network_pipeline": "tmp/iraqi-real-stack-EPO6ti/models/network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb/pipeline.joblib",
+    "network_pipeline_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+    "client_kit": "output/hospital-client/iraqi-v2-20261205/FedHealth-Hospital-Client.zip"
+  },
+  "limitations": [
+    "One already-used frozen public outer fold, not new external validation; no statistical superiority claim.",
+    "Public development-fitted reference encoder; new hospitals require independent validation.",
+    "N/P grouping and contemporaneous HbA1c require diagnostic label-provenance caution.",
+    "No secure aggregation or formal differential-privacy guarantee.",
+    "97% accuracy not achieved.",
+    "Local test candidate is inactive. Production DB, deployment and Git push untouched."
+  ]
+}

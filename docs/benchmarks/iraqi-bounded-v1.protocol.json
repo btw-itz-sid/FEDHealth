@@ -1,0 +1,123 @@
+{
+  "created_at": "2026-12-05T13:38:37.206630+00:00",
+  "source_sha256": "c1ea1cdd46f83eaac2eb1236fc2eed0629a0249e1e62ad5cd3289bd5804c715a",
+  "targets": {
+    "accuracy": 0.97,
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "roc_auc": 0.97
+  },
+  "versions": {
+    "torch": "2.9.1+cpu",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1"
+  },
+  "seed": 42,
+  "outer": "5fold StratifiedGroupKFold seed42, each record tested exactly once",
+  "inner": "first fold of 5fold StratifiedGroupKFold seed20261205+outer index, development only",
+  "grouping": "Transitive patient number OR identical non-HbA1c predictor profile; same groups for both ablations",
+  "split_sha256": "997d97767e638db1aa86df2deed30501f89e043b0a31e5898b4c42efe5d1df50",
+  "baseline": {
+    "hidden": [
+      32,
+      16
+    ],
+    "lr": 0.003,
+    "batch": 64,
+    "rounds": 30,
+    "local_epochs": 2,
+    "dropout": 0.0,
+    "weight_decay": 0.0,
+    "negative_weight": 1.0,
+    "hinges": false
+  },
+  "candidates": {
+    "compact_regularized": {
+      "hidden": [
+        16,
+        8
+      ],
+      "lr": 0.003,
+      "batch": 64,
+      "rounds": 40,
+      "local_epochs": 2,
+      "dropout": 0.1,
+      "weight_decay": 0.001,
+      "negative_weight": 1.0,
+      "hinges": false
+    },
+    "class_weighted": {
+      "hidden": [
+        32,
+        16
+      ],
+      "lr": 0.003,
+      "batch": 64,
+      "rounds": 40,
+      "local_epochs": 2,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "negative_weight": 2.5,
+      "hinges": false
+    },
+    "fedavg_hinges": {
+      "hidden": [
+        64,
+        32
+      ],
+      "lr": 0.003,
+      "batch": 32,
+      "rounds": 60,
+      "local_epochs": 2,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "negative_weight": 1.5,
+      "hinges": true
+    },
+    "validation_threshold": {
+      "base": "baseline",
+      "threshold": "unique inner-validation scores; no new weights"
+    }
+  },
+  "selection": "joint targets, then recall/precision floors95, accuracy, specificity, balanced accuracy, F1, AUC, lower logloss",
+  "early_stop": "candidate rounds >=15, patience10 on fixed validation selection ranking",
+  "refit": "winner refit on full outer development for validation-selected rounds; threshold frozen before outer predictions",
+  "majority_comparator": "always Y",
+  "central": {
+    "model": "HistGradientBoostingClassifier",
+    "max_iter": 100,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 0.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "labels": "Y positive; N/P not currently classified diabetic; P is not asserted healthy",
+  "ablations": [
+    "with_hba1c_primary",
+    "without_hba1c_sensitivity"
+  ],
+  "user_reported_scores": "Unverified independent reference; original experiment script/folds not found in restored tmp",
+  "architecture_comparison": "genuine neural FedAvg simulation; centralized HGB never called federated",
+  "max_new_configurations": 4,
+  "source_code_sha256": {
+    "run_iraqi_bounded.py": "aac88bb91da5c0f08a8f185236276c16c8f590350eb2882059ad6f9cdfbf1d9d",
+    "iraqi_research.py": "df0c1219d5002eb371d5d3ec90298867dec7ab365b60bb15c9b745797b94a8cf"
+  },
+  "provenance": {
+    "dataset": "https://data.mendeley.com/datasets/wj9rwkp9c2/1",
+    "doi": "10.17632/wj9rwkp9c2.1",
+    "publication": "https://www.nature.com/articles/s41598-022-25813-y",
+    "hba1c_diagnostic_source": "https://doi.org/10.2337/dci23-0036",
+    "limitations": [
+      "No verified per-record label-adjudication rule or diagnostic timing.",
+      "HbA1c may participate in label assignment: possible diagnostic incorporation, not future risk prediction.",
+      "No hospital/site identifiers for actual external-site evaluation.",
+      "Pooled train-only scaling/knots in simulation; not a deployable privacy protocol.",
+      "Prior independent CV scores mean this public dataset is not a pristine external cohort."
+    ]
+  }
+}

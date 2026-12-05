@@ -38,3 +38,29 @@ The [UCI CDC Diabetes Health Indicators dataset](https://archive.ics.uci.edu/dat
 Before undertaking that extension, define the intended target and population, specify an evaluation protocol, establish a simple baseline, and document feature availability at prediction time. A larger survey is not clinical validation of the current PIMA model.
 
 Source: [UCI dataset metadata](https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators). Duplicate, schema, missingness and class-count figures above were computed directly from the provided local files with pandas.
+
+## Update — 3 December 2026
+
+The table above preserves information available at the original audit. The
+headerless synthetic source has now been identified: the original
+[Kaggle dataset card](https://www.kaggle.com/datasets/nigoraxonnasimova/synthetic-diabetes-2-type-prediction-dataset)
+provides ordered eight-factor coding and a ninth synthetic future-risk target.
+The official download CSV SHA-256 exactly matches the supplied archive:
+`acae69523be37d9de399343a70444b5fb4557dbfeb6337379fd1dbf899af1c65`.
+The corresponding source publication is DOI `10.3390/bioengineering10091031`.
+Dataset-card and article field descriptions/counts differ; the exact downloaded
+CSV and ordered dataset-card definitions govern the new separate profile.
+
+After removing exact input-label repeats, 5,001 rows remain, representing 3,527
+distinct eight-input vectors. Of those vectors, 1,474 have opposing labels.
+Contradictory labels were preserved and feature-identical groups kept within
+split boundaries. Their empirical deterministic accuracy ceiling on this finite
+deduplicated file is 70.53%; this is not a population/generalization bound. These
+synthetic outcomes were tested separately and never merged into clinical8.
+
+All six distinct labeled sources now have cleaned eight/ten-input research
+profiles, with unverified collection/label sources explicitly separated. Raw
+copies remain unchanged and generated demo files are excluded. The 500-row and
+50,000-row sources have diagnostic-only models; their results do not establish
+clinical validity. See [the full retraining report](CLEAN_TRAINING_V2_20261203.md)
+and `benchmarks/all-sources-clean-v3.json` for the current manifest and results.

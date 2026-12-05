@@ -14,6 +14,9 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // A 6,081-parameter float64 neural update exceeds Express's 100 KB default.
+  // Keep a bounded limit alongside the DTO's independent vector-size validation.
+  app.useBodyParser('json', { limit: '256kb' });
 
   // Account, recovery and assessment responses must not be cached.
   app.use('/api', (_req: Request, res: Response, next: NextFunction) => {

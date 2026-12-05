@@ -23,7 +23,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 NODE_ENV=production \
     ARTIFACTS_DIR=/app/artifacts MAX_TRAINING_ROWS=2000 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 WORKDIR /app
 COPY backend/ml-service/requirements.lock.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt && useradd --uid 1000 --create-home fedhealth && \
+COPY backend/ml-service/requirements-serving-explainability.txt /app/requirements-explainability.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt -r /app/requirements-explainability.txt && useradd --uid 1000 --create-home fedhealth && \
     mkdir -p /app/data/uploads /app/backend/ml-service/models /app/artifacts && chown -R fedhealth:fedhealth /app
 COPY --from=api-build --chown=fedhealth:fedhealth /build/dist /app/backend/api/dist
 COPY --from=api-build --chown=fedhealth:fedhealth /build/node_modules /app/backend/api/node_modules

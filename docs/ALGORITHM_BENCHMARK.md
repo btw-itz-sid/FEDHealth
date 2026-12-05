@@ -2,6 +2,11 @@
 
 Generated 30 November 2026. Protocol: `algorithm_benchmark_v1`. These are public-data research estimates, not clinical results.
 
+Historical five-client study. The separate fixed four-client, five-seed study and
+paper evidence package are documented in [PAPER_EVIDENCE.md](PAPER_EVIDENCE.md).
+Do not pool these protocols. The JSON's PIMA section is present, but its overall
+`complete=false` flag is retained because the clinical algorithm extension is absent.
+
 Machine-readable sources:
 
 - [algorithm-benchmark-v1.json](benchmarks/algorithm-benchmark-v1.json)
@@ -20,7 +25,7 @@ Machine-readable sources:
 | Federated network (FedAvg) | One-hidden-layer tanh network; flat weight vector averaged |
 | Federated network (FedProx) | Same network with proximal term |
 
-PIMA setup: seeds 7, 21, 42; 5 clients; 491 / 123 / 154 train / validation / test per seed; distributions IID and Dirichlet α ∈ {1.0, 0.5, 0.1}. Hyperparameters and decision cutoffs were chosen on **validation only**. Test was scored once for the selected configuration of each method.
+PIMA setup: seeds 7, 21, 42; 5 clients; 491 / 123 / 154 train / validation / test per seed; distributions IID and Dirichlet α ∈ {1.0, 0.5, 0.1}. Hyperparameters and decision cutoffs were chosen on **validation only**. The tables report the selected configurations. Audit correction: training services computed candidate test metrics internally even though configuration ranking used validation metrics only; do not claim a literal single test computation. Local-only retained a fixed cutoff and a smaller search grid, so its comparison with tuned alternatives is qualified.
 
 ## PIMA results (mean ± sample SD over three seeds)
 
@@ -57,7 +62,7 @@ Best federated mean F1 and recall on every distribution come from the **federate
 | FedProx LR | 0.7294 ± 0.0209 | 0.6543 | 0.6285 |
 | **Federated NN (FedAvg)** | **0.7403 ± 0.0112** | **0.6728** | **0.6440** |
 
-### Single best held-out runs (for the journal “best case” table)
+### Descriptive single-run extremes (not the primary comparison)
 
 | Metric | Winner | Distribution | Seed | Value |
 |---|---|---|---:|---:|
@@ -110,9 +115,9 @@ backend\ml-service\.venv\Scripts\python.exe tmp\run_assessment_app_samples.py
 3. The Kaggle clinical profile is current-status classification with contemporaneous HbA1c and glucose; do not claim future-risk prediction.
 4. Predictions are research estimates with no established clinical validity.
 
-## Status for today’s journal draft
+## Historical section status
 
 - PIMA algorithm tables: **ready**
 - Assessment side-by-side: **ready**
-- Kaggle clinical algorithm extension: running separately; fill that section when `algorithm-benchmark-v1.json` contains `kaggle_clinical`
-- App model picker / release controls: implemented on branch `codex/fedprox-federated-nn`; release candidates through Administration before a live demo
+- Kaggle clinical algorithm extension: absent from this report; no completed results are available here. The separate deployed clinical reference is documented in `KAGGLE_CLINICAL_PROFILE.md`.
+- App model picker / release controls: released on main and publicly verified; current serving/released model details are in `PUBLIC_RELEASE_VERIFICATION.md` and `USER_MODEL_COMPARISON.md`.

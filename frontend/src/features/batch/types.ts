@@ -1,5 +1,6 @@
 export interface BatchMetrics {
   accuracy: number; precision: number | null; recall: number | null; f1_score: number | null;
+  specificity?: number | null; negative_f1?: number | null; balanced_accuracy?: number | null;
   always_negative_accuracy: number; positive_labels: number; confusion_matrix: number[][];
 }
 export interface BatchSummary { rows: number; predicted_positive: number; mean_probability: number; metrics: BatchMetrics | null }

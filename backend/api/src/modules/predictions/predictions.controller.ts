@@ -8,6 +8,7 @@ import { CreatePredictionDto } from './dto/prediction.dto';
 import { Request } from 'express';
 import { ClinicalPredictionDto } from './dto/clinical-prediction.dto';
 import { ComparePredictionsDto } from './dto/compare-predictions.dto';
+import { IraqiPredictionDto } from './dto/iraqi-prediction.dto';
 
 @ApiTags('Predictions')
 @Controller('predictions')
@@ -25,6 +26,16 @@ export class PredictionsController {
   @Post('clinical')
   async createClinical(@Body() dto: ClinicalPredictionDto, @Req() req: Request) {
     return this.predictionsService.createClinical(dto, (req.user as any).id);
+  }
+
+  @Post('iraqi')
+  async createIraqi(@Body() dto: IraqiPredictionDto, @Req() req: Request) {
+    return this.predictionsService.createIraqi(dto, (req.user as any).id);
+  }
+
+  @Post(':id/explanation')
+  async explanation(@Param('id', ParseUUIDPipe) id:string,@Req() req:Request) {
+    return this.predictionsService.explainOwned(id,(req.user as any).id);
   }
 
   @Post('compare')

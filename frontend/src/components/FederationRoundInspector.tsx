@@ -56,8 +56,10 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
     return <div className="card mb-6 text-sm text-[var(--color-text-secondary)]">This older run has no numerical round trace. Run a new FedAvg experiment to inspect actual client updates.</div>;
   }
 
-  const index = Math.max(0, trace.parameter_order.indexOf(parameter));
-  const reconstructed = trace.parameter_order.map((_, i) => trace.global_before[i] + trace.client_updates.reduce(
+  // Neural traces store layer-layout labels; verify every scalar, including biases.
+  const names = trace.parameter_order.length === trace.global_before.length ? trace.parameter_order : trace.global_before.map((_, i) => `parameter[${i}]`);
+  const index = Math.max(0, names.indexOf(parameter));
+  const reconstructed = trace.global_before.map((_, i) => trace.global_before[i] + trace.client_updates.reduce(
     (sum, client) => sum + client.num_samples / trace.total_train_samples * client.delta[i], 0,
   ));
   const maxError = Math.max(...reconstructed.map((value, i) => Math.abs(value - trace.global_after[i])));
@@ -80,15 +82,15 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
           </select>
         </label>
         <label className="text-sm">Parameter to inspect
-          <select className="input mt-1" value={trace.parameter_order[index]} onChange={(e) => setParameter(e.target.value)}>
-            {trace.parameter_order.map((name) => <option key={name}>{name}</option>)}
+          <select className="input mt-1" value={names[index]} onChange={(e) => setParameter(e.target.value)}>
+            {names.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
         <button className="btn-secondary" onClick={() => downloadFile(`fedavg-round-${current.roundNumber}${illustrative ? '-illustrative' : ''}.json`, JSON.stringify(trace, null, 2), 'application/json')}>Export round trace</button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="federation-stat">
-          <p className="text-xs font-semibold">① Shared starting {trace.parameter_order[index]}</p>
+          <p className="text-xs font-semibold">① Shared starting {names[index]}</p>
           <p className="text-2xl font-mono font-bold mt-2">{format(trace.global_before[index])}</p>
           <p className="text-xs mt-2">{current.roundNumber === 1 ? trace.global_before.every(value=>value===0) ? `All ${trace.parameter_order.length-1} weights and bias start at zero. Initial probability = sigmoid(0) = 0.5.` : `Every hospital starts from this same reproducible ${trace.initialization??'seeded'} parameter vector. Neural weights need not start at zero.` : 'Copied from the previous round’s global model by every hospital.'}</p>
         </div>
@@ -98,7 +100,7 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
           <p className="text-xs mt-2">Σ (hospital training count / {trace.total_train_samples}) × sent delta</p>
         </div>
         <div className="federation-stat">
-          <p className="text-xs font-semibold">③ New global {trace.parameter_order[index]}</p>
+          <p className="text-xs font-semibold">③ New global {names[index]}</p>
           <p className="text-2xl font-mono font-bold mt-2">{format(trace.global_after[index])}</p>
           <p className="text-xs mt-2">Previous parameter + weighted change. Broadcast for the next round.</p>
         </div>
@@ -123,7 +125,7 @@ export default function FederationRoundInspector({ rounds, illustrative = false,
         </table>
       </div>
       <div className={`rounded-lg p-3 text-sm ${verified ? 'border border-[var(--color-border)] text-[var(--color-primary-700)]' : 'border border-[var(--color-error)] text-[var(--color-error)]'}`} role="status">
-        <b>{verified ? `All ${trace.parameter_order.length} parameters verified` : 'Trace mismatch detected'}.</b> Recalculated in your browser using sample counts and deltas. Maximum absolute error: {maxError.toExponential(2)}.
+        <b>{verified ? `All ${trace.global_before.length} parameters verified` : 'Trace mismatch detected'}.</b> Recalculated in your browser using sample counts and deltas. Maximum absolute error: {maxError.toExponential(2)}.
       </div>
       <details className="text-sm">
         <summary className="cursor-pointer font-medium">Inspect one hospital’s complete aggregation payload</summary>

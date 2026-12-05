@@ -138,3 +138,10 @@ def test_total_row_limit_enforced(monkeypatch):
 def test_corrupt_zip_rejected():
     with pytest.raises(ValueError,match='cannot be read'):
         batch.read_csv_bundle(b'not-a-zip','demo.zip')
+
+def test_absent_positive_class_has_undefined_positive_f1():
+    result=batch.summarize(np.array([.1,.2]),np.array([0,0]),np.array([0,0]))
+    assert result['metrics']['f1_score'] is None
+    assert result['metrics']['recall'] is None
+    assert result['metrics']['balanced_accuracy'] is None
+    assert result['metrics']['negative_f1']==1

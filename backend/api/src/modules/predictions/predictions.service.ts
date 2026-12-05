@@ -22,6 +22,8 @@ import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { randomUUID } from 'crypto';
 import { ComparePredictionsDto } from './dto/compare-predictions.dto';
+import { IraqiPredictionDto } from './dto/iraqi-prediction.dto';
+import { IRAQI_PROTOCOL } from '../federation/iraqi-protocol';
 
 @Injectable()
 export class PredictionsService {
@@ -42,24 +44,30 @@ export class PredictionsService {
 
   async create(dto: CreatePredictionDto, userId: string) {
     const { modelId, ...features } = dto;
-    return this.createFeatures(features, modelId, userId, false);
+    return this.createFeatures(features, modelId, userId, 'pima-v1');
   }
 
   async createClinical(dto: ClinicalPredictionDto, userId: string) {
     const { modelId, ...features } = dto;
-    return this.createFeatures(features, modelId, userId, true);
+    return this.createFeatures(features, modelId, userId, 'clinical-demographic-v1');
   }
 
-  private clinicalModel(model: { featureColumns?: string[] }) {
+  async createIraqi(dto: IraqiPredictionDto, userId: string) {
+    const {modelId,...features}=dto;
+    return this.createFeatures(features,modelId,userId,'iraqi-clinical-v1');
+  }
+
+  private modelProfile(model: { featureColumns?: string[] }) {
     const columns = model.featureColumns?.length ? model.featureColumns : PROTOCOL.features;
     const same = (features: string[]) => columns.length === features.length && features.every(name => columns.includes(name));
-    if (same(CLINICAL_FEATURES)) return true;
-    if (same(PROTOCOL.features)) return false;
+    if (same(CLINICAL_FEATURES)) return 'clinical-demographic-v1';
+    if (same([...IRAQI_PROTOCOL.features])) return 'iraqi-clinical-v1';
+    if (same(PROTOCOL.features)) return 'pima-v1';
     throw new ServiceUnavailableException('The active model has an unsupported input profile. Ask an administrator to review it.');
   }
 
   private describe(model: MlModel) {
-    const clinical = this.clinicalModel(model);
+    const profile = this.modelProfile(model);
     const metrics = model.metrics ?? {};
     const score = (key: string) => typeof metrics[key] === 'number' ? metrics[key] as number : null;
     // Summary scores only: artifact bytes, weights and training records never leave the registry.
@@ -68,8 +76,9 @@ export class PredictionsService {
       decisionThreshold: model.metrics?.decision_threshold ?? model.trainingConfig?.decision_threshold ?? model.trainingConfig?.protocol?.decisionThreshold ?? null,
       evaluationProtocol: typeof metrics.evaluation_protocol === 'string' ? metrics.evaluation_protocol : null,
       datasetFingerprint: model.datasetFingerprint ?? null,
-      inputProfile: clinical ? 'clinical-demographic-v1' : 'pima-v1',
-      featureColumns: clinical ? CLINICAL_FEATURES : PROTOCOL.features,
+      inputProfile: profile,
+      explainabilityAvailable: model.trainingConfig?.protocol_id === 'iraqi-research-mlp-fedavg-v2',
+      featureColumns: profile === 'clinical-demographic-v1' ? CLINICAL_FEATURES : profile === 'iraqi-clinical-v1' ? IRAQI_PROTOCOL.features : PROTOCOL.features,
       metrics: { accuracy: score('accuracy'), precision: score('precision'), recall: score('recall'),
         f1_score: score('f1_score'), roc_auc: score('roc_auc'), testSamples: score('num_test_samples') } };
   }
@@ -79,29 +88,29 @@ export class PredictionsService {
     if (validateSync(request, { whitelist: true, forbidNonWhitelisted: true }).length) {
       throw new BadRequestException('Choose 2-4 different released models, an input profile and valid measurements.');
     }
-    const clinical = request.inputProfile === 'clinical-demographic-v1';
-    const expected = clinical ? CLINICAL_FEATURES : PROTOCOL.features;
+    const profile = request.inputProfile;
+    const expected: string[] = profile === 'clinical-demographic-v1' ? CLINICAL_FEATURES : profile === 'iraqi-clinical-v1' ? [...IRAQI_PROTOCOL.features] : PROTOCOL.features;
     if (Object.keys(request.features).length !== expected.length || Object.keys(request.features).some(key => !expected.includes(key))) {
-      throw new BadRequestException('Comparison requires exactly the eight valid measurements for the chosen input profile.');
+      throw new BadRequestException('Comparison requires exactly the eight valid PIMA/clinical measurements or the exact Iraqi profile schema.');
     }
-    const checked = clinical ? plainToInstance(ClinicalPredictionDto, request.features) : plainToInstance(CreatePredictionDto, request.features);
+    const checked = profile === 'clinical-demographic-v1' ? plainToInstance(ClinicalPredictionDto, request.features) : profile === 'iraqi-clinical-v1' ? plainToInstance(IraqiPredictionDto, request.features) : plainToInstance(CreatePredictionDto, request.features);
     const invalid = validateSync(checked, { whitelist: true, forbidNonWhitelisted: true, forbidUnknownValues: true });
     if (invalid.length || Object.prototype.hasOwnProperty.call(request.features, 'modelId')) {
-      throw new BadRequestException('Comparison requires exactly the eight valid measurements for the chosen input profile.');
+      throw new BadRequestException('Comparison requires exactly the eight valid PIMA/clinical measurements or the exact Iraqi profile schema.');
     }
     const active = await this.modelsService.getActive();
     if (!active || active.status !== 'ready') throw new ServiceUnavailableException('No active assessment model is ready.');
     const released = [active, ...await this.modelsService.findReleased()];
     const chosen = request.modelIds.map(id => released.find(model => model.modelId === id && model.status === 'ready'));
     if (chosen.some(model => !model)) throw new BadRequestException('One or more models are no longer released. Refresh the model list.');
-    if (chosen.some(model => this.clinicalModel(model!) !== clinical)) {
+    if (chosen.some(model => this.modelProfile(model!) !== profile)) {
       throw new BadRequestException('Compare models that use the same input profile. Clinical and PIMA measurements cannot be mixed.');
     }
     const comparisonId = randomUUID();
     const results = [];
     for (const model of chosen) {
       try {
-        const result = await this.createFeatures(request.features, model!.modelId, userId, clinical, comparisonId);
+        const result = await this.createFeatures(request.features, model!.modelId, userId, profile, comparisonId);
         results.push({ model: this.describe(model!), result });
       } catch {
         results.push({ model: this.describe(model!), error: 'This model could not produce a saved estimate. Try again later.' });
@@ -148,7 +157,7 @@ export class PredictionsService {
       throw new BadRequestException('Choose a released model before batch testing.');
     }
     const active = await this.servingModel(requestedModel, 'No active assessment model is ready.');
-    this.clinicalModel(active);
+    this.modelProfile(active);
     const form = new FormData();
     form.append('model_id', active.modelId);
     // Send a controlled name; filenames never become server paths or audit fields.
@@ -178,14 +187,15 @@ export class PredictionsService {
     return result;
   }
 
-  private async createFeatures(features: Record<string, string | number>, requestedModel: string | undefined, userId: string, clinical: boolean, comparisonId?: string) {
+  private async createFeatures(features: Record<string, string | number>, requestedModel: string | undefined, userId: string, profile: string, comparisonId?: string) {
     const active = await this.servingModel(requestedModel, 'Assessments are temporarily unavailable because no active model is ready.');
-    if (this.clinicalModel(active) !== clinical) throw new BadRequestException('The chosen model uses a different input profile. Refresh the assessment form.');
+    if (this.modelProfile(active) !== profile) throw new BadRequestException('The chosen model uses a different input profile. Refresh the assessment form.');
     const modelId = active.modelId;
 
     let mlResponse: Response;
     try {
-      mlResponse = await fetch(`${this.mlServiceUrl}/api/v1/ml/predict${clinical ? '/clinical' : ''}`, {
+      const route=profile==='clinical-demographic-v1'?'/clinical':profile==='iraqi-clinical-v1'?'/iraqi':'';
+      mlResponse = await fetch(`${this.mlServiceUrl}/api/v1/ml/predict${route}`, {
         method: 'POST',
         ...mlRequestOptions(this.configService),
         body: JSON.stringify({
@@ -252,6 +262,35 @@ export class PredictionsService {
     });
 
     return { items, total, page, limit, totalPages: Math.ceil(total / limit) };
+  }
+
+  async explainOwned(id:string,userId:string) {
+    const saved=await this.findOneByUser(id,userId);
+    const expected=[...IRAQI_PROTOCOL.features];
+    if(Object.keys(saved.inputFeatures).length!==expected.length || !expected.every(k=>k in saved.inputFeatures)) {
+      throw new BadRequestException('Explainability is available for the frozen Iraqi neural profile.');
+    }
+    let response:Response;
+    try {
+      response=await fetch(`${this.mlServiceUrl}/api/v1/ml/predict/iraqi/explain`,{
+        ...mlRequestOptions(this.configService,60000),method:'POST',
+        body:JSON.stringify({...saved.inputFeatures,model_id:saved.modelId,expected_version:saved.modelVersion,
+          expected_probability:saved.probability,expected_prediction:saved.prediction})});
+    }catch {throw new ServiceUnavailableException('Explanation service is temporarily unavailable.');}
+    if(!response.ok)throw new ServiceUnavailableException('A matching SHAP reference is unavailable for this saved model version.');
+    const explanation=await response.json();
+    const items=explanation.contributions;
+    if(explanation.model_id!==saved.modelId || explanation.model_version!==saved.modelVersion
+      || !Number.isFinite(explanation.probability) || Math.abs(explanation.probability-saved.probability)>1e-8
+      || !Number.isFinite(explanation.model_probability) || Math.abs(explanation.model_probability-saved.probability)>5.01e-7
+      || explanation.prediction!==saved.prediction || !/^[a-f0-9]{64}$/.test(explanation.model_sha256??'')
+      || !Number.isFinite(explanation.base_value) || !Array.isArray(items) || items.length!==11
+      || new Set(items.map((r:any)=>r.feature)).size!==11
+      || !items.every((r:any)=>expected.includes(r.feature) && Number.isFinite(r.shap_value) && r.value===saved.inputFeatures[r.feature])
+      || Math.abs(explanation.base_value+items.reduce((s:number,r:any)=>s+r.shap_value,0)-explanation.model_probability)>1e-7) {
+      throw new ServiceUnavailableException('Explanation did not match the saved assessment.');
+    }
+    return {...explanation,assessment_id:saved.id};
   }
 
   async findOneByUser(id: string, userId: string) {

@@ -43,6 +43,7 @@ export function modelMethodLabel(method?: string): string {
     case 'fedavg': return 'FedAvg';
     case 'fedprox': return 'FedProx';
     case 'fedavg_dp': return 'FedAvg + DP';
+    case 'fedadam': return 'FedAdam';
     case 'local_only': return 'Local only';
     case 'centralized': return 'Centralized';
     default: return method || '—';
@@ -54,6 +55,8 @@ export function modelLabel(model: { trainingMethod?: string; modelType?: string 
   const type = model.modelType ?? '';
   const family =
     type === 'federated_mlp' ? 'Neural network'
+    : type === 'fixed_binned_logistic_regression' ? 'Binned logistic regression'
+    : type === 'fixed_spline_logistic_regression' ? 'Spline logistic regression'
     : /logistic/i.test(type) ? 'Logistic regression'
     : type.replace(/Classifier$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
   return family ? `${modelMethodLabel(model.trainingMethod)} · ${family}` : modelMethodLabel(model.trainingMethod);

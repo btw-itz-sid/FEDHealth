@@ -1,0 +1,5 @@
+# Optional CPU-only research runtime. Keep isolated from the serving environment.
+# From repository root, with the ML venv and locked application requirements:
+# python -m pip install --target tmp/torch-research-deps -r backend/ml-service/requirements-research-gru.txt
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.9.1+cpu

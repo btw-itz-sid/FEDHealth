@@ -163,7 +163,7 @@ export default function ExperimentsPage() {
   const [fourHospitalMode, setFourHospitalMode] = useState(true);
   const [hospitalDatasetIds, setHospitalDatasetIds] = useState<string[]>(['', '', '', '']);
 
-  const validDatasets = datasets.filter((d) => d.status === 'valid');
+  const validDatasets = datasets.filter((d) => d.status === 'valid' && d.fileAvailable !== false);
   const selectedDataset = validDatasets.find((dataset) => dataset.id === form.datasetId);
   const separateHospitals = fourHospitalMode && form.trainingMethod === 'fedavg';
   const hospitalInputsReady = hospitalDatasetIds.every(id => validDatasets.some(d => d.id === id)) && new Set(hospitalDatasetIds).size === 4;

@@ -79,3 +79,8 @@ temp/
 
 # Local deliverables and mock CSV/ZIP packs; never publish user demo uploads.
 /output/
+
+# Clinical files and research checkpoints stay local; evidence reports may be committed.
+/Datasets/*.csv
+/backend/ml-service/research/runs/
+/backend/ml-service/app/resources/explainability/*reference.json

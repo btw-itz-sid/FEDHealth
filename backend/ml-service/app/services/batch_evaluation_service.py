@@ -12,6 +12,7 @@ import pandas as pd
 
 from ..config import PIMA_FEATURE_COLUMNS
 from .clinical_profile import FEATURES as CLINICAL_FEATURES, validate_features
+from .iraqi_profile import FEATURES as IRAQI_FEATURES, TARGET as IRAQI_TARGET, validate_frame as validate_iraqi_frame
 from .prediction_service import load_model
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -65,7 +66,7 @@ def read_csv_bundle(payload: bytes, filename: str) -> list[tuple[str, bytes]]:
         raise ValueError('The ZIP cannot be read; recreate a standard CSV-only ZIP') from exc
 
 
-def parse_csv(body: bytes, features: list[str], target: str, clinical: bool) -> pd.DataFrame:
+def parse_csv(body: bytes, features: list[str], target: str, profile: str) -> pd.DataFrame:
     try:
         text = body.decode('utf-8-sig')
         reader = csv.reader(io.StringIO(text, newline=''), strict=True)
@@ -82,13 +83,20 @@ def parse_csv(body: bytes, features: list[str], target: str, clinical: bool) -> 
         if not rows:
             raise ValueError('CSV contains no data rows')
         frame = pd.DataFrame(rows, columns=header)
-        numeric = [column for column in features if column not in ('gender', 'smoking_history')] if clinical else features
-        for column in numeric + ([target] if target in frame else []):
+        iraqi=profile=='iraqi';clinical=profile=='clinical'
+        categorical=('gender','smoking_history') if clinical else ('Gender',) if iraqi else ()
+        numeric = [column for column in features if column not in categorical]
+        for column in numeric + ([target] if target in frame and not iraqi else []):
             frame[column] = pd.to_numeric(frame[column], errors='raise')
         if frame.isna().any().any():
             raise ValueError('All cells must be filled for batch testing')
         if clinical:
             validate_features(frame[features])
+        elif iraqi:
+            # Inference batches may legitimately contain only one known class.
+            # Training validation keeps its stricter both-class requirement.
+            validate_iraqi_frame(frame[features+([target] if target in frame else [])],labeled=target in frame,minimum_rows=1,minimum_per_class=0)
+            if target in frame: frame[target]=frame[target].astype(str).str.strip().str.upper().eq('Y').astype(int)
         else:
             for column, (low, high) in PIMA_BOUNDS.items():
                 values = frame[column].to_numpy(dtype=float)
@@ -107,10 +115,16 @@ def summarize(probabilities: np.ndarray, predictions: np.ndarray, labels: np.nda
               'mean_probability': float(probabilities.mean()), 'metrics': None}
     if labels is not None:
         tn, fp, fn, tp = np.bincount(2 * labels + predictions, minlength=4).tolist()
+        precision=tp/(tp+fp) if tp+fp else 0.;recall=tp/(tp+fn) if tp+fn else 0.
+        specificity=tn/(tn+fp) if tn+fp else 0.;negative_precision=tn/(tn+fn) if tn+fn else 0.
+        f1=2*precision*recall/(precision+recall) if precision+recall else 0.
+        negative_f1=2*negative_precision*specificity/(negative_precision+specificity) if negative_precision+specificity else 0.
         result['metrics'] = {'accuracy': (tn + tp) / n,
-                             'precision': tp / (tp + fp) if tp + fp else None,
-                             'recall': tp / (tp + fn) if tp + fn else None,
-                             'f1_score': 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else None,
+                             'precision': precision if tp+fp else None,
+                             'recall': recall if tp+fn else None,
+                             'specificity': specificity if tn+fp else None,'balanced_accuracy':(specificity+recall)/2 if tn+fp and tp+fn else None,
+                             'f1_score': f1 if 2*tp+fp+fn else None,
+                             'negative_precision':negative_precision if tn+fn else None,'negative_f1':negative_f1 if 2*tn+fn+fp else None,'macro_f1':(f1+negative_f1)/2 if tn+fp and tp+fn else None,
                              'always_negative_accuracy': (tn + fp) / n,
                              'positive_labels': tp + fn,
                              'confusion_matrix': [[tn, fp], [fn, tp]]}
@@ -121,16 +135,18 @@ def evaluate_batch(payload: bytes, filename: str, model_id: str) -> dict[str, An
     pipeline, metadata = load_model(model_id)
     features = metadata.get('feature_columns')
     if features == CLINICAL_FEATURES:
-        clinical, target = True, 'diabetes'
+        profile, target = 'clinical', 'diabetes'
+    elif features==IRAQI_FEATURES:
+        profile,target='iraqi',IRAQI_TARGET
     elif features == PIMA_FEATURE_COLUMNS:
-        clinical, target = False, 'Outcome'
+        profile, target = 'pima', 'Outcome'
     else:
         raise ValueError('Saved model uses an unsupported input schema')
     files = read_csv_bundle(payload, filename)
     frames, total, labeled = [], 0, None
     for name, body in files:
         try:
-            frame = parse_csv(body, features, target, clinical)
+            frame = parse_csv(body, features, target, profile)
         except ValueError as exc:
             raise ValueError(f'{name}: {exc}') from exc
         total += len(frame)
@@ -149,7 +165,7 @@ def evaluate_batch(payload: bytes, filename: str, model_id: str) -> dict[str, An
         raise ValueError('Saved model has an invalid decision threshold')
     all_probability, all_predictions, all_labels, groups, records = [], [], [], [], []
     for name, frame in frames:
-        x = frame[features].to_numpy(dtype=object if clinical else float)
+        x = frame[features].to_numpy(dtype=object if profile in ('clinical','iraqi') else float)
         for i, column in enumerate(features):
             if column in metadata.get('preprocessing', {}).get('zero_to_nan_columns', []):
                 x[x[:, i] == 0, i] = np.nan
@@ -172,7 +188,7 @@ def evaluate_batch(payload: bytes, filename: str, model_id: str) -> dict[str, An
                             'prediction': int(predictions[index]), 'actual': int(labels[index]) if labeled else None})
     return {'model_id': model_id, 'model_version': metadata.get('model_version', 'unknown'),
             'training_method': metadata.get('training_method', 'unknown'),
-            'input_profile': 'clinical-demographic-v1' if clinical else 'pima-v1',
+            'input_profile': 'clinical-demographic-v1' if profile=='clinical' else 'iraqi-clinical-v1' if profile=='iraqi' else 'pima-v1',
             'decision_threshold': threshold, 'has_labels': bool(labeled),
             'evaluation_scope': 'uploaded_records_only_no_training',
             'overall': summarize(np.array(all_probability), np.array(all_predictions), np.array(all_labels) if labeled else None),

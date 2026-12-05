@@ -15,4 +15,8 @@ backend/ml-service/models
 docs
 tmp
 temp
+output
+Datasets
+backend/ml-service/research/runs
+backend/ml-service/app/resources/explainability/*reference.json
 **/*.log

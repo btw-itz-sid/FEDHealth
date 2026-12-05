@@ -1,21 +1,42 @@
 import { PredictionsService } from './predictions.service';
 import { ConfigService } from '@nestjs/config';
 import { CLINICAL_FEATURES } from '../federation/clinical-protocol';
+import { IRAQI_PROTOCOL } from '../federation/iraqi-protocol';
 
 describe('Assessment model selection', () => {
   let service: PredictionsService;
   const models = { getActive: jest.fn(), findReleased: jest.fn() };
-  const predictions = { create: jest.fn((row) => row), save: jest.fn(async (row) => ({ id: 'saved', ...row })) };
+  const predictions = { create: jest.fn((row) => row), save: jest.fn(async (row) => ({ id: 'saved', ...row })), findOne:jest.fn() };
   const audit = { log: jest.fn() };
   const mlAnswer = (modelId: string) => ({ ok: true, json: async () => ({ model_id: modelId, model_version: `${modelId}-v1`,
     training_method: 'fedprox', prediction: 1, probability: 0.71, risk_level: 'High', disclaimer: 'Research estimate only' }) }) as Response;
   const pima = { Pregnancies: 1, Glucose: 120, BloodPressure: 70, SkinThickness: 20, Insulin: 80, BMI: 28, DiabetesPedigreeFunction: 0.4, Age: 33 };
+  const iraqi = { Gender: 'F', AGE: 45, Urea: 5, Cr: 70, HbA1c: 5.2, Chol: 4.5, TG: 1.2, HDL: 1.4, LDL: 2.4, VLDL: 0.6, BMI: 26 };
   beforeEach(() => {
     jest.clearAllMocks();
     models.findReleased.mockResolvedValue([]);
     service = new PredictionsService(predictions as any, new ConfigService(), audit as any, models as any);
   });
   afterEach(() => jest.restoreAllMocks());
+  const savedIraqi=()=>({id:'owned',userId:'owner',inputFeatures:iraqi,modelId:'actual_network',modelVersion:'version-1',probability:.71,prediction:1});
+  const explanation=()=>({model_id:'actual_network',model_version:'version-1',model_sha256:'a'.repeat(64),probability:.71,model_probability:.71,prediction:1,base_value:.2,
+    contributions:Object.entries(iraqi).map(([feature,value])=>({feature,value,shap_value:feature==='HbA1c'?.51:0}))});
+  it('checks assessment ownership before requesting SHAP',async()=>{
+    predictions.findOne.mockResolvedValue(null);const fetch=jest.spyOn(global,'fetch');
+    await expect(service.explainOwned('other-record','owner')).rejects.toThrow('not found');
+    expect(predictions.findOne).toHaveBeenCalledWith({where:{id:'other-record',userId:'owner'}});expect(fetch).not.toHaveBeenCalled();
+  });
+  it('explains the saved inputs/model version instead of accepting a new form payload',async()=>{
+    predictions.findOne.mockResolvedValue(savedIraqi());
+    const fetch=jest.spyOn(global,'fetch').mockResolvedValue({ok:true,json:async()=>explanation()} as Response);
+    expect((await service.explainOwned('owned','owner')).assessment_id).toBe('owned');
+    expect(JSON.parse(fetch.mock.calls[0][1]!.body as string)).toEqual({...iraqi,model_id:'actual_network',expected_version:'version-1',expected_probability:.71,expected_prediction:1});
+  });
+  it.each(['model','additivity'])('rejects a mismatched %s explanation',async(kind)=>{
+    predictions.findOne.mockResolvedValue(savedIraqi());const bad=explanation();if(kind==='model')bad.model_version='wrong';else bad.base_value=.9;
+    jest.spyOn(global,'fetch').mockResolvedValue({ok:true,json:async()=>bad} as Response);
+    await expect(service.explainOwned('owned','owner')).rejects.toThrow('did not match');
+  });
   it('fails closed instead of silently loading the latest filesystem model', async () => {
     models.getActive.mockResolvedValue(null);
     const fetch = jest.spyOn(global, 'fetch');
@@ -47,6 +68,14 @@ describe('Assessment model selection', () => {
     await service.create({ ...pima } as any, 'user');
     expect(JSON.parse(fetch.mock.calls[0][1]!.body as string).model_id).toBe('default_fedavg');
     expect(models.findReleased).not.toHaveBeenCalled();
+  });
+  it('routes Iraqi-profile assessments to the versioned Iraqi inference schema', async () => {
+    models.getActive.mockResolvedValue({ modelId: 'iraqi_candidate', modelVersion: 'iraqi_candidate-v1', status: 'ready', featureColumns: IRAQI_PROTOCOL.features });
+    const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(mlAnswer('iraqi_candidate'));
+    const saved = await service.createIraqi(iraqi as any, 'user');
+    expect(String(fetch.mock.calls[0][0])).toContain('/api/v1/ml/predict/iraqi');
+    expect(JSON.parse(fetch.mock.calls[0][1]!.body as string)).toEqual({ ...iraqi, model_id: 'iraqi_candidate' });
+    expect(saved.inputFeatures).toEqual(iraqi);
   });
   it('does not save a result that came from a different model than the one chosen', async () => {
     models.getActive.mockResolvedValue({ modelId: 'default_fedavg', status: 'ready' });

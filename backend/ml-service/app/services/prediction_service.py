@@ -7,6 +7,7 @@ risk predictions with appropriate disclaimers.
 
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -31,7 +32,7 @@ def get_available_models() -> list[dict[str, Any]]:
         return []
 
     models = []
-    for model_dir in sorted(MODELS_DIR.iterdir(), reverse=True):
+    for model_dir in MODELS_DIR.iterdir():
         if not model_dir.is_dir():
             continue
         meta_path = model_dir / "metadata.json"
@@ -42,12 +43,26 @@ def get_available_models() -> list[dict[str, Any]]:
             if metadata.get("status") == "ready":
                 models.append(metadata)
 
-    return models
+    def release_time(metadata):
+        try:
+            value = datetime.fromisoformat(str(metadata.get("created_at", "")).replace("Z", "+00:00"))
+            if value.tzinfo is None:
+                value = value.replace(tzinfo=timezone.utc)
+            return value.timestamp()
+        except (ValueError, TypeError, OverflowError):
+            return float("-inf")
+
+    # Model names contain method prefixes and UUIDs, not chronological ordering.
+    # An explicit model_id still loads exactly the requested historical artifact.
+    return sorted(models, key=lambda metadata: (release_time(metadata), metadata["model_id"]), reverse=True)
 
 
-def get_latest_model_id() -> Optional[str]:
-    """Return the model_id of the most recently created ready model."""
+def get_latest_model_id(feature_columns: Optional[list[str]] = None) -> Optional[str]:
+    """Return the newest ready model, optionally restricted to its input schema."""
     models = get_available_models()
+    if feature_columns is not None:
+        expected = set(feature_columns)
+        models = [m for m in models if set(m.get("feature_columns", [])) == expected]
     if not models:
         return None
     return models[0]["model_id"]
@@ -96,9 +111,9 @@ def predict(
         ValueError: If no model is available or features are missing.
     """
     if model_id is None:
-        model_id = get_latest_model_id()
+        model_id = get_latest_model_id(list(features))
         if model_id is None:
-            raise ValueError("No trained model available. Train a model first.")
+            raise ValueError("No compatible trained model available for these input features. Choose or train a model first.")
 
     pipeline, metadata = load_model(model_id)
     feature_columns: list[str] = metadata["feature_columns"]
@@ -109,7 +124,8 @@ def predict(
         raise ValueError(f"Missing required features: {missing}")
 
     # Build feature array in the EXACT order the model expects
-    clinical = metadata.get('input_profile') == 'clinical-demographic-v1'
+    clinical = metadata.get('input_profile') in ('clinical-demographic-v1','iraqi-clinical-v1')
+    iraqi = metadata.get('input_profile') == 'iraqi-clinical-v1'
     X = np.array([[features[col] for col in feature_columns]], dtype=object if clinical else np.float64)
 
     # Apply the same zero→NaN preprocessing as training
@@ -143,7 +159,9 @@ def predict(
         "decision_threshold": float(threshold) if threshold is not None else None,
         "training_method": metadata.get("training_method", "unknown"),
         "feature_columns": feature_columns,
-        "disclaimer": ('RESEARCH ESTIMATE ONLY. Current-status classification using contemporaneous HbA1c and blood glucose. '
+        "disclaimer": ('RESEARCH ESTIMATE ONLY. Iraqi public-dataset classification; N/P are grouped as not currently classified diabetic, not asserted healthy. '
+                       'Not a clinical diagnosis or future-risk forecast. Source label adjudication has not been independently verified. '
+                       'Consult a qualified healthcare professional for medical decisions.') if iraqi else ('RESEARCH ESTIMATE ONLY. Current-status classification using contemporaneous HbA1c and blood glucose. '
                        'Not a future-risk forecast or clinical diagnosis. Dataset collection and label provenance have not been independently verified. '
                        'Consult a qualified healthcare professional for medical decisions.') if clinical else DISCLAIMER,
     }

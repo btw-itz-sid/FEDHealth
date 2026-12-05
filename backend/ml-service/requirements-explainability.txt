@@ -1,0 +1,4 @@
+# Optional bounded SHAP runtime and publication plotting, verified with Python 3.12.
+# Install after requirements.lock.txt. The core service imports SHAP lazily.
+shap==0.50.0
+matplotlib==3.10.8

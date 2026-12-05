@@ -1,4 +1,28 @@
-# Dataset — PIMA Indians Diabetes
+# Datasets — FedHealth diabetes research
+
+## Primary: existing large diabetes cohort
+
+The primary research cohort, confirmed on 4 December 2026, is the existing
+[Kaggle Diabetes Prediction Dataset, iammustafatz, version 1](https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset).
+Keep the downloaded CSV at `data/kaggle_diabetes_prediction.csv`. Source metadata,
+version and SHA-256 are recorded in `data/kaggle_diabetes_prediction.json`.
+
+The original file contains 100,000 rows. The existing documented cleaning policy
+produces 95,964 distinct, nonconflicting input-label rows: 8,391 diabetic and
+87,573 non-diabetic. The clean research copy is
+`tmp/research-clean-v2/clinical8.csv`; client partitions do not add new patients.
+
+The eight ordered raw inputs are `gender`, `age`, `hypertension`, `heart_disease`,
+`smoking_history`, `bmi`, `HbA1c_level`, `blood_glucose_level`; the target is
+`diabetes` (0/1). This is a different input contract from PIMA. Contemporaneous
+lab classification does not establish future-onset prediction. Original clinical
+origin, label timing and patient/site identifiers are not independently verified.
+Source hosting and file integrity do not themselves establish clinical validity.
+
+No CSV is committed or redistributed here. Follow the source's actual license
+terms; the recorded label is "Data files © Original Authors".
+
+## Secondary: PIMA benchmark
 
 ## About
 This project uses the **PIMA Indians Diabetes Database** for its initial research baseline.
@@ -6,15 +30,13 @@ The dataset is originally from the National Institute of Diabetes and Digestive 
 
 ## How to Obtain
 
-### Option 1: Kaggle (Recommended)
+### PIMA source: Kaggle
 1. Visit: https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
 2. Download `diabetes.csv`
 3. Place it in this directory: `data/diabetes.csv`
 
-### Option 2: UCI ML Repository
-1. Visit: https://archive.ics.uci.edu/dataset/34/diabetes
-2. Download the dataset
-3. Rename to `diabetes.csv` and place in this directory
+UCI dataset 34 is a separate diabetes time-series dataset, not this PIMA CSV;
+do not rename or substitute it into the PIMA feature contract.
 
 ## Expected Schema
 

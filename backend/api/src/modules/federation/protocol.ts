@@ -10,7 +10,7 @@ export const PROTOCOL = {
 };
 export const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-export function aggregateRound(session: { parameters: number[]; updates: Record<string, any>; participants: { hospitalId: string; clientId: number }[]; currentRound: number; config?: { parameterNames?: string[] } }) {
+export function aggregateRound(session: { parameters: number[]; updates: Record<string, any>; participants: { hospitalId: string; clientId: number }[]; currentRound: number; config?: { parameterNames?: string[]; parameterLayout?: string[] } }) {
   const total = session.participants.reduce((n, p) => n + session.updates[p.hospitalId].numSamples, 0);
   const weighted = Array(session.parameters.length).fill(0) as number[];
   const clientUpdates = session.participants.map(participant => {
@@ -22,7 +22,9 @@ export function aggregateRound(session: { parameters: number[]; updates: Record<
   const after = session.parameters.map((value, i) => value + weighted[i]);
   if (!after.every(Number.isFinite)) throw new Error('Invalid aggregated parameters');
   return { roundNumber: session.currentRound, evalMetrics: { federation_trace: {
-    schema_version: 1, round_number: session.currentRound, parameter_order: session.config?.parameterNames ?? [...PROTOCOL.features, 'bias'],
+    schema_version: 1, round_number: session.currentRound,
+    parameter_order: session.config?.parameterNames ?? session.config?.parameterLayout ?? [...PROTOCOL.features, 'bias'],
+    parameter_count: session.parameters.length,
     global_before: [...session.parameters], client_updates: clientUpdates, weighted_delta: weighted,
     global_after: after, total_train_samples: total, updates_privatized: false,
     parameter_bytes_per_vector: session.parameters.length * 8, transport: 'authenticated_http_clients', base_model_hash: digest(session.parameters),

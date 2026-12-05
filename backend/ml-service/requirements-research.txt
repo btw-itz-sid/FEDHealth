@@ -1,0 +1,6 @@
+# Optional offline research baseline dependencies, separate from app deployment.
+# With the configured ML venv and requirements.lock.txt already installed:
+# python -m pip install --target ../../tmp/research-training-deps --no-deps -r requirements-research.txt
+catboost==1.2.10
+graphviz==0.21
+plotly==7.2.0

@@ -10,9 +10,9 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
-import { basename, join, resolve } from 'path';
-import { readFile, unlink } from 'fs/promises';
-import { writeAtomically } from '../../config/persistent-files';
+import { basename, join } from 'path';
+import { readFile, stat, unlink } from 'fs/promises';
+import { datasetUploadDirectory, writeAtomically } from '../../config/persistent-files';
 import { Dataset, DatasetStatus } from './entities/dataset.entity';
 import { AuditService } from '../audit/audit.service';
 import { AuditAction } from '../audit/entities/audit-log.entity';
@@ -38,11 +38,53 @@ export class DatasetsService implements OnModuleInit {
     const datasets = await this.datasetRepository.createQueryBuilder('dataset').addSelect('dataset.csvBytes')
       .where('dataset.csvBytes IS NOT NULL').getMany();
     for (const dataset of datasets) {
-      const filepath = join(resolve(process.env.DATASET_UPLOAD_DIR || '../../data/uploads'), `${dataset.id}.csv`);
+      const filepath = join(datasetUploadDirectory(), `${dataset.id}.csv`);
       await writeAtomically(filepath, dataset.csvBytes!);
       await this.datasetRepository.update(dataset.id, { filepath });
       if ([DatasetStatus.PENDING, DatasetStatus.VALIDATING].includes(dataset.status)) await this.validateDatasetAsync(dataset.id);
     }
+  }
+
+  private async hasLocalFile(dataset: Dataset) {
+    const path = join(datasetUploadDirectory(), basename(dataset.filepath));
+    try {
+      const file = await stat(path);
+      return file.isFile() && file.size > 0 && file.size === dataset.fileSize;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
+      throw error;
+    }
+  }
+
+  async ensureTrainingFile(dataset: Dataset): Promise<string> {
+    const filename = basename(dataset.filepath);
+    if (await this.hasLocalFile(dataset)) return filename;
+
+    if (this.configService.get('ARTIFACT_STORAGE') === 'database') {
+      const stored = await this.datasetRepository.createQueryBuilder('dataset')
+        .addSelect('dataset.csvBytes').where('dataset.id = :id', { id: dataset.id }).getOne();
+      const bytes = stored?.csvBytes;
+      if (bytes?.length && bytes.length === dataset.fileSize) {
+        await writeAtomically(join(datasetUploadDirectory(), filename), bytes);
+        return filename;
+      }
+    }
+
+    throw new BadRequestException(`The file for “${dataset.name}” is missing. Upload the original CSV in Datasets and select the new entry.`);
+  }
+
+  private async availableDatasetIds(datasets: Dataset[]) {
+    const localFiles = await Promise.all(datasets.map(dataset => this.hasLocalFile(dataset)));
+    const available = new Set(datasets.filter((_, index) => localFiles[index]).map(dataset => dataset.id));
+    const missing = datasets.filter(dataset => !available.has(dataset.id)).map(dataset => dataset.id);
+    if (missing.length && this.configService.get('ARTIFACT_STORAGE') === 'database') {
+      const persisted = await this.datasetRepository.createQueryBuilder('dataset')
+        .select('dataset.id', 'id').where('dataset.id IN (:...missing)', { missing })
+        .andWhere('dataset.fileSize > 0 AND octet_length(dataset.csvBytes) = dataset.fileSize')
+        .getRawMany<{ id: string }>();
+      persisted.forEach(({ id }) => available.add(id));
+    }
+    return available;
   }
 
   async create(
@@ -106,7 +148,7 @@ export class DatasetsService implements OnModuleInit {
     });
 
     const { filepath, csvBytes: storedBytes, ...publicDataset } = saved;
-    return publicDataset;
+    return { ...publicDataset, fileAvailable: true };
   }
 
   private async validateDatasetAsync(datasetId: string) {
@@ -115,12 +157,12 @@ export class DatasetsService implements OnModuleInit {
     });
     if (!dataset) return;
 
-    dataset.status = DatasetStatus.VALIDATING;
-    await this.datasetRepository.save(dataset);
+    await this.datasetRepository.update(datasetId, { status: DatasetStatus.VALIDATING });
 
     try {
+      const filename = await this.ensureTrainingFile(dataset);
       const response = await fetch(
-        `${this.mlServiceUrl}/api/v1/ml/datasets/validate-local?filename=${encodeURIComponent(basename(dataset.filepath))}`,
+        `${this.mlServiceUrl}/api/v1/ml/datasets/validate-local?filename=${encodeURIComponent(filename)}`,
         { ...mlRequestOptions(this.configService, 60000), method: 'POST' },
       );
 
@@ -130,30 +172,31 @@ export class DatasetsService implements OnModuleInit {
 
       const result = await response.json();
 
-      dataset.status = result.is_valid
-        ? DatasetStatus.VALID
-        : DatasetStatus.INVALID;
-      dataset.validationResult = result;
-      dataset.numRows = result.stats?.num_rows || null;
-      dataset.numColumns = result.stats?.num_columns || null;
-      dataset.classDistribution = result.stats?.class_distribution || null;
-      dataset.classBalance = result.stats?.class_balance || null;
-
-      await this.datasetRepository.save(dataset);
+      const status = result.is_valid ? DatasetStatus.VALID : DatasetStatus.INVALID;
+      await this.datasetRepository.update(datasetId, {
+        status,
+        validationResult: result,
+        numRows: result.stats?.num_rows ?? null,
+        numColumns: result.stats?.num_columns ?? null,
+        classDistribution: result.stats?.class_distribution ?? null,
+        classBalance: result.stats?.class_balance ?? null,
+      });
 
       await this.auditService.log({
         action: AuditAction.DATASET_VALIDATED,
         resourceType: 'dataset',
         resourceId: datasetId,
-        metadata: { status: dataset.status },
+        metadata: { status },
       });
     } catch (error) {
-      dataset.status = DatasetStatus.INVALID;
-      dataset.validationResult = {
+      const validationResult: Dataset['validationResult'] = {
         is_valid: false,
         errors: [`Validation failed: ${(error as Error).message}`],
       };
-      await this.datasetRepository.save(dataset);
+      await this.datasetRepository.update(datasetId, {
+        status: DatasetStatus.INVALID,
+        validationResult,
+      });
     }
   }
 
@@ -175,7 +218,8 @@ export class DatasetsService implements OnModuleInit {
       take: limit,
     });
 
-    return { items: items.map(({ filepath, ...dataset }) => dataset), total, page, limit, totalPages: Math.ceil(total / limit) };
+    const available = await this.availableDatasetIds(items);
+    return { items: items.map(({ filepath, ...dataset }) => ({ ...dataset, fileAvailable: available.has(dataset.id) })), total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
   async findOne(id: string, actor?: ResearchActor) {
@@ -188,8 +232,9 @@ export class DatasetsService implements OnModuleInit {
     }
 
     if (actor) assertHospitalAccess(dataset, actor);
+    const available = await this.availableDatasetIds([dataset]);
     const { filepath, ...publicDataset } = dataset;
-    return publicDataset;
+    return { ...publicDataset, fileAvailable: available.has(id) };
   }
 
   async getValidation(id: string, actor?: ResearchActor) {

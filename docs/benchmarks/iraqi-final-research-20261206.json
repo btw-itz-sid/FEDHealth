@@ -1,0 +1,1062 @@
+{
+  "date": "2026-12-06",
+  "complete": true,
+  "no_new_optimization": true,
+  "primary_results": {
+    "selected_http": {
+      "method": "selected_http",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.983678955453149,
+        "average_precision": 0.9970956297551272,
+        "log_loss": 0.1474367197742863,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9669669669669669,
+        "minority_f1": 0.8307692307692308,
+        "macro_f1": 0.8988680988680988,
+        "pr_auc_trapezoid": 0.9970856051684946
+      },
+      "training_seconds": null,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    "iid_fedavg": {
+      "method": "iid_fedavg",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.983678955453149,
+        "average_precision": 0.9970956297551272,
+        "log_loss": 0.1474367197742863,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9669669669669669,
+        "minority_f1": 0.8307692307692308,
+        "macro_f1": 0.8988680988680988,
+        "pr_auc_trapezoid": 0.9970856051684946
+      },
+      "training_seconds": null,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    "centralized": {
+      "method": "centralized",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9346733668341709,
+        "precision": 0.9813664596273292,
+        "recall": 0.9404761904761905,
+        "f1": 0.9604863221884499,
+        "specificity": 0.9032258064516129,
+        "balanced_accuracy": 0.9218509984639016,
+        "roc_auc": 0.9834869431643626,
+        "average_precision": 0.9970583521512291,
+        "log_loss": 0.1925197550621612,
+        "confusion_matrix": [
+          [
+            28,
+            3
+          ],
+          [
+            10,
+            158
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7368421052631579,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.8115942028985508,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9813664596273292,
+            "recall": 0.9404761904761905,
+            "f1-score": 0.9604863221884499,
+            "support": 168.0
+          },
+          "accuracy": 0.9346733668341709,
+          "macro avg": {
+            "precision": 0.8591042824452435,
+            "recall": 0.9218509984639016,
+            "f1-score": 0.8860402625435003,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9432747260329105,
+            "recall": 0.9346733668341709,
+            "f1-score": 0.9372920724498224,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9604863221884499,
+        "minority_f1": 0.8115942028985508,
+        "macro_f1": 0.8860402625435003,
+        "pr_auc_trapezoid": 0.9970469203344879
+      },
+      "training_seconds": 0.317512799999804,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    "local_only": {
+      "method": "local_only",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9296482412060302,
+        "precision": 0.98125,
+        "recall": 0.9345238095238095,
+        "f1": 0.9573170731707317,
+        "specificity": 0.9032258064516129,
+        "balanced_accuracy": 0.9188748079877112,
+        "roc_auc": 0.9715821812596007,
+        "average_precision": 0.9949687550249502,
+        "log_loss": 0.3706248835574,
+        "confusion_matrix": [
+          [
+            28,
+            3
+          ],
+          [
+            11,
+            157
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.717948717948718,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.8,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.98125,
+            "recall": 0.9345238095238095,
+            "f1-score": 0.9573170731707317,
+            "support": 168.0
+          },
+          "accuracy": 0.9296482412060302,
+          "macro avg": {
+            "precision": 0.8495993589743589,
+            "recall": 0.9188748079877112,
+            "f1-score": 0.8786585365853659,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9402332173688956,
+            "recall": 0.9296482412060302,
+            "f1-score": 0.9328103934305675,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9573170731707317,
+        "minority_f1": 0.8,
+        "macro_f1": 0.8786585365853659,
+        "pr_auc_trapezoid": 0.9949481224446414
+      },
+      "training_seconds": 0.40234890000010637,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    "non_iid_fedavg": {
+      "method": "non_iid_fedavg",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.949748743718593,
+        "precision": 0.9593023255813954,
+        "recall": 0.9821428571428571,
+        "f1": 0.9705882352941176,
+        "specificity": 0.7741935483870968,
+        "balanced_accuracy": 0.8781682027649769,
+        "roc_auc": 0.9800307219662059,
+        "average_precision": 0.9962775542552558,
+        "log_loss": 0.17109677610783428,
+        "confusion_matrix": [
+          [
+            24,
+            7
+          ],
+          [
+            3,
+            165
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8888888888888888,
+            "recall": 0.7741935483870968,
+            "f1-score": 0.8275862068965517,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9593023255813954,
+            "recall": 0.9821428571428571,
+            "f1-score": 0.9705882352941176,
+            "support": 168.0
+          },
+          "accuracy": 0.949748743718593,
+          "macro avg": {
+            "precision": 0.9240956072351421,
+            "recall": 0.8781682027649769,
+            "f1-score": 0.8990872210953347,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9483333982574371,
+            "recall": 0.949748743718593,
+            "f1-score": 0.9483115374030396,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9705882352941176,
+        "minority_f1": 0.8275862068965517,
+        "macro_f1": 0.8990872210953347,
+        "pr_auc_trapezoid": 0.9962624803309518
+      },
+      "training_seconds": 0.35580860000027315,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    }
+  },
+  "three_seed_stability": {
+    "centralized": {
+      "accuracy": {
+        "mean": 0.9480737018425461,
+        "sd": 0.012646288836299409
+      },
+      "recall": {
+        "mean": 0.9603174603174603,
+        "sd": 0.018184824186332695
+      },
+      "positive_f1": {
+        "mean": 0.9689347126099044,
+        "sd": 0.00781440273208909
+      },
+      "minority_f1": {
+        "mean": 0.8412384716732544,
+        "sd": 0.03428725607291988
+      },
+      "balanced_accuracy": {
+        "mean": 0.9210189452124936,
+        "sd": 0.02929073883927672
+      }
+    },
+    "local_only": {
+      "accuracy": {
+        "mean": 0.9363484087102177,
+        "sd": 0.005802515268237406
+      },
+      "recall": {
+        "mean": 0.9404761904761904,
+        "sd": 0.005952380952380931
+      },
+      "positive_f1": {
+        "mean": 0.9614560236511456,
+        "sd": 0.003586150345589996
+      },
+      "minority_f1": {
+        "mean": 0.8173669467787116,
+        "sd": 0.015250036514079763
+      },
+      "balanced_accuracy": {
+        "mean": 0.9272273425499232,
+        "sd": 0.009776141209314743
+      }
+    },
+    "iid_fedavg": {
+      "accuracy": {
+        "mean": 0.9447236180904522,
+        "sd": 0.0
+      },
+      "recall": {
+        "mean": 0.9583333333333334,
+        "sd": 0.0
+      },
+      "positive_f1": {
+        "mean": 0.9669669669669668,
+        "sd": 1.3597399555105182e-16
+      },
+      "minority_f1": {
+        "mean": 0.8307692307692308,
+        "sd": 0.0
+      },
+      "balanced_accuracy": {
+        "mean": 0.9146505376344086,
+        "sd": 0.0
+      }
+    },
+    "non_iid_fedavg": {
+      "accuracy": {
+        "mean": 0.9447236180904524,
+        "sd": 0.005025125628140725
+      },
+      "recall": {
+        "mean": 0.9761904761904762,
+        "sd": 0.005952380952380931
+      },
+      "positive_f1": {
+        "mean": 0.9675456330443716,
+        "sd": 0.0030456013539392774
+      },
+      "minority_f1": {
+        "mean": 0.8137151763101501,
+        "sd": 0.013793763831942614
+      },
+      "balanced_accuracy": {
+        "mean": 0.8751920122887865,
+        "sd": 0.0029761904761904656
+      }
+    }
+  },
+  "grouped_95ci": {
+    "centralized": {
+      "accuracy": {
+        "lower": 0.8863438489371325,
+        "upper": 0.9725503626107977
+      },
+      "precision": {
+        "lower": 0.9485102063213344,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.8888706140350877,
+        "upper": 0.9781420765027322
+      },
+      "specificity": {
+        "lower": 0.7332926829268293,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9298205375824883,
+        "upper": 0.9836118626982864
+      },
+      "minority_f1": {
+        "lower": 0.654527972027972,
+        "upper": 0.9230769230769231
+      },
+      "macro_f1": {
+        "lower": 0.7944247614903224,
+        "upper": 0.9524769931534945
+      },
+      "balanced_accuracy": {
+        "lower": 0.8363058816183816,
+        "upper": 0.9794599730778366
+      },
+      "roc_auc": {
+        "lower": 0.9607284721237056,
+        "upper": 0.9957329294020788
+      },
+      "average_precision": {
+        "lower": 0.9931689696885246,
+        "upper": 0.9992176443717907
+      }
+    },
+    "local_only": {
+      "accuracy": {
+        "lower": 0.8858695652173914,
+        "upper": 0.9666784037558686
+      },
+      "precision": {
+        "lower": 0.9565217391304348,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.8882343807088052,
+        "upper": 0.9735185906592217
+      },
+      "specificity": {
+        "lower": 0.7619047619047619,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9303658671996446,
+        "upper": 0.9805257242757243
+      },
+      "minority_f1": {
+        "lower": 0.6538461538461539,
+        "upper": 0.9019924098671727
+      },
+      "macro_f1": {
+        "lower": 0.7971484385473363,
+        "upper": 0.9386545794787459
+      },
+      "balanced_accuracy": {
+        "lower": 0.8487763958138513,
+        "upper": 0.9696010690923481
+      },
+      "roc_auc": {
+        "lower": 0.9489531785816346,
+        "upper": 0.9908011398515542
+      },
+      "average_precision": {
+        "lower": 0.9901809965531979,
+        "upper": 0.9987100948076073
+      }
+    },
+    "iid_fedavg": {
+      "accuracy": {
+        "lower": 0.9033813349007315,
+        "upper": 0.9783870040253019
+      },
+      "precision": {
+        "lower": 0.941557492215387,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.9189051296194154,
+        "upper": 0.9885057471264368
+      },
+      "specificity": {
+        "lower": 0.6874177631578947,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9414959855808619,
+        "upper": 0.9871473535033947
+      },
+      "minority_f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.9350754084625053
+      },
+      "macro_f1": {
+        "lower": 0.8069232481727486,
+        "upper": 0.9601537121758114
+      },
+      "balanced_accuracy": {
+        "lower": 0.8193938945411299,
+        "upper": 0.9826614510663744
+      },
+      "roc_auc": {
+        "lower": 0.9645390996819124,
+        "upper": 0.9962437597738482
+      },
+      "average_precision": {
+        "lower": 0.9933046476766315,
+        "upper": 0.9993226647819203
+      }
+    },
+    "non_iid_fedavg": {
+      "accuracy": {
+        "lower": 0.9116272645509444,
+        "upper": 0.9800049504950494
+      },
+      "precision": {
+        "lower": 0.9177180414522187,
+        "upper": 0.9887021519710532
+      },
+      "recall": {
+        "lower": 0.9589705882352941,
+        "upper": 1.0
+      },
+      "specificity": {
+        "lower": 0.5515673981191223,
+        "upper": 0.9333870967741935
+      },
+      "positive_f1": {
+        "lower": 0.9479616671737146,
+        "upper": 0.9883040935672515
+      },
+      "minority_f1": {
+        "lower": 0.65,
+        "upper": 0.9354838709677419
+      },
+      "macro_f1": {
+        "lower": 0.8055338382188836,
+        "upper": 0.9619012922090171
+      },
+      "balanced_accuracy": {
+        "lower": 0.7655945966748768,
+        "upper": 0.9590218167377008
+      },
+      "roc_auc": {
+        "lower": 0.9558484022764691,
+        "upper": 0.9963663779913898
+      },
+      "average_precision": {
+        "lower": 0.9914739906578663,
+        "upper": 0.9993441416208662
+      }
+    },
+    "selected_http": {
+      "accuracy": {
+        "lower": 0.9033813349007315,
+        "upper": 0.9783870040253019
+      },
+      "precision": {
+        "lower": 0.941557492215387,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.9189051296194154,
+        "upper": 0.9885057471264368
+      },
+      "specificity": {
+        "lower": 0.6874177631578947,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9414959855808619,
+        "upper": 0.9871473535033947
+      },
+      "minority_f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.9350754084625053
+      },
+      "macro_f1": {
+        "lower": 0.8069232481727486,
+        "upper": 0.9601537121758114
+      },
+      "balanced_accuracy": {
+        "lower": 0.8193938945411299,
+        "upper": 0.9826614510663744
+      },
+      "roc_auc": {
+        "lower": 0.9645390996819124,
+        "upper": 0.9962437597738482
+      },
+      "average_precision": {
+        "lower": 0.9933046476766315,
+        "upper": 0.9993226647819203
+      }
+    }
+  },
+  "paired_differences_95ci": {
+    "centralized": {
+      "accuracy": {
+        "lower": -0.011051258440761283,
+        "upper": 0.038256620428751616
+      },
+      "precision": {
+        "lower": -0.019327658119348137,
+        "upper": 0.0010152617713518272
+      },
+      "recall": {
+        "lower": 0.0,
+        "upper": 0.051035220539828875
+      },
+      "specificity": {
+        "lower": -0.12121212121212122,
+        "upper": 0.0
+      },
+      "positive_f1": {
+        "lower": -0.006166625865517882,
+        "upper": 0.024671523090056713
+      },
+      "minority_f1": {
+        "lower": -0.04211609641599702,
+        "upper": 0.09261470638589288
+      },
+      "macro_f1": {
+        "lower": -0.024203097360409192,
+        "upper": 0.05869703079604934
+      },
+      "balanced_accuracy": {
+        "lower": -0.05271796218487387,
+        "upper": 0.019367656483657267
+      },
+      "roc_auc": {
+        "lower": -0.009986383442265845,
+        "upper": 0.012904956291330682
+      },
+      "average_precision": {
+        "lower": -0.0017148443516734086,
+        "upper": 0.002147103566286783
+      }
+    },
+    "local_only": {
+      "accuracy": {
+        "lower": -0.02043559359227564,
+        "upper": 0.048415043117214986
+      },
+      "precision": {
+        "lower": -0.03666886414497883,
+        "upper": 0.01907450444292548
+      },
+      "recall": {
+        "lower": 0.0,
+        "upper": 0.05590759997208457
+      },
+      "specificity": {
+        "lower": -0.19999999999999996,
+        "upper": 0.10349364791288561
+      },
+      "positive_f1": {
+        "lower": -0.011043047368795158,
+        "upper": 0.03041454042698362
+      },
+      "minority_f1": {
+        "lower": -0.08678496307760693,
+        "upper": 0.12600137365611447
+      },
+      "macro_f1": {
+        "lower": -0.04891432565782483,
+        "upper": 0.07818159372815385
+      },
+      "balanced_accuracy": {
+        "lower": -0.08672579983593108,
+        "upper": 0.06308536121487579
+      },
+      "roc_auc": {
+        "lower": -0.003029973601441771,
+        "upper": 0.028799925317257967
+      },
+      "average_precision": {
+        "lower": -0.00042655037489491,
+        "upper": 0.005499453361536901
+      }
+    },
+    "non_iid_fedavg": {
+      "accuracy": {
+        "lower": -0.035532994923857864,
+        "upper": 0.022727272727272707
+      },
+      "precision": {
+        "lower": -0.0002622085147042402,
+        "upper": 0.03833020351769465
+      },
+      "recall": {
+        "lower": -0.056974756292739674,
+        "upper": 0.0
+      },
+      "specificity": {
+        "lower": 0.0,
+        "upper": 0.2353641456582632
+      },
+      "positive_f1": {
+        "lower": -0.021676460025035572,
+        "upper": 0.01280272581328959
+      },
+      "minority_f1": {
+        "lower": -0.08990687403993855,
+        "upper": 0.10378999825144254
+      },
+      "macro_f1": {
+        "lower": -0.055054661694006225,
+        "upper": 0.056848358777480845
+      },
+      "balanced_accuracy": {
+        "lower": -0.010690811779521572,
+        "upper": 0.10428527316814427
+      },
+      "roc_auc": {
+        "lower": -0.0045396524672732695,
+        "upper": 0.015882632193981932
+      },
+      "average_precision": {
+        "lower": -0.000783582081393322,
+        "upper": 0.0033411575579360554
+      }
+    }
+  },
+  "architecture_frozen": "iraqi-research-mlp-fedavg-v2;61→64→32→1;6081 parameters;13 rounds",
+  "source_unchanged": true,
+  "historical_inclusive_excluded_results_unchanged": true,
+  "http_checkpoint_unchanged": true,
+  "existing_dp_configured_evidence_untouched": true,
+  "shap_summary": {
+    "complete": true,
+    "model_id": "network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb",
+    "model_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+    "reference_sha256": "03f539eab2611a60782329e29e6f11168eef9187255be6b970b1503bbd1300f1",
+    "method": "Kernel SHAP, raw clinical coalitions with deterministic re-encoding; 512 samples, identity probability link, no L1 feature selection",
+    "global_scope": "All 199 frozen held-out records; explanation evaluation only, not model selection",
+    "global_importance": [
+      {
+        "feature": "HbA1c",
+        "mean_absolute_shap": 0.13931070623077654
+      },
+      {
+        "feature": "BMI",
+        "mean_absolute_shap": 0.13008783147749986
+      },
+      {
+        "feature": "Chol",
+        "mean_absolute_shap": 0.04163443477759241
+      },
+      {
+        "feature": "AGE",
+        "mean_absolute_shap": 0.04090707443313626
+      },
+      {
+        "feature": "TG",
+        "mean_absolute_shap": 0.015804644270634154
+      },
+      {
+        "feature": "LDL",
+        "mean_absolute_shap": 0.012101544827722069
+      },
+      {
+        "feature": "Urea",
+        "mean_absolute_shap": 0.010845782921589558
+      },
+      {
+        "feature": "HDL",
+        "mean_absolute_shap": 0.008458470730360336
+      },
+      {
+        "feature": "Gender",
+        "mean_absolute_shap": 0.007849329899221403
+      },
+      {
+        "feature": "Cr",
+        "mean_absolute_shap": 0.005438399617799034
+      },
+      {
+        "feature": "VLDL",
+        "mean_absolute_shap": 0.004060350802978264
+      }
+    ],
+    "base_value": 0.7795705044089976,
+    "max_additivity_error": 2.5934115965853266e-16,
+    "background_train_only_verified": true,
+    "duration_seconds": 29.27981379999983,
+    "examples": {
+      "true_positive": {
+        "available": true,
+        "source_row": 160,
+        "known_label": 1,
+        "prediction": 1,
+        "probability": 0.9999999997152174,
+        "base_value": 0.7795705044089976,
+        "features": {
+          "Gender": "M",
+          "AGE": 45,
+          "Urea": 5.3,
+          "Cr": 77,
+          "HbA1c": 11.2,
+          "Chol": 3.9,
+          "TG": 1.5,
+          "HDL": 1.3,
+          "LDL": 2.0,
+          "VLDL": 10.4,
+          "BMI": 29.5
+        },
+        "shap_values": {
+          "Gender": -0.00039872638386952305,
+          "AGE": 0.000310387199367942,
+          "Urea": 0.004272154178666318,
+          "Cr": -0.002877871616853085,
+          "HbA1c": 0.15215131474452898,
+          "Chol": -0.03572429905620395,
+          "TG": -0.004487480014645121,
+          "HDL": 0.004789943889776666,
+          "LDL": -0.006674943949566979,
+          "VLDL": 0.029983618060614663,
+          "BMI": 0.07908539825440389
+        },
+        "additivity_error": 0.0
+      },
+      "false_negative": {
+        "available": true,
+        "source_row": 172,
+        "known_label": 1,
+        "prediction": 0,
+        "probability": 0.21810298915578377,
+        "base_value": 0.7795705044089976,
+        "features": {
+          "Gender": "F",
+          "AGE": 48,
+          "Urea": 4.0,
+          "Cr": 38,
+          "HbA1c": 6.5,
+          "Chol": 4.4,
+          "TG": 2.3,
+          "HDL": 1.3,
+          "LDL": 2.2,
+          "VLDL": 1.0,
+          "BMI": 23.0
+        },
+        "shap_values": {
+          "Gender": 0.04612991925810148,
+          "AGE": -0.07746626885750853,
+          "Urea": -0.016327895046776748,
+          "Cr": 0.030191912456787113,
+          "HbA1c": -0.2486890043251616,
+          "Chol": -0.07802536103746,
+          "TG": 0.02177751180184585,
+          "HDL": 0.021550669582078286,
+          "LDL": -0.02267978386576692,
+          "VLDL": -0.0030279911985117438,
+          "BMI": -0.23490122402084096
+        },
+        "additivity_error": 2.7755575615628914e-17
+      },
+      "false_positive": {
+        "available": true,
+        "source_row": 95,
+        "known_label": 0,
+        "prediction": 1,
+        "probability": 0.9928050296527011,
+        "base_value": 0.7795705044089976,
+        "features": {
+          "Gender": "M",
+          "AGE": 40,
+          "Urea": 22.0,
+          "Cr": 159,
+          "HbA1c": 5.4,
+          "Chol": 3.1,
+          "TG": 1.6,
+          "HDL": 1.1,
+          "LDL": 1.3,
+          "VLDL": 0.7,
+          "BMI": 24.0
+        },
+        "shap_values": {
+          "Gender": -0.0016782875710395777,
+          "AGE": -0.03260739503615939,
+          "Urea": 0.5492625305378861,
+          "Cr": -0.010248662873924357,
+          "HbA1c": -0.1305635756526409,
+          "Chol": -0.05549842393005212,
+          "TG": -0.010096944382102707,
+          "HDL": 0.0019599558543078126,
+          "LDL": -0.020703833939802987,
+          "VLDL": 0.0011626024778362545,
+          "BMI": -0.07775344024060454
+        },
+        "additivity_error": 0.0
+      }
+    },
+    "limitations": [
+      "Approximate coalition sampling; additive reconstruction does not prove attribution stability.",
+      "Correlated clinical variables and background distribution affect attribution.",
+      "No causal or clinical conclusions."
+    ]
+  },
+  "browser_verification": {
+    "status": "passed",
+    "source_run": "result.json",
+    "no_retraining": true,
+    "checks": {
+      "saved_assessment_shap_http": true,
+      "eleven_raw_clinical_groups": true,
+      "training_reference_size": 16,
+      "additivity_error": 7.28583859910259e-17,
+      "model_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+      "browser_export": true,
+      "browser_uncaught_errors": 0,
+      "candidate_returned_inactive": true,
+      "no_retraining": true
+    }
+  },
+  "verification": {
+    "python_regression_tests": 47,
+    "api_unit_tests": 20,
+    "api_build": "passed",
+    "frontend_build": "passed",
+    "browser_uncaught_errors": 0,
+    "explanation_download": "passed"
+  },
+  "outputs": {
+    "matched_study": "backend/ml-service/research/runs/iraqi-matched-v1-20261206",
+    "shap_study": "backend/ml-service/research/runs/iraqi-shap-v1-20261206",
+    "figures": "output/iraqi-publication-20261206-v2",
+    "figure_count": 14
+  },
+  "files_modified_or_added": [
+    {
+      "path": "backend/ml-service/research/run_iraqi_matched.py",
+      "sha256": "fb23fe83d13708ec2dfc03f72bd40769021e69774359439120df985e714a633c"
+    },
+    {
+      "path": "backend/ml-service/research/explain_iraqi_network.py",
+      "sha256": "b06a3f73f4c2c3edcbb75d4b7e4bd3cf0af4538476217836cb94512771dde07a"
+    },
+    {
+      "path": "backend/ml-service/research/plot_iraqi_publication.py",
+      "sha256": "03f8bd0e1502e77edbc81754d89dabe2361b947140e776d41e259f3e5a1de954"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_explainability.py",
+      "sha256": "aade25a48071b46458abbb43f98c96c98d60f79bb74a77e846f282c7f76bb6fd"
+    },
+    {
+      "path": "backend/ml-service/app/resources/explainability/iraqi-network-v2-reference.json",
+      "sha256": "03f539eab2611a60782329e29e6f11168eef9187255be6b970b1503bbd1300f1"
+    },
+    {
+      "path": "backend/ml-service/app/resources/explainability/iraqi-network-v2-summary.json",
+      "sha256": "5a9795b922b0937b8f0125de10db78bb2fc4bf3462b6deecb0c6281da37233eb"
+    },
+    {
+      "path": "backend/ml-service/app/routers/prediction.py",
+      "sha256": "19016c0e3a0b6cdd8cfe8fde4d9aeca230123bad11d1b642a6d0d7401eb0420a"
+    },
+    {
+      "path": "backend/ml-service/app/schemas/schemas.py",
+      "sha256": "71470e1132d31d1d45102ba7d19c348cac3657f72ad58c194958b0fb4db52aee"
+    },
+    {
+      "path": "backend/ml-service/requirements-explainability.txt",
+      "sha256": "9eda2b556a9bdb81314d26bae384ff6d1c5474c4df642f52bb2a2c71586abcd6"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_explainability.py",
+      "sha256": "69c0f7323e264bc6b5a73c600667b16e08942de02d1dcd510354c182c816445e"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/predictions.controller.ts",
+      "sha256": "2a2814fe7d89f71d5e58855cc8ddbed9d948012d69971ea3c627104397b25d97"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/predictions.service.ts",
+      "sha256": "9bff4365fecbd6c73fe84340d4babff6a3375afc31705529168af967630010ea"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/predictions.service.spec.ts",
+      "sha256": "c75116885f677ad9b87509c3d474991fdc699c068b95244d447f7af8a41212de"
+    },
+    {
+      "path": "backend/api/test/verify-iraqi-frontend.ts",
+      "sha256": "265cf36dc3bbd821fdad5a1efbdef274856352a38d65fe3a28a63d64258f32ad"
+    },
+    {
+      "path": "frontend/src/features/assess/AssessPage.tsx",
+      "sha256": "b3ad3be10df0c6db297e056554c9e6dbb49f21f1b1f3ce283eeb9dae861c585c"
+    },
+    {
+      "path": "frontend/src/features/assess/ExplainabilityPanel.tsx",
+      "sha256": "a9d637c61b328f81c2084d6352e5a3b39d949c52ef1216fcf306240b262f883e"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "sha256": "2d20658556af69716c48ca4a0e15d7cbc469caab36771fa086d949042247a38f"
+    }
+  ],
+  "library_versions": {
+    "shap": "0.50.0",
+    "matplotlib": "3.10.8",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "sources": [
+    {
+      "title": "A Unified Approach to Interpreting Model Predictions",
+      "url": "https://arxiv.org/abs/1705.07874"
+    },
+    {
+      "title": "SHAP KernelExplainer documentation",
+      "url": "https://shap.readthedocs.io/en/latest/generated/shap.KernelExplainer.html"
+    }
+  ],
+  "limitations": [
+    "Frozen previously-used single outer fold, not new five-fold or external validation.",
+    "Selected HTTP model is the IID FedAvg primary checkpoint, not a separate improved algorithm.",
+    "Paired accuracy CI versus centralized crosses zero; training-seed rankings vary, so unconditional superiority is unsupported.",
+    "Historical HTTP wall-clock training duration and measured wire traffic were not recorded. Communication table counts logical tensor payload only.",
+    "Kernel SHAP is approximate with16 reference rows and512 sampled coalitions; additivity does not prove attribution stability or causal medical effects.",
+    "No formal DP, secure aggregation, clinical validation, automatic Git push or deployment performed."
+  ]
+}

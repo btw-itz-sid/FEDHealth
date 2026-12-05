@@ -12,6 +12,7 @@ const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
 export interface AssessmentModel {
   modelId: string; modelVersion: string; trainingMethod: string; modelType?: string; isDefault: boolean;
   inputProfile: string; featureColumns: string[];
+  explainabilityAvailable?: boolean;
   decisionThreshold?: number | null; evaluationProtocol?: string | null; datasetFingerprint?: string | null;
   metrics: { accuracy: number | null; precision: number | null; recall: number | null; f1_score: number | null; roc_auc: number | null; testSamples: number | null };
 }
@@ -24,6 +25,7 @@ interface RequestOptions {
 }
 
 class ApiClient {
+  explainAssessment(id:string) { return this.request<AssessmentExplanation>(`/predictions/${id}/explanation`,{method:'POST'}); }
   getFederations() { return this.request<Federation[]>('/federations'); }
   getFederation(id: string) { return this.request<Federation>(`/federations/${id}`); }
   createFederation(body: { name: string; hospitalIds: string[]; numRounds: number; protocolId?: string }) {
@@ -118,8 +120,9 @@ class ApiClient {
   }
 
   // ---- Predictions ----
-  async createPrediction(data: any, clinical = false) {
-    return this.request<any>(clinical ? '/predictions/clinical' : '/predictions', { method: 'POST', body: data });
+  async createPrediction(data: any, profile: string = 'pima-v1') {
+    const route=profile==='clinical-demographic-v1'?'/predictions/clinical':profile==='iraqi-clinical-v1'?'/predictions/iraqi':'/predictions';
+    return this.request<any>(route, { method: 'POST', body: data });
   }
 
   async comparePredictions(features: Record<string,string|number>, modelIds: string[], inputProfile: string) {
@@ -250,6 +253,14 @@ class ApiClient {
   async reactivateUser(userId: string) {
     return this.request<any>(`/users/${userId}/reactivate`, { method: 'PATCH' });
   }
+}
+
+export interface AssessmentExplanation {
+  assessment_id:string; model_id:string; model_version:string; model_sha256:string; method:string;
+  probability:number; model_probability:number; prediction:number; base_value:number; additivity_error:number;
+  background_size:number; background_scope:string; notice:string;
+  contributions:{feature:string; value:string|number; shap_value:number; encoded_indices:number[]}[];
+  global_importance:{feature:string; mean_absolute_shap:number}[]|null;
 }
 
 export const api = new ApiClient();

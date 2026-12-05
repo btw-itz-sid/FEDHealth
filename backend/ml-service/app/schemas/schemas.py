@@ -120,6 +120,28 @@ class ClinicalPredictionRequest(BaseModel):
     model_id: str = Field(min_length=1, max_length=128)
 
 
+class IraqiPredictionRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    Gender: Literal['F','M']
+    AGE: float = Field(gt=0, le=120, allow_inf_nan=False)
+    Urea: float = Field(ge=0, le=1000, allow_inf_nan=False)
+    Cr: float = Field(ge=0, le=10000, allow_inf_nan=False)
+    HbA1c: float = Field(ge=0, le=100, allow_inf_nan=False)
+    Chol: float = Field(ge=0, le=100, allow_inf_nan=False)
+    TG: float = Field(ge=0, le=1000, allow_inf_nan=False)
+    HDL: float = Field(ge=0, le=100, allow_inf_nan=False)
+    LDL: float = Field(ge=0, le=1000, allow_inf_nan=False)
+    VLDL: float = Field(ge=0, le=1000, allow_inf_nan=False)
+    BMI: float = Field(ge=0, le=200, allow_inf_nan=False)
+    model_id: str = Field(min_length=1, max_length=128)
+
+
+class IraqiExplanationRequest(IraqiPredictionRequest):
+    expected_version: str = Field(min_length=1,max_length=128)
+    expected_probability: float = Field(ge=0,le=1,allow_inf_nan=False)
+    expected_prediction: Literal[0,1]
+
+
 class PredictionResponse(BaseModel):
     decision_threshold: Optional[float] = None
     prediction: int

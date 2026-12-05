@@ -8,10 +8,22 @@ from ..schemas.schemas import (
     PredictionRequest,
     PredictionResponse,
     ClinicalPredictionRequest,
+    IraqiPredictionRequest,
+    IraqiExplanationRequest,
 )
 from ..services.prediction_service import get_available_models, predict
 
 router = APIRouter()
+
+@router.post('/predict/iraqi/explain')
+def explain_iraqi_prediction(request:IraqiExplanationRequest):
+    from ..services.iraqi_explainability import explain
+    try:
+        features=request.model_dump(exclude={'model_id','expected_version','expected_probability','expected_prediction'})
+        return explain(features,request.model_id,request.expected_version,request.expected_probability,request.expected_prediction)
+    except FileNotFoundError as exc:raise HTTPException(503,'This model has no installed training-only explanation reference') from exc
+    except ImportError as exc:raise HTTPException(503,'The SHAP runtime is unavailable') from exc
+    except ValueError as exc:raise HTTPException(409,str(exc)) from exc
 
 
 @router.post('/predict/batch')
@@ -41,6 +53,19 @@ def make_clinical_prediction(request: ClinicalPredictionRequest):
         raise HTTPException(400, str(exc)) from exc
     except FileNotFoundError as exc:
         raise HTTPException(404, str(exc)) from exc
+
+
+@router.post('/predict/iraqi', response_model=PredictionResponse)
+def make_iraqi_prediction(request: IraqiPredictionRequest):
+    from ..services.prediction_service import load_model
+    from ..services.iraqi_profile import FEATURES
+    try:
+        _,metadata=load_model(request.model_id)
+        if metadata.get('feature_columns')!=FEATURES or metadata.get('input_profile')!='iraqi-clinical-v1':
+            raise ValueError('Selected model does not use the Iraqi clinical profile')
+        return PredictionResponse(**predict(request.model_dump(exclude={'model_id'}),request.model_id))
+    except ValueError as exc: raise HTTPException(400,str(exc)) from exc
+    except FileNotFoundError as exc: raise HTTPException(404,str(exc)) from exc
 
 
 @router.post(
