@@ -55,7 +55,7 @@ def main():
     complete=dict(created='2026-12-06',metrics_units='fractions [0,1]; durations seconds; payload bytes; null means not recorded',results=rows,
         matched_grouped_95ci=matched['grouped_bootstrap_95ci'],paired_grouped_difference_95ci=matched['paired_difference_vs_selected_http_95ci'],
         seed_sensitivity=matched['three_seed_stability'],hospital_results=matched['hospital_results'],train_distributions=matched['train_distributions'],
-        dp=dp,dataset=historical['dataset'],dataset_sha256=historical['source_sha256'],
+        dp=dp,dp_accountant_interpretation='Reference Opacus accounting for fixed sampling schedules; no verified end-to-end add/remove or replace-one bound for published counts/routing, historical models and SHAP releases. See DIFFERENTIAL_PRIVACY_RESULTS.md.',dataset=historical['dataset'],dataset_sha256=historical['source_sha256'],
         shap=dict(model_id=xai['model_id'],model_sha256=xai['model_sha256'],method=xai['method'],global_importance=xai['global_importance']),
         scopes={'fivefold':'1000 OOF predictions from fold-specific selected procedures','fold0_export':'801 development /199 test; not full-development final refit',
             'selected_http':'4 independent processes,13 rounds,6081 parameters; same checkpoint as primary IID comparison',
@@ -221,6 +221,8 @@ Public checks:{json.dumps(verification['public_health'])}. Models returned401 un
 
 Local final tests:{verification['tests']['python_passed']} targeted Python tests;{verification['tests']['api_passed']} API tests across{verification['tests']['api_suites']} suites;both builds passed. Initial full API test run hit sandbox rename errors in temporary directories; the same persistence tests passed using workspace-local TEMP/TMP. The new real upload check found a genuine hidden-column CSV byte-loss bug in the outdated local checkout;metadata-only partial updates fixed it and the real test passed afterward. The current upstream main already contained the same fix plus restoration improvements;those12 upstream files were incorporated and retested before this release.
 
+The final full API invocation passed97 tests and hit one5-second cold PGlite startup timeout. The affected six-test suite then passed with an explicit30-second allowance on only that database regression test. All98 unique tests were covered across those invocations. An additional broad core-Python suite did not complete within this bounded session and was interrupted;no passing result is claimed for it. The51 targeted research/serving tests passed separately. Full Linux CI remains a release gate.
+
 Actual retained PostgreSQL test cluster:6 migrations applied. Backup created with pg_dump custom format, restored using pg_restore into a NEW isolated database, and counts for users/datasets/models/federation sessions/predictions/migrations and stored CSV bytes/round JSON compared. Details in evidence/COMPLETION_CHECKS.json. This is a verified TEST backup, **not a verified current production backup**. The dump stays private and is excluded from this ZIP.
 
 Memory:observed Windows API+Python process-tree sum of individual peak working sets {peak:.1f}MiB (not simultaneous Linux cgroup peak, and not a load test). Render dashboard shows512MB RAM/0.1CPU. The measured research inference fits locally under that nominal limit, but Linux Docker build/runtime and concurrent workloads remain a release gate. Docker is unavailable locally. SHAP-only serving dependencies were added to Dockerfile.staging; Torch/Opacus/plotting are excluded from the serving requirements. SHAP is lazy-imported and serialized. Do not assume free-plan clinical/production readiness.
@@ -327,6 +329,7 @@ Not complete / exact blockers:
 
 - No current-production database backup verified;only the isolated database backup was restored. Current production active model IDs and applied migration inventory were not authenticated/queried.
 - Linux Docker image build and512MB load/cgroup memory acceptance not run (Docker unavailable). Local measured process peaks are supporting evidence,not a Linux capacity guarantee.
+- Additional broad core-Python suite was interrupted without a completed result. The51 targeted tests passed;complete Linux CI remains pending. All98 unique API cases passed across the full run and affected-suite rerun;the cold database test now has an explicit30-second allowance.
 - Local source commit/release status is in RELEASE_MANIFEST.json;no push,production migration,deploy or public model activation is authorized in this phase. Explicit owner approval is required after the backup/CI gates.
 - Public Iraqi/SHAP/CSV/four-client acceptance on the new release is pending because the live service remains67af649. Existing public health/ready/login passed.
 - DP is offline noise-utility research with conditional accounting;it is not an end-to-end,patient-level,secure-aggregation or cryptographically hardened public feature. All three DP models fail minority classification at the fixed threshold and remain inactive.
@@ -370,21 +373,21 @@ No raw datasets,patient reference rows,credentials,checkpoints,dependencies or d
     def arrow(a,x,y,xx,yy):a.add_patch(FancyArrowPatch((x,y),(xx,yy),arrowstyle='-|>',mutation_scale=12,color='#526c72',linewidth=1.2))
     fig,a=plt.subplots(figsize=(11.5,6.2));a.set(xlim=(0,1),ylim=(0,1));a.axis('off');a.set_title('FedHealth: implemented system and data boundaries',pad=20)
     box(a,.03,.69,.22,.16,'React web app\nJWT / role-scoped workspace');box(a,.39,.69,.22,.16,'NestJS coordinator\n/api/v1 + round persistence');box(a,.75,.69,.22,.16,'PostgreSQL\nusers / rounds / artifacts')
-    arrow(a,.25,.77,.39,.77);arrow(a,.61,.77,.75,.77)
+    arrow(a,.265,.77,.377,.77);arrow(a,.625,.77,.737,.77)
     box(a,.75,.35,.22,.17,'FastAPI ML service\nregistry-bound inference\nKernel SHAP');arrow(a,.61,.70,.84,.52)
     for i,label in enumerate('ABCD'):
         x=.03+i*.247;box(a,x,.04,.20,.15,f'Hospital {label} Python\nlocal CSV + backprop');arrow(a,x+.10,.19,x+.10,.29)
     a.plot([.13,.871],[.29,.29],color='#526c72');arrow(a,.5,.29,.5,.69)
     a.text(.5,.94,'61 ->64 ->32 ->1; 6,081 parameters; 13 rounds\nOnly deltas/counts leave independent training clients',ha='center',fontsize=10)
     a.text(.02,.55,'Browser simulation uploads\nreach server storage.\nBatch prediction uploads\nalso reach the service.',fontsize=9)
-    a.text(.32,.42,'DP experiment is OFFLINE.\nNo secure aggregation.\nNo clinical validation.',fontsize=9)
+    a.text(.05,.42,'DP experiment is OFFLINE.\nNo secure aggregation.\nNo clinical validation.',fontsize=9)
     finish(fig,'16-system-architecture','Actual implemented services. Browser upload simulations and batch inference receive raw inputs;independent training routes do not send raw CSV rows.')
-    fig,a=plt.subplots(figsize=(11,5.5));a.axis('off');a.set(xlim=(0,1),ylim=(0,1));a.set_title('Hospital federation workflow: one round repeated13 times',pad=14)
-    steps=['1. Validate local CSV\nand session credential','2. Receive identical\nglobal weights + protocol','3. Local forward/backward\n2 epochs, Adam0.003','4. Send6,081 deltas\n+ local sample count','5. Coordinator computes\nsample-weighted FedAvg','6. Persist round in DB\nand redistribute global']
+    fig,a=plt.subplots(figsize=(11,5.5));a.axis('off');a.set(xlim=(0,1),ylim=(0,1));a.set_title('Hospital federation workflow: validate once, then repeat steps 2-6',pad=14)
+    steps=['1. Validate local CSV\nand session credential','2. Receive identical\nglobal weights + protocol','3. Local forward/backward\n2 epochs, Adam 0.003','4. Send 6,081 deltas\n+ local sample count','5. Coordinator computes\nsample-weighted FedAvg','6. Persist round in DB\nand redistribute global']
     coords=[(.03,.64),(.365,.64),(.70,.64),(.70,.25),(.365,.25),(.03,.25)]
     for (x,y0),t in zip(coords,steps):box(a,x,y0,.26,.20,t)
-    for (x,y0),(xx,yy) in zip(coords[:-1],coords[1:]):arrow(a,x+.13,y0+.10,xx+.13,yy+.10)
-    a.text(.5,.06,'After round13: local held-out evaluation ->confusion counts ->inactive registry candidate\nDo not average patient rows or probabilities and call it FedAvg.',ha='center',fontsize=11)
+    for x,y0,xx,yy in [(.305,.74,.35,.74),(.64,.74,.685,.74),(.83,.625,.83,.465),(.685,.35,.64,.35),(.35,.35,.305,.35)]:arrow(a,x,y0,xx,yy)
+    a.text(.5,.06,'After round 13: local held-out evaluation -> confusion counts -> inactive registry candidate\nDo not average patient rows or probabilities and call it FedAvg.',ha='center',fontsize=11)
     finish(fig,'17-hospital-workflow','Versioned encoder/architecture and base-model hashes must match;sample counts determine parameter averaging weights. Final candidate is not automatically activated.')
     screenshots=[('06-resumed-federation.png','18-application-federation','Actual isolated local application:completed13-round federation and aggregation inspector'),('xai-assessment-20261206.png','19-application-shap','Actual isolated local application:owned assessment,KernelSHAP attribution and provenance/export'),('09-zip-predictions.png','20-application-zip','Actual isolated local application:ZIP batch inference and class-wise results')]
     for source,name,title in screenshots:
