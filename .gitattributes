@@ -1,0 +1,3 @@
+# Frozen evidence must retain its exact original bytes and manifest hashes.
+/docs/publication/final-20261206/** -text -whitespace
+/docs/benchmarks/iraqi-*-20261206.* -text

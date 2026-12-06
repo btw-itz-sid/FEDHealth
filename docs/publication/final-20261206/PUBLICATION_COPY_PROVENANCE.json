@@ -1,0 +1,33 @@
+{
+  "preserved_commit": "fc5a2e3e972007d864581dbb2b376f6568d3af15",
+  "original_manifest_sha256": "c6a6a9ec76bef6ec233b90ca36a8e0515b2cb72d97f51aa0baa6ee848115a601",
+  "benchmark_copies": [
+    {
+      "source": "iraqi-matched-v1-20261206/results.json",
+      "destination": "docs\\benchmarks\\iraqi-matched-v1-20261206.json",
+      "sha256": "7d417306ddec2f39580f7245bac9a5a7c1294594b2f71075f271d7cf70e9365d"
+    },
+    {
+      "source": "iraqi-matched-v1-20261206/metrics.csv",
+      "destination": "docs\\benchmarks\\iraqi-matched-v1-20261206.csv",
+      "sha256": "25a2c05c194cfff7257b66333428daa7f90344c4cad652cb37cac0b941b758c7"
+    },
+    {
+      "source": "iraqi-dp-v1-20261206/results.json",
+      "destination": "docs\\benchmarks\\iraqi-dp-v1-20261206.json",
+      "sha256": "06894d99cc4a03c727d0a6a8556056c9190e54b34814aadd30374e84bcea367d"
+    },
+    {
+      "source": "iraqi-dp-v1-20261206/convergence.json",
+      "destination": "docs\\benchmarks\\iraqi-dp-convergence-20261206.json",
+      "sha256": "4860f5076184da5d6f1b493cc9250f583b55f3b9b630f6c8be801ea19ef34c1c"
+    },
+    {
+      "source": "iraqi-shap-v1-20261206/shap-values.csv",
+      "destination": "docs\\benchmarks\\iraqi-shap-attributions-20261206.csv",
+      "sha256": "ff1ffcce2ff30869545d28117324d087a7436128a094bf9e7d2da6f4f8b6dfc3"
+    }
+  ],
+  "research_metrics_changed": false,
+  "models_retrained": false
+}

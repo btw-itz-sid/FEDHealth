@@ -1,0 +1,13 @@
+{
+  "branch": "codex/final-publication-release",
+  "base_remote_main": "67af64910f878a16a6b3772a3dc17e49ae0b8593",
+  "current_render_commit": "67af64910f878a16a6b3772a3dc17e49ae0b8593",
+  "pushed": false,
+  "deployed": false,
+  "production_backup_verified": false,
+  "production_active_models_verified": false,
+  "production_migration_inventory_verified": false,
+  "linux_container_verified": false,
+  "owner_approval_required": true,
+  "prepared_local_commit": "fc5a2e3e972007d864581dbb2b376f6568d3af15"
+}

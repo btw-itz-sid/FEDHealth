@@ -1,0 +1,212 @@
+[
+  {
+    "figure": "01-model-comparison",
+    "caption": "Frozen 199-record outer fold-0 comparison. Error bars resample whole test groups (1,000 paired draws); conditional on the primary fits. HTTP selected and IID FedAvg reuse the same checkpoint.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "333b77c87915364a9c165a847645e8620b5b718a567c664cb28ec000dee56ec7",
+      "png": "ded237ad5cc10e818158628c34220fd8084ba5868c4a46507383008dee92852d",
+      "svg": "ac476cf320faf72c78206dce5531857e6c015aa7bc4e582c6e52ef5dc3c23ca8"
+    }
+  },
+  {
+    "figure": "02-confusion-matrices",
+    "caption": "Confusion matrices use labels [N/P,Y], with N/P meaning not currently classified diabetic. Source records:31 N/P and168 Y; no rows removed.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "8d3f35d40a64599dd3a7dfe65156b81243c042f4f3d260d2c550eab908082b4e",
+      "png": "14ba89e14fafc3b101d43b26268da880fbe46078b54432ac2f200e3c261e1686",
+      "svg": "67b0c3e90a79810aa50515a70a50645effa06771b9f073fd2a45c6d321b09276"
+    }
+  },
+  {
+    "figure": "03-roc-curves",
+    "caption": "Primary-seed frozen held-out curves. IID and selected HTTP are one reused curve. PR-AUC is reported as both average precision (AP) and trapezoidal area in the machine-readable table; high positive prevalence must be considered.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "647069f5fc884615fead58a811d99e2a26b5edbbb800c5ee9c20e348f02240cb",
+      "png": "8aa108c63a3fd6f5651dc1c4e52f0aba8e3c00a473139064da5623fdfb16bb4a",
+      "svg": "830f50cb3deee1247bdc45670c9daac0fc0c8c37cc747bda39dbf2ea7420b4a8"
+    }
+  },
+  {
+    "figure": "04-precision-recall-curves",
+    "caption": "Primary-seed frozen held-out curves. IID and selected HTTP are one reused curve. PR-AUC is reported as both average precision (AP) and trapezoidal area in the machine-readable table; high positive prevalence must be considered.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "ff573b941d099c275ec98ecbf0a6efe5456d39e85cd140e3ebef4a1c1798925b",
+      "png": "89873ddb217d6e1f6e16676cfb9cd97949fe9607a7909ddfcd65d35ffb52cc04",
+      "svg": "2c1997a7a365eff17f168314a82b068504d276e9f7e91a19b8679f1cce8c8673"
+    }
+  },
+  {
+    "figure": "05-training-convergence",
+    "caption": "Exactly13 stages/rounds with two local epochs each. Global curves score only development records; local-only loss pools routed hospital training predictions. No test curves were used for selection.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "387602cd358437f41a2ea99a62020007e4e9c0f7acb4266b5135f7ed3d9c08f8",
+      "png": "9ee7d8df14a6c4b0ee7b65cb45c7f633156920e4f926f81d7bfebf51b64b4a9c",
+      "svg": "27c74c7c1afc558646479e2ec41f286a9ba3695876d30040af36f92e7aa24d52"
+    }
+  },
+  {
+    "figure": "06-hospital-wise-results",
+    "caption": "Same fixed held-out hospital assignment for every method; each hospital has approximately50 records and few negatives. Local-only uses its own hospital model; global methods use one shared model.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "020c512e3193c437999af5a7cd6b3abe012c1631c2454909404d275be2d77762",
+      "png": "47f5a69fab0073eb1ac774bfe6e2692324ba95b3d7c85aa347262004c6cdfe5e",
+      "svg": "d2c7f5acea4240c2e798265f8513a4709363dfa15d71e0a3b1b7619043d80f3e"
+    }
+  },
+  {
+    "figure": "07-iid-versus-non-iid",
+    "caption": "Whole patient/profile groups are retained within a hospital. Non-IID uses a predeclared label-skew Dirichlet(alpha0.3) assignment with minimum20 records/hospital; no performance-based partition selection.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "5d2be9d927ef2dabb27168f442ceb4bbf8e3f5f86c1ffd41559375482e2a5f31",
+      "png": "c9cf7747e5ea89fa36e520698ec8fdbd1fc8adbce08b9b91b5ef9e61d905be42",
+      "svg": "bdec5a5c027d5f5d3d8ee27f0145b9a5ab8e0646097caab4418ea4117b2779ff"
+    }
+  },
+  {
+    "figure": "08-shap-global-importance",
+    "caption": "Kernel SHAP on all199 held-out records;16 background rows sampled only from development groups. Derived hinge features are re-encoded jointly with their original clinical field. Ranking is not causal.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "b61d40f717d891be0d2171d0f92dfd8a94ecae5fba1182c6340a573e110f55e3",
+      "png": "afd479f0509c95bcd1f018414d969be1959ede1836ae6d67a5ef961a7a18c8f5",
+      "svg": "617b883110fdc2ebc767f4d646a6f873b802b5d12bb16e2e4783d27bd29fd174"
+    }
+  },
+  {
+    "figure": "09-shap-summary",
+    "caption": "Raw clinical grouped-coalition SHAP summary; F=0 and M=1.512 sampled coalitions, identity link, no L1 selection. Color is feature value; probability attributions are not medical effect estimates.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "58038eb4debdfeb61d631c019ba4d4d15c72ca5032a8fa7e0965869cfa2423a4",
+      "png": "2b1a468b22b7718031a8f4fe6c1172b7a200b5dda4b00c8f893277903574b0e0",
+      "svg": "b3b3d1ddca7a3333265e5dcb17464297707c7fa7c841fb4386f52ceb0be4839d"
+    }
+  },
+  {
+    "figure": "10-shap-true_positive",
+    "caption": "First original held-out row in this outcome category, chosen after the fixed model evaluation for error interpretation only. Base plus contributions reproduces the actual saved model probability; not a causal explanation.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "c379f9ccc1632005728f243e977721ce887942ca98234f8a0a092b1cd148838c",
+      "png": "b5bd3ae2d7bb93e423a174a25d6e5f08a1184933bf7ab032999b0fd885ad5a4e",
+      "svg": "a732a1eecac19c2687b2c56534db0fb81cfbda6d3cbf08516633e21e4e3267ef"
+    }
+  },
+  {
+    "figure": "10-shap-false_negative",
+    "caption": "First original held-out row in this outcome category, chosen after the fixed model evaluation for error interpretation only. Base plus contributions reproduces the actual saved model probability; not a causal explanation.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "f9fb0fa5b8a3f733f91b7a2b1c42113e49cede6e9008f612bff481c69081df56",
+      "png": "0174e96a0f44ade182e62d3d7fd19fed66ef38655f59e4cc6a949673313a78fd",
+      "svg": "443314023b6e650b053ef2f4663423bc645ce1094a0f750e7c39afcbd99aad47"
+    }
+  },
+  {
+    "figure": "10-shap-false_positive",
+    "caption": "First original held-out row in this outcome category, chosen after the fixed model evaluation for error interpretation only. Base plus contributions reproduces the actual saved model probability; not a causal explanation.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "8e8efded975746f7f4da62bd14f500f9539c4ff6a0b2a4386719881e08cca279",
+      "png": "df48e35b1f178ab37aca5fab16ce26c6f8f80456cade1aa7faf12f6069fdfeb8",
+      "svg": "d222e9eeee8a25957ac82d660f97af45fa9662dc197aa4855b7cb89afe78879a"
+    }
+  },
+  {
+    "figure": "11-communication-cost",
+    "caption": "Float64 tensor payload only:13\u00d74\u00d72\u00d76081\u00d78 bytes. Sample-count/evaluation payloads are tabulated separately. Actual JSON/HTTP/TLS traffic was not captured. Centralized raw-record ingestion is excluded, so zero is not zero total system communication.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "929299812a4802d976b0c2e4df39235928d120c7dd34fbc1715fc2ad6e89df65",
+      "png": "968108c2fd4350d09b0b8f8a9cb917831260b9cad4b624af47d0401b994208e3",
+      "svg": "ae0597faca347c364fe4643c7b4c21a632b438d6cc5e984a469f9e5e7136ff5f"
+    }
+  },
+  {
+    "figure": "12-seed-sensitivity",
+    "caption": "Seed checks are fixed repeated fits, not a search for the best test score. Primary result remains seed20261205; these three seeds are not3 independent held-out cohorts.",
+    "formats": [
+      "600-DPI JPG",
+      "300-DPI PNG",
+      "SVG",
+      "combined PDF"
+    ],
+    "sha256": {
+      "jpg": "8980f3bf472597da2e10477dbf357dea55db4d106b1ef5e3f32b0447c58e75f3",
+      "png": "8b66d2c4c7e1dc9e8d8e00f50ad133502308bada5ec70b6434eb3cce72c437f7",
+      "svg": "65252f0f43ef404f43891738087df02c19efba718553897de889d034d80806b7"
+    }
+  }
+]

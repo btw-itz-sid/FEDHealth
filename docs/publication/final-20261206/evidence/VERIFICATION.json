@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-06",
+  "bounded_session": true,
+  "production_modified": false,
+  "no_model_optimization": true,
+  "tests": {
+    "python_passed": 51,
+    "python_command": "targeted Iraqi/SHAP/DP/batch/prediction pytest suite",
+    "api_passed": 98,
+    "api_suites": 19,
+    "api_scope": "97/98 on final full run; slow PGlite test passed in affected six-test rerun with30s; timeout now explicitly set only for that database test",
+    "frontend_build": "passed",
+    "api_build": "passed",
+    "broad_core_python_suite": "Interrupted after no completion/output within the bounded session; no passing result claimed. Targeted51 tests passed."
+  },
+  "reused_four_process_integration": "tmp/iraqi-real-stack-EPO6ti/combined-final-result.json",
+  "new_completion": {
+    "status": "passed",
+    "source_run": "result.json",
+    "no_retraining": true,
+    "checks": {
+      "real_login": true,
+      "valid_invalid_csv_and_preserved_bytes": true,
+      "dataset_after_logout_login": true,
+      "personal_role_isolation_and_no_self_promotion": true,
+      "isolated_custom_backup_restore": {
+        "counts": {
+          "users": 6,
+          "datasets": 6,
+          "ml_models": 1,
+          "federation_sessions": 1,
+          "predictions": 9,
+          "migrations": 6
+        },
+        "dump_sha256": "19657dd4eeae65e4d932c9e15b839a7534466add73398adf02467b46dc5053e5",
+        "verified_csv_bytes": true,
+        "production_backup": false
+      }
+    }
+  },
+  "shap_browser": {
+    "status": "passed",
+    "source_run": "result.json",
+    "no_retraining": true,
+    "checks": {
+      "saved_assessment_shap_http": true,
+      "eleven_raw_clinical_groups": true,
+      "training_reference_size": 16,
+      "additivity_error": 7.28583859910259e-17,
+      "model_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+      "browser_export": true,
+      "browser_uncaught_errors": 0,
+      "candidate_returned_inactive": true,
+      "no_retraining": true
+    },
+    "windows_service_memory": [
+      {
+        "Id": 19824,
+        "ProcessName": "conhost",
+        "WorkingSet64": 7434240,
+        "PeakWorkingSet64": 7438336
+      },
+      {
+        "Id": 20024,
+        "ProcessName": "conhost",
+        "WorkingSet64": 7483392,
+        "PeakWorkingSet64": 7483392
+      },
+      {
+        "Id": 20392,
+        "ProcessName": "node",
+        "WorkingSet64": 103366656,
+        "PeakWorkingSet64": 157548544
+      },
+      {
+        "Id": 18844,
+        "ProcessName": "python",
+        "WorkingSet64": 229126144,
+        "PeakWorkingSet64": 231112704
+      },
+      {
+        "Id": 21304,
+        "ProcessName": "python",
+        "WorkingSet64": 4386816,
+        "PeakWorkingSet64": 4386816
+      }
+    ]
+  },
+  "public_health": {
+    "/api/v1/health": {
+      "status": 200,
+      "seconds": 47.493,
+      "response": {
+        "status": "healthy",
+        "service": "fedhealth-api",
+        "version": "0.1.0",
+        "timestamp": "2026-12-05T19:23:02.518Z"
+      }
+    },
+    "/api/v1/health/ready": {
+      "status": 200,
+      "seconds": 0.791,
+      "response": {
+        "status": "ready"
+      }
+    },
+    "/api/v1/models": {
+      "status": 401,
+      "seconds": 0.347
+    },
+    "/login": {
+      "status": 200,
+      "seconds": 0.264
+    }
+  },
+  "dp": {
+    "three_predetermined_noise_multipliers": [
+      0.8,
+      1.2,
+      2.0
+    ],
+    "results_path": "backend/ml-service/research/runs/iraqi-dp-v1-20261206/results.json",
+    "claim": "Reference RDP accounting and noise-utility only; no established end-to-end private pipeline"
+  },
+  "release": {
+    "branch": "codex/final-publication-release",
+    "base_remote_main": "67af64910f878a16a6b3772a3dc17e49ae0b8593",
+    "current_render_commit": "67af64910f878a16a6b3772a3dc17e49ae0b8593",
+    "pushed": false,
+    "deployed": false,
+    "production_backup_verified": false,
+    "production_active_models_verified": false,
+    "production_migration_inventory_verified": false,
+    "linux_container_verified": false,
+    "owner_approval_required": true,
+    "prepared_local_commit": "fc5a2e3e972007d864581dbb2b376f6568d3af15"
+  },
+  "fixes": [
+    "Local checkout brought forward with12 current upstream CSV restoration/persistence files",
+    "Partial validation updates preserve hidden CSV bytes; upstream fix incorporated",
+    "Private model metadata restores training-only SHAP reference without clinical reference rows in Git",
+    "SHAP serving dependencies added to staging Dockerfile; experimental Torch/Opacus kept offline",
+    "Cold Windows PGlite regression test has explicit30s allowance"
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "f8bc2395da2c8dac080b62b51a3c02385a3fab6d9e949bd7259dc458de01e17d"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "965d7ef5ea6d751a07a884669732ed82baac0106ce0cf0593af50e3c67dd8589"
+    },
+    {
+      "path": "Dockerfile.staging",
+      "sha256": "a83ec957570cce5aeb703e47057a04b65143634cce5077e89bce90b77a7a349a"
+    },
+    {
+      "path": "backend/api/src/config/persistent-files.spec.ts",
+      "sha256": "697c34fc0f733b92fbb87bbe37deba7d22e32d98f0889f6d68de970839913353"
+    },
+    {
+      "path": "backend/api/src/config/persistent-files.ts",
+      "sha256": "9a79ae19c942b79e9ee66e2255104ec67eb41b48820e5b13a227d35031df1371"
+    },
+    {
+      "path": "backend/api/src/config/research-access.spec.ts",
+      "sha256": "63049f4b0b9024d458f63fa11a48e5b7bcdc8892ba961541519dc5689c9dde7a"
+    },
+    {
+      "path": "backend/api/src/main.ts",
+      "sha256": "befcf64003ac11600a9bacc7d1dceadc6f0222d616ee03398c55dd2f0622aa1f"
+    },
+    {
+      "path": "backend/api/src/modules/datasets/datasets.controller.ts",
+      "sha256": "6fe84d505c152da11d345d498e0d49eccb2552f11417e8a14d44e6b121c0e270"
+    },
+    {
+      "path": "backend/api/src/modules/datasets/datasets.service.spec.ts",
+      "sha256": "ff47996be8bc431b8b9522fbb6c09b84721e47c705acd2b102c451a0cb084bdc"
+    },
+    {
+      "path": "backend/api/src/modules/datasets/datasets.service.ts",
+      "sha256": "addc1c05b8109093ec4c077ff010555fb276a158dfc4efab027895cabac09627"
+    },
+    {
+      "path": "backend/api/src/modules/experiments/experiments.module.ts",
+      "sha256": "fa9886376c295b5ab49522632afd2aa1502fc2bc282bf05bfbb9d29df952aecc"
+    },
+    {
+      "path": "backend/api/src/modules/experiments/experiments.service.spec.ts",
+      "sha256": "105f5f768ace68f26c2a6a68323cb2068a1421f6a5625bd4fde669812754b790"
+    },
+    {
+      "path": "backend/api/src/modules/experiments/experiments.service.ts",
+      "sha256": "87a51fb49d0c47d1133d2a4b922d25b87445e00bcf1c457143d0a953ad1c8f5a"
+    },
+    {
+      "path": "backend/api/src/modules/experiments/queue.spec.ts",
+      "sha256": "f49f8c77b4aa1c2fef02a94440e1806b1f45b2e3ed6f1b46ef119066259a0ecb"
+    },
+    {
+      "path": "backend/api/src/modules/federation/federation.dto.ts",
+      "sha256": "2af0cd70145801bef18e378eb4cf7ed856c7f94c23f3b031f2b962aebf96c9b2"
+    },
+    {
+      "path": "backend/api/src/modules/federation/federation.service.ts",
+      "sha256": "a94f18594fa159965315ea518287a9ee8916294ef26be8c13e35cf41ec4d1027"
+    },
+    {
+      "path": "backend/api/src/modules/federation/iraqi-protocol.spec.ts",
+      "sha256": "7729816a6fe51c6a7f962c37fbaf1a73fb41bcf6a8ab647556e336c20d00afe0"
+    },
+    {
+      "path": "backend/api/src/modules/federation/iraqi-protocol.ts",
+      "sha256": "432b75ae4c7ee058691ba2d1433ce02f813ce302c15c2cb4fcf6f34914459dd8"
+    },
+    {
+      "path": "backend/api/src/modules/federation/iraqi-research-protocol.ts",
+      "sha256": "302886e881b208c4eba6f27ccfbcf90f8c1aa9ac506e828ffa5777922c6d1ced"
+    },
+    {
+      "path": "backend/api/src/modules/federation/protocol.ts",
+      "sha256": "22bed123c0bfc9b389a2f2c8a989ef704484083858e5c62e51bbc12d383ca3eb"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/dto/compare-predictions.dto.ts",
+      "sha256": "4abf8dafc7f9da7eea8caea27888de53fa41bbb2b01c1a4627889772384512d9"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/dto/iraqi-prediction.dto.ts",
+      "sha256": "5677a598a3f2352e4fe7273d4d4f6f3130d84e8643b6ba19b53b7eec6912ad9d"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/predictions.controller.ts",
+      "sha256": "2a2814fe7d89f71d5e58855cc8ddbed9d948012d69971ea3c627104397b25d97"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/predictions.service.spec.ts",
+      "sha256": "c75116885f677ad9b87509c3d474991fdc699c068b95244d447f7af8a41212de"
+    },
+    {
+      "path": "backend/api/src/modules/predictions/predictions.service.ts",
+      "sha256": "9bff4365fecbd6c73fe84340d4babff6a3375afc31705529168af967630010ea"
+    },
+    {
+      "path": "backend/api/test/hospital-access.e2e-spec.ts",
+      "sha256": "17378d491c30909463eca8c62ed4da11c556231279c9378d7b056ad5a7c032fc"
+    },
+    {
+      "path": "backend/api/test/run-iraqi-stack.ts",
+      "sha256": "b507c25117dab42f145389b0ba9ab8df609905f38ed1962323f67e062368fc70"
+    },
+    {
+      "path": "backend/api/test/verify-iraqi-frontend.ts",
+      "sha256": "8427405595bf93900d963928914af6a26fea273edb99899cd5ae94aa769f7749"
+    },
+    {
+      "path": "backend/hospital-client/agent.py",
+      "sha256": "c9008737f5583819b8e1d9c31f5d5285631818a8a8121f18bf198ab18a5ca539"
+    },
+    {
+      "path": "backend/hospital-client/tests/iraqi_stack_data.py",
+      "sha256": "25bb8f90e33a72405fb7e7a7bc6b49a37cab855ba515757cdcf43ab6be3ceca5"
+    },
+    {
+      "path": "backend/hospital-client/tests/run_iraqi_four_client_integration.py",
+      "sha256": "1154c30279800947300399d346bd15ac069bb667f3313643aad1c5af66860b64"
+    },
+    {
+      "path": "backend/ml-service/app/resources/explainability/iraqi-network-v2-summary.json",
+      "sha256": "5a9795b922b0937b8f0125de10db78bb2fc4bf3462b6deecb0c6281da37233eb"
+    },
+    {
+      "path": "backend/ml-service/app/routers/federation.py",
+      "sha256": "18d96638df971a105aa60a1e7682eed2da8017ebb9f43f18b9edc270001f083d"
+    },
+    {
+      "path": "backend/ml-service/app/routers/prediction.py",
+      "sha256": "19016c0e3a0b6cdd8cfe8fde4d9aeca230123bad11d1b642a6d0d7401eb0420a"
+    },
+    {
+      "path": "backend/ml-service/app/schemas/schemas.py",
+      "sha256": "71470e1132d31d1d45102ba7d19c348cac3657f72ad58c194958b0fb4db52aee"
+    },
+    {
+      "path": "backend/ml-service/app/services/adaptive_federation.py",
+      "sha256": "df3d1170ae85d7a73098971289a9161556d947c5fdf9fa5cd086db8a2bce92eb"
+    },
+    {
+      "path": "backend/ml-service/app/services/batch_evaluation_service.py",
+      "sha256": "5f79098f4a775ea952868c40d9731d49b5aa12b9154760979cd0fac02acad823"
+    },
+    {
+      "path": "backend/ml-service/app/services/clinical_optimization.py",
+      "sha256": "ed305c6077b532b99191aace78d566856a0e259d6f108a069ef2a449c8d82016"
+    },
+    {
+      "path": "backend/ml-service/app/services/clinical_quality_research.py",
+      "sha256": "32a7d7e234d8f363384c009c4417fed98a82e71f6507edf51f13fa13cd9cd857"
+    },
+    {
+      "path": "backend/ml-service/app/services/clinical_residual_research.py",
+      "sha256": "c1b72eff2ad0bc7fb4702f658c6679752ad28da7b23b32ede4a0a724ac15af25"
+    },
+    {
+      "path": "backend/ml-service/app/services/clinical_sparse_research.py",
+      "sha256": "086be1f6ff6ea0dd4e0553fda85da8906898ffb7a84a42f822d00f7da936ccd7"
+    },
+    {
+      "path": "backend/ml-service/app/services/deep_fedavg_research.py",
+      "sha256": "7455a8687543e41b60532f270a20279df0d8008ac54477bbbc8c1ec993d74571"
+    },
+    {
+      "path": "backend/ml-service/app/services/early_stage_research.py",
+      "sha256": "095e01b3c0ce137a8611beba4d29c2d578d502f69819631b65d404be986ee981"
+    },
+    {
+      "path": "backend/ml-service/app/services/focal_deep_research.py",
+      "sha256": "a3dcd7deba0a009fef2e24d98baa450406b70ce0d773554bbc774ab90a02b623"
+    },
+    {
+      "path": "backend/ml-service/app/services/focal_federation_research.py",
+      "sha256": "384948cc03cfdfab34df47f91b62b3890a994c1f7d0e9388a2a785f34ee3f1ed"
+    },
+    {
+      "path": "backend/ml-service/app/services/hard_example_fedavg_research.py",
+      "sha256": "c380977ea0bb6799d32899c7ac05dd11c46bb4e4cd7baa2814135978a8bd8c9a"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_explainability.py",
+      "sha256": "92211af353fa455cc879ca5ac533d70aec0c309d44ad30748cf94239e03c031c"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_profile.py",
+      "sha256": "dc9f8db047978ffab4be197a645fb51634c0d570fb1fc1a3586e78ad3d6f47bc"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_research_profile.py",
+      "sha256": "c7dfcd5dbdabcfaaf3bed9ed002a8afbca05f7dad48b49542c1fd75c4484b573"
+    },
+    {
+      "path": "backend/ml-service/app/services/iraqi_research_protocol.json",
+      "sha256": "63c74554c0a6c6f0ba168941cf8868e351b7c0d265ec0a5a98b95083aa9b7bc1"
+    },
+    {
+      "path": "backend/ml-service/app/services/personalized_fedavg_research.py",
+      "sha256": "cc4d3da3b9e1cf377932fb41774ae5eabc179a1a93921a2c7cd80256e7739557"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_curvature_research.py",
+      "sha256": "a226474e3cf69b347b3b3070dfa58031125f664ef7102331eaab3cc35d291165"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_cv_research.py",
+      "sha256": "1bf4de9e2a36bf315578ceff79c2d68077b99bbc6bc8ee445ff4b4879e694015"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_development_research.py",
+      "sha256": "0fc209a2cb8ecc984c20693f7865005c2818d4a4f1cc8f32f7ed304d4b0e3f23"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_gru_research.py",
+      "sha256": "1cc46286f4c0ab5662038b6aa44c8d1a73a4a0e7889b0fcc4085b433bc0e884e"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_kernel_research.py",
+      "sha256": "9bcb056f0110fae00718e7910517d4fc44a64a1b696fa377edc1bb29edf6dc91"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_tabular_research.py",
+      "sha256": "a64563d5834b13c8f2957a26de87e881c0f7ca58e0f89359e44b9b307d185348"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_token_refinement.py",
+      "sha256": "0c8ce323fee89a433b5c39661d9183cc5c567faa174f4272b4ecc894875efa93"
+    },
+    {
+      "path": "backend/ml-service/app/services/pima_warmstart_research.py",
+      "sha256": "3033870fa477fa83100349b68ce5a530fbb67107b2f055d7e1a6e86bf8379001"
+    },
+    {
+      "path": "backend/ml-service/app/services/prediction_service.py",
+      "sha256": "6226131283193c12328e5832fc2a7ed5eacd5cdbfb689c6c668e674442b7a187"
+    },
+    {
+      "path": "backend/ml-service/app/services/ranking_fedavg_research.py",
+      "sha256": "512579b9ce178d10463a8dea721c0a1d75937bda0fd09debd39cb776f7bfd9a9"
+    },
+    {
+      "path": "backend/ml-service/app/services/research_interactions.py",
+      "sha256": "0cf4fd0ced5f8f276fb71d2f212e0879f9186b53be7053bf80530b52143d3c12"
+    },
+    {
+      "path": "backend/ml-service/app/services/research_kernel_features.py",
+      "sha256": "4abbfaae88365b771f8e06e4607a4b297f04acffa9e3f52a0551993d10a76e89"
+    },
+    {
+      "path": "backend/ml-service/app/services/research_profiles_v2.py",
+      "sha256": "59dcc4aca5a2e5e3b90c70392ad72ec7693022673d2341409248affaef205880"
+    },
+    {
+      "path": "backend/ml-service/app/services/soft_f1_deep_research.py",
+      "sha256": "1979230d3325cf2f1f1ccc6eb90d2aada7d00d57459cfd50e9919f6ba131378c"
+    },
+    {
+      "path": "backend/ml-service/app/services/weighted_deep_fedavg.py",
+      "sha256": "208842a48b3194f552439bd197af81fb9242c52a553071cbae2b7caeaf2e03cb"
+    },
+    {
+      "path": "backend/ml-service/requirements-dp.txt",
+      "sha256": "b7a21e7475a56a67dcb34108990c59f26915c35eb3f155bf065fa0138fd47bf7"
+    },
+    {
+      "path": "backend/ml-service/requirements-explainability.txt",
+      "sha256": "9eda2b556a9bdb81314d26bae384ff6d1c5474c4df642f52bb2a2c71586abcd6"
+    },
+    {
+      "path": "backend/ml-service/requirements-research-gru.txt",
+      "sha256": "36bdeb13e60ca44c2ae68d4eaf757f30e872c36290cbb724ee8f2be2ce60af0d"
+    },
+    {
+      "path": "backend/ml-service/requirements-research.txt",
+      "sha256": "a2d9fd8195c3a5566a45c00a1796a6612345284ee356f985fb2ac63f15e72c09"
+    },
+    {
+      "path": "backend/ml-service/requirements-serving-explainability.txt",
+      "sha256": "998d54af2971dba426e89f160601e954c9401eb5596833d3bb763efeb8b33cbb"
+    },
+    {
+      "path": "backend/ml-service/requirements.txt",
+      "sha256": "d6c7234af8f8708a4396e862df77b244639390b88c0e1bd5766f011232186092"
+    },
+    {
+      "path": "backend/ml-service/research/explain_iraqi_network.py",
+      "sha256": "b06a3f73f4c2c3edcbb75d4b7e4bd3cf0af4538476217836cb94512771dde07a"
+    },
+    {
+      "path": "backend/ml-service/research/export_iraqi_final.py",
+      "sha256": "c54415d4e8451e5cf0e37fcf1d8a6955581f68ce03bc10742260c58ac78a93aa"
+    },
+    {
+      "path": "backend/ml-service/research/iraqi_research.py",
+      "sha256": "df0c1219d5002eb371d5d3ec90298867dec7ab365b60bb15c9b745797b94a8cf"
+    },
+    {
+      "path": "backend/ml-service/research/one_shot_models.py",
+      "sha256": "88393aa5d44c66fe25ec9bce5104ba39caad5e34512b264b8825e13f09ecd740"
+    },
+    {
+      "path": "backend/ml-service/research/plot_iraqi_publication.py",
+      "sha256": "03f8bd0e1502e77edbc81754d89dabe2361b947140e776d41e259f3e5a1de954"
+    },
+    {
+      "path": "backend/ml-service/research/run_final_one_shot.py",
+      "sha256": "c5bd8d6521738f0dcbb5a113f1a70e305f0bb6749c2092e0c73cf6bb0a82e0b6"
+    },
+    {
+      "path": "backend/ml-service/research/run_iraqi_bounded.py",
+      "sha256": "aac88bb91da5c0f08a8f185236276c16c8f590350eb2882059ad6f9cdfbf1d9d"
+    },
+    {
+      "path": "backend/ml-service/research/run_iraqi_dp.py",
+      "sha256": "759a2e771218844b0a51ed7472d252d7b968cf5a2d1838602069d3a3d06fc3c3"
+    },
+    {
+      "path": "backend/ml-service/research/run_iraqi_matched.py",
+      "sha256": "fb23fe83d13708ec2dfc03f72bd40769021e69774359439120df985e714a633c"
+    },
+    {
+      "path": "backend/ml-service/research/verify_final_one_shot.py",
+      "sha256": "61dda04e76585e21c0c86742237fa5379363b5a3a19c5bdd74d83bfe0d2b5210"
+    },
+    {
+      "path": "backend/ml-service/research/verify_iraqi_bounded.py",
+      "sha256": "c061bc69a47a3ed32abc7fa0b0a7b358db46bbc9899d97bb12c7f4f4e2be5757"
+    },
+    {
+      "path": "backend/ml-service/tests/test_batch_evaluation.py",
+      "sha256": "4588634bb0c254661445834686f15403ef3e76c6b032088709055c8be18e9963"
+    },
+    {
+      "path": "backend/ml-service/tests/test_hospital_client_preflight.py",
+      "sha256": "9187d15cd145b8f261e18be70e721056e961f8c250774bd2828e73ac836a71d6"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_dp.py",
+      "sha256": "b26819e9f60e868e0a2a160c0c01149c51b291b97185310e06bef653211db2ca"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_explainability.py",
+      "sha256": "b4d7319c0d99e8065dd3deb356448ecc963b981e35e725a97b18152202b5e14e"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_network_mlp.py",
+      "sha256": "df7edbe1e61185ee55e3945539443697d1dafbc0910b3d9917ac3e5980e0c1a1"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_research_network.py",
+      "sha256": "a822b2775ee442dfe43dd68b798cdda70e9296db5de156de0316089238412fd9"
+    },
+    {
+      "path": "backend/ml-service/tests/test_iraqi_serving.py",
+      "sha256": "394da6037a70c133ad613fb532375690b5e4ead40b6483a5e28d1125beb53a81"
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "258de50aa0a6faca73188d095a07b7a6ba04c6f988c41a34cf55a5d7b9c37dc1"
+    },
+    {
+      "path": "docs/ALGORITHM_BENCHMARK.md",
+      "sha256": "2a635024f12cb9743a0f61e414cf3525ab630792f5ac15f07ae4f4127c8ee72b"
+    },
+    {
+      "path": "docs/DATASET_AUDIT.md",
+      "sha256": "1218cc25ee19d7c4cf3dac4a959c49a631cb576ceecde98ca525c38fb7b5904f"
+    },
+    {
+      "path": "docs/HOSPITAL_OPERATOR_QUICKSTART.md",
+      "sha256": "38607d191f53a201fad29b34ab08c09bb7f84edd8690489394ba4affe09fdc77"
+    },
+    {
+      "path": "docs/benchmarks/iraqi-bounded-v1.json",
+      "sha256": "a5be82800bdd90c040d3ff7a33f8bbcf2c9a458355c9ec26e7d2aebbd7dcb6b6"
+    },
+    {
+      "path": "docs/benchmarks/iraqi-bounded-v1.protocol.json",
+      "sha256": "d4413b40e7bc5d4a546934e752720ea07f1f2cc6046c1ac20b01b17615a004dd"
+    },
+    {
+      "path": "docs/benchmarks/iraqi-final-research-20261206.json",
+      "sha256": "10b141dff9561a5f7a8da8718a41dbc0e8791b4ced16cb7d150e36ee61c971ff"
+    },
+    {
+      "path": "docs/benchmarks/iraqi-network-v2-integration-20261205.json",
+      "sha256": "e329396078c0cfa0b10ab7f76bd39c09976edb71d8480c9cb694796669b03d63"
+    },
+    {
+      "path": "frontend/src/components/FederationRoundInspector.tsx",
+      "sha256": "10f89f6e532e9bcbf43837b933c43b43f72df646a8a5b97d17091bb8b053ed78"
+    },
+    {
+      "path": "frontend/src/features/assess/AssessPage.tsx",
+      "sha256": "b3ad3be10df0c6db297e056554c9e6dbb49f21f1b1f3ce283eeb9dae861c585c"
+    },
+    {
+      "path": "frontend/src/features/assess/ExplainabilityPanel.tsx",
+      "sha256": "a9d637c61b328f81c2084d6352e5a3b39d949c52ef1216fcf306240b262f883e"
+    },
+    {
+      "path": "frontend/src/features/batch/BatchTestPage.tsx",
+      "sha256": "480611269b2778a9dfa6a571fe72f5eee334c31d11c8bee14856090dd86b945e"
+    },
+    {
+      "path": "frontend/src/features/batch/types.ts",
+      "sha256": "87b0f9b32587de43d97678fb911d273d4826fddf390e8e2119df621f301279b3"
+    },
+    {
+      "path": "frontend/src/features/datasets/DatasetsPage.tsx",
+      "sha256": "5e85ea78191bd2a5e6326c71ca9a34818b41ea36415b22efdb79b78768f786c7"
+    },
+    {
+      "path": "frontend/src/features/experiments/ExperimentsPage.tsx",
+      "sha256": "4db0d8835c0f5dfd7998ab7507e98dffcc36a7615252a8d365cdb3d280ec6024"
+    },
+    {
+      "path": "frontend/src/features/federation/FederationPage.tsx",
+      "sha256": "67b1e8de1a26d5447601e489ccbd646e928a7a3d6d7116ebff7c7ab8b8967107"
+    },
+    {
+      "path": "frontend/src/features/federation/types.ts",
+      "sha256": "b5df73417caa047876742567480b1ed761ec0281f7b8f042d20547800d5777fe"
+    },
+    {
+      "path": "frontend/src/features/models/ModelsPage.tsx",
+      "sha256": "d146c79fbf103bfc06b4462d83abaf7daa2782019b06290ec5452e8d4fd6a905"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "sha256": "2d20658556af69716c48ca4a0e15d7cbc469caab36771fa086d949042247a38f"
+    },
+    {
+      "path": "frontend/src/lib/format.ts",
+      "sha256": "21ba2546684034cd409d46131da56379d2a356b383c856cb09dec5ce0811d08b"
+    },
+    {
+      "path": "scripts/build_final_publication_package.py",
+      "sha256": "a90e8652588556685be24b958e7437f87c5759a37705ed189e39f6e227b848dc"
+    },
+    {
+      "path": "scripts/build_hospital_client_kit.py",
+      "sha256": "9607e12d5e9cd57b21db24b17ff3edb9ce6d0809e200903eb40a62cfd689c0c9"
+    },
+    {
+      "path": "scripts/prepare_iraqi_release.py",
+      "sha256": "bd4c10c49534d5892a4a3f8feb64254c5eda1a28199d166ee2edaa27cae8524e"
+    },
+    {
+      "path": "scripts/setup-hospital-client.ps1",
+      "sha256": "1dd2fc08d60c0c92b9cafba57572761a3ef69649185a2c7ff68dbe94497c43a9"
+    }
+  ]
+}

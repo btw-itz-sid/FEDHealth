@@ -1,0 +1,4424 @@
+{
+  "complete": true,
+  "protocol_sha256": "18983298b8e00028be5d33122ebbf8a8db522ddd21218e736fdf2208af6430c0",
+  "results": [
+    {
+      "method": "selected_http",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.983678955453149,
+        "average_precision": 0.9970956297551272,
+        "log_loss": 0.1474367197742863,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9669669669669669,
+        "minority_f1": 0.8307692307692308,
+        "macro_f1": 0.8988680988680988,
+        "pr_auc_trapezoid": 0.9970856051684946
+      },
+      "training_seconds": null,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.983678955453149,
+        "average_precision": 0.9970956297551272,
+        "log_loss": 0.1474367197742863,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9669669669669669,
+        "minority_f1": 0.8307692307692308,
+        "macro_f1": 0.8988680988680988,
+        "pr_auc_trapezoid": 0.9970856051684946
+      },
+      "training_seconds": null,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9346733668341709,
+        "precision": 0.9813664596273292,
+        "recall": 0.9404761904761905,
+        "f1": 0.9604863221884499,
+        "specificity": 0.9032258064516129,
+        "balanced_accuracy": 0.9218509984639016,
+        "roc_auc": 0.9834869431643626,
+        "average_precision": 0.9970583521512291,
+        "log_loss": 0.1925197550621612,
+        "confusion_matrix": [
+          [
+            28,
+            3
+          ],
+          [
+            10,
+            158
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7368421052631579,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.8115942028985508,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9813664596273292,
+            "recall": 0.9404761904761905,
+            "f1-score": 0.9604863221884499,
+            "support": 168.0
+          },
+          "accuracy": 0.9346733668341709,
+          "macro avg": {
+            "precision": 0.8591042824452435,
+            "recall": 0.9218509984639016,
+            "f1-score": 0.8860402625435003,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9432747260329105,
+            "recall": 0.9346733668341709,
+            "f1-score": 0.9372920724498224,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9604863221884499,
+        "minority_f1": 0.8115942028985508,
+        "macro_f1": 0.8860402625435003,
+        "pr_auc_trapezoid": 0.9970469203344879
+      },
+      "training_seconds": 0.317512799999804,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.9296482412060302,
+        "precision": 0.98125,
+        "recall": 0.9345238095238095,
+        "f1": 0.9573170731707317,
+        "specificity": 0.9032258064516129,
+        "balanced_accuracy": 0.9188748079877112,
+        "roc_auc": 0.9715821812596007,
+        "average_precision": 0.9949687550249502,
+        "log_loss": 0.3706248835574,
+        "confusion_matrix": [
+          [
+            28,
+            3
+          ],
+          [
+            11,
+            157
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.717948717948718,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.8,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.98125,
+            "recall": 0.9345238095238095,
+            "f1-score": 0.9573170731707317,
+            "support": 168.0
+          },
+          "accuracy": 0.9296482412060302,
+          "macro avg": {
+            "precision": 0.8495993589743589,
+            "recall": 0.9188748079877112,
+            "f1-score": 0.8786585365853659,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9402332173688956,
+            "recall": 0.9296482412060302,
+            "f1-score": 0.9328103934305675,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9573170731707317,
+        "minority_f1": 0.8,
+        "macro_f1": 0.8786585365853659,
+        "pr_auc_trapezoid": 0.9949481224446414
+      },
+      "training_seconds": 0.40234890000010637,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261205,
+      "metrics": {
+        "accuracy": 0.949748743718593,
+        "precision": 0.9593023255813954,
+        "recall": 0.9821428571428571,
+        "f1": 0.9705882352941176,
+        "specificity": 0.7741935483870968,
+        "balanced_accuracy": 0.8781682027649769,
+        "roc_auc": 0.9800307219662059,
+        "average_precision": 0.9962775542552558,
+        "log_loss": 0.17109677610783428,
+        "confusion_matrix": [
+          [
+            24,
+            7
+          ],
+          [
+            3,
+            165
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8888888888888888,
+            "recall": 0.7741935483870968,
+            "f1-score": 0.8275862068965517,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9593023255813954,
+            "recall": 0.9821428571428571,
+            "f1-score": 0.9705882352941176,
+            "support": 168.0
+          },
+          "accuracy": 0.949748743718593,
+          "macro avg": {
+            "precision": 0.9240956072351421,
+            "recall": 0.8781682027649769,
+            "f1-score": 0.8990872210953347,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9483333982574371,
+            "recall": 0.949748743718593,
+            "f1-score": 0.9483115374030396,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9705882352941176,
+        "minority_f1": 0.8275862068965517,
+        "macro_f1": 0.8990872210953347,
+        "pr_auc_trapezoid": 0.9962624803309518
+      },
+      "training_seconds": 0.35580860000027315,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261206,
+      "metrics": {
+        "accuracy": 0.949748743718593,
+        "precision": 0.9647058823529412,
+        "recall": 0.9761904761904762,
+        "f1": 0.9704142011834319,
+        "specificity": 0.8064516129032258,
+        "balanced_accuracy": 0.8913210445468509,
+        "roc_auc": 0.9844470046082949,
+        "average_precision": 0.9969951563681563,
+        "log_loss": 0.18101025653720942,
+        "confusion_matrix": [
+          [
+            25,
+            6
+          ],
+          [
+            4,
+            164
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8620689655172413,
+            "recall": 0.8064516129032258,
+            "f1-score": 0.8333333333333334,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9647058823529412,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9704142011834319,
+            "support": 168.0
+          },
+          "accuracy": 0.949748743718593,
+          "macro avg": {
+            "precision": 0.9133874239350912,
+            "recall": 0.8913210445468509,
+            "f1-score": 0.9018737672583826,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.948717216916224,
+            "recall": 0.949748743718593,
+            "f1-score": 0.9490598951364316,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9704142011834319,
+        "minority_f1": 0.8333333333333334,
+        "macro_f1": 0.9018737672583826,
+        "pr_auc_trapezoid": 0.9969829119548345
+      },
+      "training_seconds": 0.34027610000021014,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261206,
+      "metrics": {
+        "accuracy": 0.9396984924623115,
+        "precision": 0.9875,
+        "recall": 0.9404761904761905,
+        "f1": 0.9634146341463414,
+        "specificity": 0.9354838709677419,
+        "balanced_accuracy": 0.9379800307219661,
+        "roc_auc": 0.9662058371735791,
+        "average_precision": 0.9941038537368538,
+        "log_loss": 0.43009007619773726,
+        "confusion_matrix": [
+          [
+            29,
+            2
+          ],
+          [
+            10,
+            158
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7435897435897436,
+            "recall": 0.9354838709677419,
+            "f1-score": 0.8285714285714286,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9875,
+            "recall": 0.9404761904761905,
+            "f1-score": 0.9634146341463414,
+            "support": 168.0
+          },
+          "accuracy": 0.9396984924623115,
+          "macro avg": {
+            "precision": 0.8655448717948718,
+            "recall": 0.9379800307219661,
+            "f1-score": 0.8959930313588851,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9495039299059399,
+            "recall": 0.9396984924623115,
+            "f1-score": 0.9424089086547721,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9634146341463414,
+        "minority_f1": 0.8285714285714286,
+        "macro_f1": 0.8959930313588851,
+        "pr_auc_trapezoid": 0.9940788075171698
+      },
+      "training_seconds": 0.4721508999996331,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261206,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.9854070660522274,
+        "average_precision": 0.9973422939478083,
+        "log_loss": 0.1336902584281607,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9669669669669669,
+        "minority_f1": 0.8307692307692308,
+        "macro_f1": 0.8988680988680988,
+        "pr_auc_trapezoid": 0.9973322680941156
+      },
+      "training_seconds": 0.432195800000045,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261206,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9590643274853801,
+        "recall": 0.9761904761904762,
+        "f1": 0.967551622418879,
+        "specificity": 0.7741935483870968,
+        "balanced_accuracy": 0.8751920122887864,
+        "roc_auc": 0.9807987711213518,
+        "average_precision": 0.9962381114517743,
+        "log_loss": 0.16807635264657597,
+        "confusion_matrix": [
+          [
+            24,
+            7
+          ],
+          [
+            4,
+            164
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8571428571428571,
+            "recall": 0.7741935483870968,
+            "f1-score": 0.8135593220338984,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9590643274853801,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.967551622418879,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.9081035923141185,
+            "recall": 0.8751920122887864,
+            "f1-score": 0.8905554722263886,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9431871135124243,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.943562872107651,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.967551622418879,
+        "minority_f1": 0.8135593220338984,
+        "macro_f1": 0.8905554722263886,
+        "pr_auc_trapezoid": 0.9962213917796184
+      },
+      "training_seconds": 0.3516036000000895,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261207,
+      "metrics": {
+        "accuracy": 0.9597989949748744,
+        "precision": 0.9878048780487805,
+        "recall": 0.9642857142857143,
+        "f1": 0.9759036144578314,
+        "specificity": 0.9354838709677419,
+        "balanced_accuracy": 0.9498847926267281,
+        "roc_auc": 0.9846390168970814,
+        "average_precision": 0.997282088404045,
+        "log_loss": 0.17453621762633695,
+        "confusion_matrix": [
+          [
+            29,
+            2
+          ],
+          [
+            6,
+            162
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8285714285714286,
+            "recall": 0.9354838709677419,
+            "f1-score": 0.8787878787878788,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9878048780487805,
+            "recall": 0.9642857142857143,
+            "f1-score": 0.9759036144578314,
+            "support": 168.0
+          },
+          "accuracy": 0.9597989949748744,
+          "macro avg": {
+            "precision": 0.9081881533101046,
+            "recall": 0.9498847926267281,
+            "f1-score": 0.9273457466228551,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9629996673261778,
+            "recall": 0.9597989949748744,
+            "f1-score": 0.9607750325192961,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9759036144578314,
+        "minority_f1": 0.8787878787878788,
+        "macro_f1": 0.9273457466228551,
+        "pr_auc_trapezoid": 0.9972726323266683
+      },
+      "training_seconds": 0.33990029999995386,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261207,
+      "metrics": {
+        "accuracy": 0.9396984924623115,
+        "precision": 0.9814814814814815,
+        "recall": 0.9464285714285714,
+        "f1": 0.9636363636363636,
+        "specificity": 0.9032258064516129,
+        "balanced_accuracy": 0.9248271889400921,
+        "roc_auc": 0.9736943164362519,
+        "average_precision": 0.9951701377356853,
+        "log_loss": 0.3489421176867168,
+        "confusion_matrix": [
+          [
+            28,
+            3
+          ],
+          [
+            9,
+            159
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7567567567567568,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.8235294117647058,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9814814814814815,
+            "recall": 0.9464285714285714,
+            "f1-score": 0.9636363636363636,
+            "support": 168.0
+          },
+          "accuracy": 0.9396984924623115,
+          "macro avg": {
+            "precision": 0.8691191191191192,
+            "recall": 0.9248271889400921,
+            "f1-score": 0.8935828877005347,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.946474112303258,
+            "recall": 0.9396984924623115,
+            "f1-score": 0.9418106575659043,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9636363636363636,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8935828877005347,
+        "pr_auc_trapezoid": 0.9951487098237077
+      },
+      "training_seconds": 0.4170379000001958,
+      "communication": {
+        "training_parameter_bytes": 0,
+        "scope": "No model exchange; centralized record-transfer cost is not measured."
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261207,
+      "metrics": {
+        "accuracy": 0.9447236180904522,
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1": 0.9669669669669669,
+        "specificity": 0.8709677419354839,
+        "balanced_accuracy": 0.9146505376344086,
+        "roc_auc": 0.9857910906298003,
+        "average_precision": 0.9972989075576792,
+        "log_loss": 0.14557726985174155,
+        "confusion_matrix": [
+          [
+            27,
+            4
+          ],
+          [
+            7,
+            161
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7941176470588235,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.8307692307692308,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9757575757575757,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9669669669669669,
+            "support": 168.0
+          },
+          "accuracy": 0.9447236180904522,
+          "macro avg": {
+            "precision": 0.8849376114081996,
+            "recall": 0.9146505376344086,
+            "f1-score": 0.8988680988680988,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9474619084728454,
+            "recall": 0.9447236180904522,
+            "f1-score": 0.9457502341924452,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9669669669669669,
+        "minority_f1": 0.8307692307692308,
+        "macro_f1": 0.8988680988680988,
+        "pr_auc_trapezoid": 0.9972879910866748
+      },
+      "training_seconds": 0.439509100000123,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261207,
+      "metrics": {
+        "accuracy": 0.9396984924623115,
+        "precision": 0.9588235294117647,
+        "recall": 0.9702380952380952,
+        "f1": 0.9644970414201184,
+        "specificity": 0.7741935483870968,
+        "balanced_accuracy": 0.8722158218125959,
+        "roc_auc": 0.9819508448540707,
+        "average_precision": 0.9965386141559169,
+        "log_loss": 0.15832993998185754,
+        "confusion_matrix": [
+          [
+            24,
+            7
+          ],
+          [
+            5,
+            163
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8275862068965517,
+            "recall": 0.7741935483870968,
+            "f1-score": 0.8,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.9588235294117647,
+            "recall": 0.9702380952380952,
+            "f1-score": 0.9644970414201184,
+            "support": 168.0
+          },
+          "accuracy": 0.9396984924623115,
+          "macro avg": {
+            "precision": 0.8932048681541582,
+            "recall": 0.8722158218125959,
+            "f1-score": 0.8822485207100592,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.9383795243968321,
+            "recall": 0.9396984924623115,
+            "f1-score": 0.9388718741637181,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9644970414201184,
+        "minority_f1": 0.8,
+        "macro_f1": 0.8822485207100592,
+        "pr_auc_trapezoid": 0.9965236878158604
+      },
+      "training_seconds": 0.4191656000002695,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "training_sample_count_bytes": 416,
+        "final_evaluation_parameter_bytes": 194592,
+        "final_confusion_count_bytes": 128,
+        "scope": "Logical float64 model/update payload, one downlink and uplink per client/round. Excludes JSON, HTTP, TLS, retries, credentials and protocol metadata; not measured wire traffic."
+      }
+    }
+  ],
+  "hospital_results": [
+    {
+      "method": "selected_http",
+      "seed": 20261205,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978458049886624,
+        "log_loss": 0.13411857948114211,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 0.9978208541361852
+      }
+    },
+    {
+      "method": "selected_http",
+      "seed": 20261205,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.017110412214733032,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 1.0,
+        "minority_f1": 1.0,
+        "macro_f1": 1.0,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "selected_http",
+      "seed": 20261205,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8775510204081632,
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.75,
+        "roc_auc": 0.9523809523809524,
+        "average_precision": 0.9924040793721645,
+        "log_loss": 0.2834915279754272,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9285714285714286,
+            "support": 42.0
+          },
+          "accuracy": 0.8775510204081632,
+          "macro avg": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.8775510204081632,
+            "recall": 0.8775510204081632,
+            "f1-score": 0.8775510204081632,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9285714285714286,
+        "minority_f1": 0.5714285714285714,
+        "macro_f1": 0.75,
+        "pr_auc_trapezoid": 0.9922586126060092
+      }
+    },
+    {
+      "method": "selected_http",
+      "seed": 20261205,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978103292056781,
+        "log_loss": 0.15774745558986558,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9977845613227673
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261205,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978458049886624,
+        "log_loss": 0.13411857948114211,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 0.9978208541361852
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261205,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.017110412214733032,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 1.0,
+        "minority_f1": 1.0,
+        "macro_f1": 1.0,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261205,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8775510204081632,
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.75,
+        "roc_auc": 0.9523809523809524,
+        "average_precision": 0.9924040793721645,
+        "log_loss": 0.2834915279754272,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9285714285714286,
+            "support": 42.0
+          },
+          "accuracy": 0.8775510204081632,
+          "macro avg": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.8775510204081632,
+            "recall": 0.8775510204081632,
+            "f1-score": 0.8775510204081632,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9285714285714286,
+        "minority_f1": 0.5714285714285714,
+        "macro_f1": 0.75,
+        "pr_auc_trapezoid": 0.9922586126060092
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261205,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978103292056781,
+        "log_loss": 0.15774745558986558,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9977845613227673
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261205,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.14521360694429258,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261205,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.014217863701253924,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 1.0,
+        "minority_f1": 1.0,
+        "macro_f1": 1.0,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261205,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8367346938775511,
+        "precision": 0.9473684210526315,
+        "recall": 0.8571428571428571,
+        "f1": 0.9,
+        "specificity": 0.7142857142857143,
+        "balanced_accuracy": 0.7857142857142857,
+        "roc_auc": 0.9285714285714285,
+        "average_precision": 0.988544090125051,
+        "log_loss": 0.5025739283008699,
+        "confusion_matrix": [
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            36
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.45454545454545453,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.5555555555555556,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9473684210526315,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9,
+            "support": 42.0
+          },
+          "accuracy": 0.8367346938775511,
+          "macro avg": {
+            "precision": 0.700956937799043,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7277777777777779,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.8769651401230348,
+            "recall": 0.8367346938775511,
+            "f1-score": 0.850793650793651,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9,
+        "minority_f1": 0.5555555555555556,
+        "macro_f1": 0.7277777777777779,
+        "pr_auc_trapezoid": 0.9883221360108136
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261205,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.997810329205678,
+        "log_loss": 0.11427470476700265,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9977845613227672
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261205,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "f1": 0.9629629629629629,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9642857142857143,
+        "roc_auc": 0.9791666666666666,
+        "average_precision": 0.9963596522230862,
+        "log_loss": 0.22997989321959406,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "f1-score": 0.8421052631578947,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9629629629629629,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8636363636363636,
+            "recall": 0.9642857142857143,
+            "f1-score": 0.9025341130604287,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9563636363636364,
+            "recall": 0.94,
+            "f1-score": 0.943625730994152,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9629629629629629,
+        "minority_f1": 0.8421052631578947,
+        "macro_f1": 0.9025341130604287,
+        "pr_auc_trapezoid": 0.9963189368282935
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261205,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9821428571428571,
+        "average_precision": 0.9965101388810976,
+        "log_loss": 0.37634150704454167,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9964203480936322
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261205,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8979591836734694,
+        "precision": 0.9743589743589743,
+        "recall": 0.9047619047619048,
+        "f1": 0.9382716049382716,
+        "specificity": 0.8571428571428571,
+        "balanced_accuracy": 0.8809523809523809,
+        "roc_auc": 0.95578231292517,
+        "average_precision": 0.9931818181818184,
+        "log_loss": 0.543347549393549,
+        "confusion_matrix": [
+          [
+            6,
+            1
+          ],
+          [
+            4,
+            38
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.6,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.7058823529411765,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9743589743589743,
+            "recall": 0.9047619047619048,
+            "f1-score": 0.9382716049382716,
+            "support": 42.0
+          },
+          "accuracy": 0.8979591836734694,
+          "macro avg": {
+            "precision": 0.7871794871794872,
+            "recall": 0.8809523809523809,
+            "f1-score": 0.822076978939724,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.9208791208791208,
+            "recall": 0.8979591836734694,
+            "f1-score": 0.9050731403672579,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9382716049382716,
+        "minority_f1": 0.7058823529411765,
+        "macro_f1": 0.822076978939724,
+        "pr_auc_trapezoid": 0.9930652216746442
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261205,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9851190476190477,
+        "average_precision": 0.9973052787006276,
+        "log_loss": 0.3362850378886381,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9972740576145892
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261205,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.98,
+        "precision": 1.0,
+        "recall": 0.9761904761904762,
+        "f1": 0.9879518072289156,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9880952380952381,
+        "roc_auc": 0.9910714285714286,
+        "average_precision": 0.9984126984126984,
+        "log_loss": 0.07718473487890319,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9879518072289156,
+            "support": 42.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.9444444444444444,
+            "recall": 0.9880952380952381,
+            "f1-score": 0.9645641389085755,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9822222222222223,
+            "recall": 0.98,
+            "f1-score": 0.9804677533664068,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9879518072289156,
+        "minority_f1": 0.9411764705882353,
+        "macro_f1": 0.9645641389085755,
+        "pr_auc_trapezoid": 0.9983946608946609
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261205,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f1": 0.9767441860465116,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.875,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.07082077346073595,
+        "confusion_matrix": [
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1-score": 0.9767441860465116,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9772727272727273,
+            "recall": 0.875,
+            "f1-score": 0.9169435215946844,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9618181818181819,
+            "recall": 0.96,
+            "f1-score": 0.9576079734219267,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9767441860465116,
+        "minority_f1": 0.8571428571428571,
+        "macro_f1": 0.9169435215946844,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261205,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.9183673469387755,
+        "precision": 0.9318181818181818,
+        "recall": 0.9761904761904762,
+        "f1": 0.9534883720930233,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.7738095238095237,
+        "roc_auc": 0.9183673469387755,
+        "average_precision": 0.9854902192467392,
+        "log_loss": 0.36859872126013327,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.6666666666666666,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9318181818181818,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9534883720930233,
+            "support": 42.0
+          },
+          "accuracy": 0.9183673469387755,
+          "macro avg": {
+            "precision": 0.865909090909091,
+            "recall": 0.7738095238095237,
+            "f1-score": 0.810077519379845,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.9129870129870129,
+            "recall": 0.9183673469387755,
+            "f1-score": 0.9125138427464009,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9534883720930233,
+        "minority_f1": 0.6666666666666666,
+        "macro_f1": 0.810077519379845,
+        "pr_auc_trapezoid": 0.9851721318868137
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261205,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.9534883720930233,
+        "recall": 0.9761904761904762,
+        "f1": 0.9647058823529412,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.8630952380952381,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.997810329205678,
+        "log_loss": 0.17173291373461058,
+        "confusion_matrix": [
+          [
+            6,
+            2
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1-score": 0.8,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9534883720930233,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9647058823529412,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.9053156146179402,
+            "recall": 0.8630952380952381,
+            "f1-score": 0.8823529411764706,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9380730897009967,
+            "recall": 0.94,
+            "f1-score": 0.9383529411764705,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9647058823529412,
+        "minority_f1": 0.8,
+        "macro_f1": 0.8823529411764706,
+        "pr_auc_trapezoid": 0.9977845613227674
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261206,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.0991096479617135,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261206,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f1": 0.9767441860465116,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.875,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.03710903945470345,
+        "confusion_matrix": [
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1-score": 0.9767441860465116,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9772727272727273,
+            "recall": 0.875,
+            "f1-score": 0.9169435215946844,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9618181818181819,
+            "recall": 0.96,
+            "f1-score": 0.9576079734219267,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9767441860465116,
+        "minority_f1": 0.8571428571428571,
+        "macro_f1": 0.9169435215946844,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261206,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8979591836734694,
+        "precision": 0.9302325581395349,
+        "recall": 0.9523809523809523,
+        "f1": 0.9411764705882353,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.7619047619047619,
+        "roc_auc": 0.935374149659864,
+        "average_precision": 0.988271541698564,
+        "log_loss": 0.47511469674264956,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.6153846153846154,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9302325581395349,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.9411764705882353,
+            "support": 42.0
+          },
+          "accuracy": 0.8979591836734694,
+          "macro avg": {
+            "precision": 0.7984496124031008,
+            "recall": 0.7619047619047619,
+            "f1-score": 0.7782805429864253,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.892580287929125,
+            "recall": 0.8979591836734694,
+            "f1-score": 0.8946347769877182,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9411764705882353,
+        "minority_f1": 0.6153846153846154,
+        "macro_f1": 0.7782805429864253,
+        "pr_auc_trapezoid": 0.9880158473395122
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261206,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.98,
+        "precision": 0.9767441860465116,
+        "recall": 1.0,
+        "f1": 0.9882352941176471,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9375,
+        "roc_auc": 0.9940476190476191,
+        "average_precision": 0.9988793967199283,
+        "log_loss": 0.11858973079388006,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9767441860465116,
+            "recall": 1.0,
+            "f1-score": 0.9882352941176471,
+            "support": 42.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.9883720930232558,
+            "recall": 0.9375,
+            "f1-score": 0.9607843137254902,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9804651162790696,
+            "recall": 0.98,
+            "f1-score": 0.979450980392157,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9882352941176471,
+        "minority_f1": 0.9333333333333333,
+        "macro_f1": 0.9607843137254902,
+        "pr_auc_trapezoid": 0.9988658916014884
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261206,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "f1": 0.9629629629629629,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9642857142857143,
+        "roc_auc": 0.9791666666666666,
+        "average_precision": 0.9964569160997735,
+        "log_loss": 0.2952081969843548,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "f1-score": 0.8421052631578947,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9629629629629629,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8636363636363636,
+            "recall": 0.9642857142857143,
+            "f1-score": 0.9025341130604287,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9563636363636364,
+            "recall": 0.94,
+            "f1-score": 0.943625730994152,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9629629629629629,
+        "minority_f1": 0.8421052631578947,
+        "macro_f1": 0.9025341130604287,
+        "pr_auc_trapezoid": 0.9964183411645232
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261206,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9553571428571428,
+        "average_precision": 0.9915094984478412,
+        "log_loss": 0.6878402931827946,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9913058336405511
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261206,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.9387755102040817,
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "f1": 0.9629629629629629,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9642857142857143,
+        "roc_auc": 0.9523809523809524,
+        "average_precision": 0.9927910052910054,
+        "log_loss": 0.4693423317364833,
+        "confusion_matrix": [
+          [
+            7,
+            0
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1-score": 0.8235294117647058,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9629629629629629,
+            "support": 42.0
+          },
+          "accuracy": 0.9387755102040817,
+          "macro avg": {
+            "precision": 0.85,
+            "recall": 0.9642857142857143,
+            "f1-score": 0.8932461873638344,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.9571428571428571,
+            "recall": 0.9387755102040817,
+            "f1-score": 0.9430438842203548,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9629629629629629,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8932461873638344,
+        "pr_auc_trapezoid": 0.9926609063824551
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261206,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978458049886623,
+        "log_loss": 0.2687545279980913,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9978208541361852
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261206,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 0.9910714285714286,
+        "average_precision": 0.9983508554937127,
+        "log_loss": 0.10613746916018937,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 0.9983313578443633
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261206,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.018811027891098085,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 1.0,
+        "minority_f1": 1.0,
+        "macro_f1": 1.0,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261206,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8775510204081632,
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.75,
+        "roc_auc": 0.9387755102040816,
+        "average_precision": 0.9897565338674762,
+        "log_loss": 0.2842871798616222,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9285714285714286,
+            "support": 42.0
+          },
+          "accuracy": 0.8775510204081632,
+          "macro avg": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.8775510204081632,
+            "recall": 0.8775510204081632,
+            "f1-score": 0.8775510204081632,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9285714285714286,
+        "minority_f1": 0.5714285714285714,
+        "macro_f1": 0.75,
+        "pr_auc_trapezoid": 0.9895330670233207
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261206,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9940476190476191,
+        "average_precision": 0.9988793967199284,
+        "log_loss": 0.1285372952284025,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9988658916014884
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261206,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.98,
+        "precision": 1.0,
+        "recall": 0.9761904761904762,
+        "f1": 0.9879518072289156,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9880952380952381,
+        "roc_auc": 0.9940476190476191,
+        "average_precision": 0.9989177489177491,
+        "log_loss": 0.05216260115523014,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9879518072289156,
+            "support": 42.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.9444444444444444,
+            "recall": 0.9880952380952381,
+            "f1-score": 0.9645641389085755,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9822222222222223,
+            "recall": 0.98,
+            "f1-score": 0.9804677533664068,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9879518072289156,
+        "minority_f1": 0.9411764705882353,
+        "macro_f1": 0.9645641389085755,
+        "pr_auc_trapezoid": 0.9989051646028391
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261206,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.98,
+        "precision": 0.9767441860465116,
+        "recall": 1.0,
+        "f1": 0.9882352941176471,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9375,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.061910241917883885,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9767441860465116,
+            "recall": 1.0,
+            "f1-score": 0.9882352941176471,
+            "support": 42.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.9883720930232558,
+            "recall": 0.9375,
+            "f1-score": 0.9607843137254902,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9804651162790696,
+            "recall": 0.98,
+            "f1-score": 0.979450980392157,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9882352941176471,
+        "minority_f1": 0.9333333333333333,
+        "macro_f1": 0.9607843137254902,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261206,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8979591836734694,
+        "precision": 0.9111111111111111,
+        "recall": 0.9761904761904762,
+        "f1": 0.9425287356321839,
+        "specificity": 0.42857142857142855,
+        "balanced_accuracy": 0.7023809523809523,
+        "roc_auc": 0.9115646258503401,
+        "average_precision": 0.9840944232911754,
+        "log_loss": 0.4185677674639838,
+        "confusion_matrix": [
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.75,
+            "recall": 0.42857142857142855,
+            "f1-score": 0.5454545454545454,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9111111111111111,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9425287356321839,
+            "support": 42.0
+          },
+          "accuracy": 0.8979591836734694,
+          "macro avg": {
+            "precision": 0.8305555555555555,
+            "recall": 0.7023809523809523,
+            "f1-score": 0.7439916405433646,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.888095238095238,
+            "recall": 0.8979591836734694,
+            "f1-score": 0.8858038513210927,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9425287356321839,
+        "minority_f1": 0.5454545454545454,
+        "macro_f1": 0.7439916405433646,
+        "pr_auc_trapezoid": 0.9837463818243563
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261206,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.92,
+        "precision": 0.9523809523809523,
+        "recall": 0.9523809523809523,
+        "f1": 0.9523809523809523,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.8511904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.997810329205678,
+        "log_loss": 0.14467462834555417,
+        "confusion_matrix": [
+          [
+            6,
+            2
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9523809523809523,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.9523809523809523,
+            "support": 42.0
+          },
+          "accuracy": 0.92,
+          "macro avg": {
+            "precision": 0.8511904761904762,
+            "recall": 0.8511904761904762,
+            "f1-score": 0.8511904761904762,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.92,
+            "recall": 0.92,
+            "f1-score": 0.92,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9523809523809523,
+        "minority_f1": 0.75,
+        "macro_f1": 0.8511904761904762,
+        "pr_auc_trapezoid": 0.9977845613227673
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261207,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978458049886622,
+        "log_loss": 0.22014949465462796,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 0.9978208541361852
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261207,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.006579698063165842,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 1.0,
+        "minority_f1": 1.0,
+        "macro_f1": 1.0,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261207,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.9183673469387755,
+        "precision": 0.975,
+        "recall": 0.9285714285714286,
+        "f1": 0.9512195121951219,
+        "specificity": 0.8571428571428571,
+        "balanced_accuracy": 0.8928571428571428,
+        "roc_auc": 0.9489795918367347,
+        "average_precision": 0.991579612775265,
+        "log_loss": 0.4054306588566453,
+        "confusion_matrix": [
+          [
+            6,
+            1
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.75,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.975,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9512195121951219,
+            "support": 42.0
+          },
+          "accuracy": 0.9183673469387755,
+          "macro avg": {
+            "precision": 0.8208333333333333,
+            "recall": 0.8928571428571428,
+            "f1-score": 0.850609756097561,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.9309523809523809,
+            "recall": 0.9183673469387755,
+            "f1-score": 0.9224738675958188,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9512195121951219,
+        "minority_f1": 0.75,
+        "macro_f1": 0.850609756097561,
+        "pr_auc_trapezoid": 0.991401901999728
+      }
+    },
+    {
+      "method": "centralized",
+      "seed": 20261207,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 0.9761904761904762,
+        "recall": 0.9761904761904762,
+        "f1": 0.9761904761904762,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9255952380952381,
+        "roc_auc": 0.9940476190476191,
+        "average_precision": 0.9988793967199282,
+        "log_loss": 0.07060290775551482,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1-score": 0.875,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9761904761904762,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9761904761904762,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9255952380952381,
+            "recall": 0.9255952380952381,
+            "f1-score": 0.9255952380952381,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1-score": 0.96,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9761904761904762,
+        "minority_f1": 0.875,
+        "macro_f1": 0.9255952380952381,
+        "pr_auc_trapezoid": 0.9988658916014884
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261207,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.11481360329222409,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261207,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9732142857142857,
+        "average_precision": 0.9945438869148453,
+        "log_loss": 0.452374738065858,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9944062541677736
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261207,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.9183673469387755,
+        "precision": 0.975,
+        "recall": 0.9285714285714286,
+        "f1": 0.9512195121951219,
+        "specificity": 0.8571428571428571,
+        "balanced_accuracy": 0.8928571428571428,
+        "roc_auc": 0.9523809523809524,
+        "average_precision": 0.9925713175713176,
+        "log_loss": 0.5494832589796996,
+        "confusion_matrix": [
+          [
+            6,
+            1
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.75,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.975,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9512195121951219,
+            "support": 42.0
+          },
+          "accuracy": 0.9183673469387755,
+          "macro avg": {
+            "precision": 0.8208333333333333,
+            "recall": 0.8928571428571428,
+            "f1-score": 0.850609756097561,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.9309523809523809,
+            "recall": 0.9183673469387755,
+            "f1-score": 0.9224738675958188,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9512195121951219,
+        "minority_f1": 0.75,
+        "macro_f1": 0.850609756097561,
+        "pr_auc_trapezoid": 0.9924466881613738
+      }
+    },
+    {
+      "method": "local_only",
+      "seed": 20261207,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.9978458049886622,
+        "log_loss": 0.28310769323494506,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9978208541361853
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261207,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9761904761904762,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.1394846018636743,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.975609756097561,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9322493224932249,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.968,
+            "recall": 0.96,
+            "f1-score": 0.9617344173441734,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.975609756097561,
+        "minority_f1": 0.8888888888888888,
+        "macro_f1": 0.9322493224932249,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261207,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.01526949690153933,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 1.0,
+        "minority_f1": 1.0,
+        "macro_f1": 1.0,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261207,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8775510204081632,
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.75,
+        "roc_auc": 0.9387755102040816,
+        "average_precision": 0.9892378246107238,
+        "log_loss": 0.30758134035442813,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9285714285714286,
+            "support": 42.0
+          },
+          "accuracy": 0.8775510204081632,
+          "macro avg": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.8775510204081632,
+            "recall": 0.8775510204081632,
+            "f1-score": 0.8775510204081632,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9285714285714286,
+        "minority_f1": 0.5714285714285714,
+        "macro_f1": 0.75,
+        "pr_auc_trapezoid": 0.9889993084113273
+      }
+    },
+    {
+      "method": "iid_fedavg",
+      "seed": 20261207,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "f1": 0.963855421686747,
+        "specificity": 0.875,
+        "balanced_accuracy": 0.9136904761904762,
+        "roc_auc": 0.9940476190476191,
+        "average_precision": 0.9988793967199283,
+        "log_loss": 0.12321372169737821,
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.975609756097561,
+            "recall": 0.9523809523809523,
+            "f1-score": 0.963855421686747,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.8766937669376693,
+            "recall": 0.9136904761904762,
+            "f1-score": 0.8936924167257264,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9439566395663956,
+            "recall": 0.94,
+            "f1-score": 0.9414032600992204,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.963855421686747,
+        "minority_f1": 0.8235294117647058,
+        "macro_f1": 0.8936924167257264,
+        "pr_auc_trapezoid": 0.9988658916014884
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261207,
+      "hospital": "A",
+      "metrics": {
+        "accuracy": 0.98,
+        "precision": 1.0,
+        "recall": 0.9761904761904762,
+        "f1": 0.9879518072289156,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.9880952380952381,
+        "roc_auc": 0.9910714285714286,
+        "average_precision": 0.9984126984126985,
+        "log_loss": 0.06023784328025096,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 1.0,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9879518072289156,
+            "support": 42.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.9444444444444444,
+            "recall": 0.9880952380952381,
+            "f1-score": 0.9645641389085755,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9822222222222223,
+            "recall": 0.98,
+            "f1-score": 0.9804677533664068,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9879518072289156,
+        "minority_f1": 0.9411764705882353,
+        "macro_f1": 0.9645641389085755,
+        "pr_auc_trapezoid": 0.9983946608946609
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261207,
+      "hospital": "B",
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f1": 0.9767441860465116,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.875,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "log_loss": 0.04835345834693006,
+        "confusion_matrix": [
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1-score": 0.9767441860465116,
+            "support": 42.0
+          },
+          "accuracy": 0.96,
+          "macro avg": {
+            "precision": 0.9772727272727273,
+            "recall": 0.875,
+            "f1-score": 0.9169435215946844,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9618181818181819,
+            "recall": 0.96,
+            "f1-score": 0.9576079734219267,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9767441860465116,
+        "minority_f1": 0.8571428571428571,
+        "macro_f1": 0.9169435215946844,
+        "pr_auc_trapezoid": 1.0
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261207,
+      "hospital": "C",
+      "metrics": {
+        "accuracy": 0.8775510204081632,
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "specificity": 0.5714285714285714,
+        "balanced_accuracy": 0.75,
+        "roc_auc": 0.9251700680272109,
+        "average_precision": 0.9864004035104295,
+        "log_loss": 0.38070643078026095,
+        "confusion_matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            39
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 7.0
+          },
+          "Y": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9285714285714286,
+            "support": 42.0
+          },
+          "accuracy": 0.8775510204081632,
+          "macro avg": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 49.0
+          },
+          "weighted avg": {
+            "precision": 0.8775510204081632,
+            "recall": 0.8775510204081632,
+            "f1-score": 0.8775510204081632,
+            "support": 49.0
+          }
+        },
+        "samples": 49,
+        "threshold": 0.5,
+        "positive_f1": 0.9285714285714286,
+        "minority_f1": 0.5714285714285714,
+        "macro_f1": 0.75,
+        "pr_auc_trapezoid": 0.9860863638039209
+      }
+    },
+    {
+      "method": "non_iid_fedavg",
+      "seed": 20261207,
+      "hospital": "D",
+      "metrics": {
+        "accuracy": 0.94,
+        "precision": 0.9534883720930233,
+        "recall": 0.9761904761904762,
+        "f1": 0.9647058823529412,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.8630952380952381,
+        "roc_auc": 0.9880952380952381,
+        "average_precision": 0.997810329205678,
+        "log_loss": 0.1484695573359563,
+        "confusion_matrix": [
+          [
+            6,
+            2
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1-score": 0.8,
+            "support": 8.0
+          },
+          "Y": {
+            "precision": 0.9534883720930233,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.9647058823529412,
+            "support": 42.0
+          },
+          "accuracy": 0.94,
+          "macro avg": {
+            "precision": 0.9053156146179402,
+            "recall": 0.8630952380952381,
+            "f1-score": 0.8823529411764706,
+            "support": 50.0
+          },
+          "weighted avg": {
+            "precision": 0.9380730897009967,
+            "recall": 0.94,
+            "f1-score": 0.9383529411764705,
+            "support": 50.0
+          }
+        },
+        "samples": 50,
+        "threshold": 0.5,
+        "positive_f1": 0.9647058823529412,
+        "minority_f1": 0.8,
+        "macro_f1": 0.8823529411764706,
+        "pr_auc_trapezoid": 0.9977845613227674
+      }
+    }
+  ],
+  "grouped_bootstrap_95ci": {
+    "centralized": {
+      "accuracy": {
+        "lower": 0.8863438489371325,
+        "upper": 0.9725503626107977
+      },
+      "precision": {
+        "lower": 0.9485102063213344,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.8888706140350877,
+        "upper": 0.9781420765027322
+      },
+      "specificity": {
+        "lower": 0.7332926829268293,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9298205375824883,
+        "upper": 0.9836118626982864
+      },
+      "minority_f1": {
+        "lower": 0.654527972027972,
+        "upper": 0.9230769230769231
+      },
+      "macro_f1": {
+        "lower": 0.7944247614903224,
+        "upper": 0.9524769931534945
+      },
+      "balanced_accuracy": {
+        "lower": 0.8363058816183816,
+        "upper": 0.9794599730778366
+      },
+      "roc_auc": {
+        "lower": 0.9607284721237056,
+        "upper": 0.9957329294020788
+      },
+      "average_precision": {
+        "lower": 0.9931689696885246,
+        "upper": 0.9992176443717907
+      }
+    },
+    "local_only": {
+      "accuracy": {
+        "lower": 0.8858695652173914,
+        "upper": 0.9666784037558686
+      },
+      "precision": {
+        "lower": 0.9565217391304348,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.8882343807088052,
+        "upper": 0.9735185906592217
+      },
+      "specificity": {
+        "lower": 0.7619047619047619,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9303658671996446,
+        "upper": 0.9805257242757243
+      },
+      "minority_f1": {
+        "lower": 0.6538461538461539,
+        "upper": 0.9019924098671727
+      },
+      "macro_f1": {
+        "lower": 0.7971484385473363,
+        "upper": 0.9386545794787459
+      },
+      "balanced_accuracy": {
+        "lower": 0.8487763958138513,
+        "upper": 0.9696010690923481
+      },
+      "roc_auc": {
+        "lower": 0.9489531785816346,
+        "upper": 0.9908011398515542
+      },
+      "average_precision": {
+        "lower": 0.9901809965531979,
+        "upper": 0.9987100948076073
+      }
+    },
+    "iid_fedavg": {
+      "accuracy": {
+        "lower": 0.9033813349007315,
+        "upper": 0.9783870040253019
+      },
+      "precision": {
+        "lower": 0.941557492215387,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.9189051296194154,
+        "upper": 0.9885057471264368
+      },
+      "specificity": {
+        "lower": 0.6874177631578947,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9414959855808619,
+        "upper": 0.9871473535033947
+      },
+      "minority_f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.9350754084625053
+      },
+      "macro_f1": {
+        "lower": 0.8069232481727486,
+        "upper": 0.9601537121758114
+      },
+      "balanced_accuracy": {
+        "lower": 0.8193938945411299,
+        "upper": 0.9826614510663744
+      },
+      "roc_auc": {
+        "lower": 0.9645390996819124,
+        "upper": 0.9962437597738482
+      },
+      "average_precision": {
+        "lower": 0.9933046476766315,
+        "upper": 0.9993226647819203
+      }
+    },
+    "non_iid_fedavg": {
+      "accuracy": {
+        "lower": 0.9116272645509444,
+        "upper": 0.9800049504950494
+      },
+      "precision": {
+        "lower": 0.9177180414522187,
+        "upper": 0.9887021519710532
+      },
+      "recall": {
+        "lower": 0.9589705882352941,
+        "upper": 1.0
+      },
+      "specificity": {
+        "lower": 0.5515673981191223,
+        "upper": 0.9333870967741935
+      },
+      "positive_f1": {
+        "lower": 0.9479616671737146,
+        "upper": 0.9883040935672515
+      },
+      "minority_f1": {
+        "lower": 0.65,
+        "upper": 0.9354838709677419
+      },
+      "macro_f1": {
+        "lower": 0.8055338382188836,
+        "upper": 0.9619012922090171
+      },
+      "balanced_accuracy": {
+        "lower": 0.7655945966748768,
+        "upper": 0.9590218167377008
+      },
+      "roc_auc": {
+        "lower": 0.9558484022764691,
+        "upper": 0.9963663779913898
+      },
+      "average_precision": {
+        "lower": 0.9914739906578663,
+        "upper": 0.9993441416208662
+      }
+    },
+    "selected_http": {
+      "accuracy": {
+        "lower": 0.9033813349007315,
+        "upper": 0.9783870040253019
+      },
+      "precision": {
+        "lower": 0.941557492215387,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.9189051296194154,
+        "upper": 0.9885057471264368
+      },
+      "specificity": {
+        "lower": 0.6874177631578947,
+        "upper": 1.0
+      },
+      "positive_f1": {
+        "lower": 0.9414959855808619,
+        "upper": 0.9871473535033947
+      },
+      "minority_f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.9350754084625053
+      },
+      "macro_f1": {
+        "lower": 0.8069232481727486,
+        "upper": 0.9601537121758114
+      },
+      "balanced_accuracy": {
+        "lower": 0.8193938945411299,
+        "upper": 0.9826614510663744
+      },
+      "roc_auc": {
+        "lower": 0.9645390996819124,
+        "upper": 0.9962437597738482
+      },
+      "average_precision": {
+        "lower": 0.9933046476766315,
+        "upper": 0.9993226647819203
+      }
+    }
+  },
+  "paired_difference_vs_selected_http_95ci": {
+    "centralized": {
+      "accuracy": {
+        "lower": -0.011051258440761283,
+        "upper": 0.038256620428751616
+      },
+      "precision": {
+        "lower": -0.019327658119348137,
+        "upper": 0.0010152617713518272
+      },
+      "recall": {
+        "lower": 0.0,
+        "upper": 0.051035220539828875
+      },
+      "specificity": {
+        "lower": -0.12121212121212122,
+        "upper": 0.0
+      },
+      "positive_f1": {
+        "lower": -0.006166625865517882,
+        "upper": 0.024671523090056713
+      },
+      "minority_f1": {
+        "lower": -0.04211609641599702,
+        "upper": 0.09261470638589288
+      },
+      "macro_f1": {
+        "lower": -0.024203097360409192,
+        "upper": 0.05869703079604934
+      },
+      "balanced_accuracy": {
+        "lower": -0.05271796218487387,
+        "upper": 0.019367656483657267
+      },
+      "roc_auc": {
+        "lower": -0.009986383442265845,
+        "upper": 0.012904956291330682
+      },
+      "average_precision": {
+        "lower": -0.0017148443516734086,
+        "upper": 0.002147103566286783
+      }
+    },
+    "local_only": {
+      "accuracy": {
+        "lower": -0.02043559359227564,
+        "upper": 0.048415043117214986
+      },
+      "precision": {
+        "lower": -0.03666886414497883,
+        "upper": 0.01907450444292548
+      },
+      "recall": {
+        "lower": 0.0,
+        "upper": 0.05590759997208457
+      },
+      "specificity": {
+        "lower": -0.19999999999999996,
+        "upper": 0.10349364791288561
+      },
+      "positive_f1": {
+        "lower": -0.011043047368795158,
+        "upper": 0.03041454042698362
+      },
+      "minority_f1": {
+        "lower": -0.08678496307760693,
+        "upper": 0.12600137365611447
+      },
+      "macro_f1": {
+        "lower": -0.04891432565782483,
+        "upper": 0.07818159372815385
+      },
+      "balanced_accuracy": {
+        "lower": -0.08672579983593108,
+        "upper": 0.06308536121487579
+      },
+      "roc_auc": {
+        "lower": -0.003029973601441771,
+        "upper": 0.028799925317257967
+      },
+      "average_precision": {
+        "lower": -0.00042655037489491,
+        "upper": 0.005499453361536901
+      }
+    },
+    "non_iid_fedavg": {
+      "accuracy": {
+        "lower": -0.035532994923857864,
+        "upper": 0.022727272727272707
+      },
+      "precision": {
+        "lower": -0.0002622085147042402,
+        "upper": 0.03833020351769465
+      },
+      "recall": {
+        "lower": -0.056974756292739674,
+        "upper": 0.0
+      },
+      "specificity": {
+        "lower": 0.0,
+        "upper": 0.2353641456582632
+      },
+      "positive_f1": {
+        "lower": -0.021676460025035572,
+        "upper": 0.01280272581328959
+      },
+      "minority_f1": {
+        "lower": -0.08990687403993855,
+        "upper": 0.10378999825144254
+      },
+      "macro_f1": {
+        "lower": -0.055054661694006225,
+        "upper": 0.056848358777480845
+      },
+      "balanced_accuracy": {
+        "lower": -0.010690811779521572,
+        "upper": 0.10428527316814427
+      },
+      "roc_auc": {
+        "lower": -0.0045396524672732695,
+        "upper": 0.015882632193981932
+      },
+      "average_precision": {
+        "lower": -0.000783582081393322,
+        "upper": 0.0033411575579360554
+      }
+    }
+  },
+  "three_seed_stability": {
+    "centralized": {
+      "accuracy": {
+        "mean": 0.9480737018425461,
+        "sd": 0.012646288836299409
+      },
+      "recall": {
+        "mean": 0.9603174603174603,
+        "sd": 0.018184824186332695
+      },
+      "positive_f1": {
+        "mean": 0.9689347126099044,
+        "sd": 0.00781440273208909
+      },
+      "minority_f1": {
+        "mean": 0.8412384716732544,
+        "sd": 0.03428725607291988
+      },
+      "balanced_accuracy": {
+        "mean": 0.9210189452124936,
+        "sd": 0.02929073883927672
+      }
+    },
+    "local_only": {
+      "accuracy": {
+        "mean": 0.9363484087102177,
+        "sd": 0.005802515268237406
+      },
+      "recall": {
+        "mean": 0.9404761904761904,
+        "sd": 0.005952380952380931
+      },
+      "positive_f1": {
+        "mean": 0.9614560236511456,
+        "sd": 0.003586150345589996
+      },
+      "minority_f1": {
+        "mean": 0.8173669467787116,
+        "sd": 0.015250036514079763
+      },
+      "balanced_accuracy": {
+        "mean": 0.9272273425499232,
+        "sd": 0.009776141209314743
+      }
+    },
+    "iid_fedavg": {
+      "accuracy": {
+        "mean": 0.9447236180904522,
+        "sd": 0.0
+      },
+      "recall": {
+        "mean": 0.9583333333333334,
+        "sd": 0.0
+      },
+      "positive_f1": {
+        "mean": 0.9669669669669668,
+        "sd": 1.3597399555105182e-16
+      },
+      "minority_f1": {
+        "mean": 0.8307692307692308,
+        "sd": 0.0
+      },
+      "balanced_accuracy": {
+        "mean": 0.9146505376344086,
+        "sd": 0.0
+      }
+    },
+    "non_iid_fedavg": {
+      "accuracy": {
+        "mean": 0.9447236180904524,
+        "sd": 0.005025125628140725
+      },
+      "recall": {
+        "mean": 0.9761904761904762,
+        "sd": 0.005952380952380931
+      },
+      "positive_f1": {
+        "mean": 0.9675456330443716,
+        "sd": 0.0030456013539392774
+      },
+      "minority_f1": {
+        "mean": 0.8137151763101501,
+        "sd": 0.013793763831942614
+      },
+      "balanced_accuracy": {
+        "mean": 0.8751920122887865,
+        "sd": 0.0029761904761904656
+      }
+    }
+  },
+  "train_distributions": {
+    "IID": [
+      {
+        "hospital": "A",
+        "records": 199,
+        "negative": 31,
+        "positive": 168,
+        "groups": 159
+      },
+      {
+        "hospital": "B",
+        "records": 200,
+        "negative": 31,
+        "positive": 169,
+        "groups": 160
+      },
+      {
+        "hospital": "C",
+        "records": 203,
+        "negative": 32,
+        "positive": 171,
+        "groups": 160
+      },
+      {
+        "hospital": "D",
+        "records": 199,
+        "negative": 31,
+        "positive": 168,
+        "groups": 155
+      }
+    ],
+    "non-IID": [
+      {
+        "hospital": "A",
+        "records": 254,
+        "negative": 2,
+        "positive": 252,
+        "groups": 198
+      },
+      {
+        "hospital": "B",
+        "records": 58,
+        "negative": 11,
+        "positive": 47,
+        "groups": 45
+      },
+      {
+        "hospital": "C",
+        "records": 436,
+        "negative": 103,
+        "positive": 333,
+        "groups": 347
+      },
+      {
+        "hospital": "D",
+        "records": 53,
+        "negative": 9,
+        "positive": 44,
+        "groups": 44
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "2.5.4"
+  },
+  "historical_context": {
+    "hba1c_inclusive_and_excluded_untouched": true,
+    "original_report_sha256": "a5be82800bdd90c040d3ff7a33f8bbcf2c9a458355c9ec26e7d2aebbd7dcb6b6",
+    "separate_cv_fold0_http_scopes": "Do not pool scores or claim the reused IID checkpoint is a separate improved algorithm."
+  },
+  "limitations": [
+    "One reused outer test fold, not external validation.",
+    "Three seeds are sensitivity checks, not hyperparameter search.",
+    "HTTP historical training time and actual wire bytes were not recorded; null is intentional.",
+    "Non-IID settings are simulated label-skew groups, not real hospitals.",
+    "Grouped intervals account for held-out group dependence, not all training or population uncertainty."
+  ]
+}

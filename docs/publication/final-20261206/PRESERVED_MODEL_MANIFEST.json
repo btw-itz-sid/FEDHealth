@@ -1,0 +1,620 @@
+{
+  "scope": "Referenced artifacts only; not included in package, not all temporary arrays are models",
+  "artifacts": [
+    {
+      "path": "backend/ml-service/models/1405ded8-e282-4e25-b07a-84dbef43308c/imputer.joblib",
+      "bytes": 919,
+      "sha256": "85dc2afaf2c40d162bb1981ae12466a61da6936516b7f88abcfc008bd4e24b03"
+    },
+    {
+      "path": "backend/ml-service/models/1405ded8-e282-4e25-b07a-84dbef43308c/model.joblib",
+      "bytes": 927,
+      "sha256": "c2b2f39214c7cba771bd78a2edae49a7f4a6204e8207793bb62e2748a144fb86"
+    },
+    {
+      "path": "backend/ml-service/models/1405ded8-e282-4e25-b07a-84dbef43308c/scaler.joblib",
+      "bytes": 775,
+      "sha256": "1dbebe90de73529a498d122160f5f7b265d2d79858cac2cd421eb83fba11b4c0"
+    },
+    {
+      "path": "backend/ml-service/models/425501f7-2cb2-4672-9102-0352ce423f2e/imputer.joblib",
+      "bytes": 919,
+      "sha256": "85dc2afaf2c40d162bb1981ae12466a61da6936516b7f88abcfc008bd4e24b03"
+    },
+    {
+      "path": "backend/ml-service/models/425501f7-2cb2-4672-9102-0352ce423f2e/model.joblib",
+      "bytes": 927,
+      "sha256": "c2b2f39214c7cba771bd78a2edae49a7f4a6204e8207793bb62e2748a144fb86"
+    },
+    {
+      "path": "backend/ml-service/models/425501f7-2cb2-4672-9102-0352ce423f2e/scaler.joblib",
+      "bytes": 775,
+      "sha256": "1dbebe90de73529a498d122160f5f7b265d2d79858cac2cd421eb83fba11b4c0"
+    },
+    {
+      "path": "backend/ml-service/models/centralized_20261120_114640_568799/pipeline.joblib",
+      "bytes": 1905,
+      "sha256": "17a1c676ae93552883102c9e485740657456a79a8203a363d1532725197e3488"
+    },
+    {
+      "path": "backend/ml-service/models/centralized_20261120_124207_33bc55/pipeline.joblib",
+      "bytes": 2337,
+      "sha256": "a8aaf9455eb41a6b429680c3885a2e58bbfbca4325d7e2fa3448c574b3a0f733"
+    },
+    {
+      "path": "backend/ml-service/models/centralized_20261120_124339_ac035c/pipeline.joblib",
+      "bytes": 1015298,
+      "sha256": "883d3e4d7b2233093ffeed6676a8dc68d9b0f9013fbc6ad46c0ca27dcecbc430"
+    },
+    {
+      "path": "backend/ml-service/models/centralized_20261120_125147_1face2/pipeline.joblib",
+      "bytes": 1015298,
+      "sha256": "883d3e4d7b2233093ffeed6676a8dc68d9b0f9013fbc6ad46c0ca27dcecbc430"
+    },
+    {
+      "path": "backend/ml-service/models/centralized_20261130_053943_de32ec/pipeline.joblib",
+      "bytes": 554938,
+      "sha256": "4a75d2e53c137e8e29cd33df40ca29b0380d626e53c283c6cc954f7a55e7145c"
+    },
+    {
+      "path": "backend/ml-service/models/centralized_20261130_112935_4b396f/pipeline.joblib",
+      "bytes": 1905,
+      "sha256": "17a1c676ae93552883102c9e485740657456a79a8203a363d1532725197e3488"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261120_114234_7fd1a1/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "963c321907758a06b031e90fb868f022d38693c9dfa307a4b4bc6acb8969f4e1"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261120_114644_cfbe60/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "9daee1c3c3275353fe0eea1e385e560cbdd23f09128329015f4031c999f7243a"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261120_114645_5eec89/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "3901defc9116e18363fcd605efbb5e1497598c7d47cced6baae739ba637ae1ad"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261120_123945_a20bba/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "16fd75ae283ff2847db86615aa9e449d2e91116bbaac3636ee352d21cdd094c2"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261120_130557_18454d/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "9daee1c3c3275353fe0eea1e385e560cbdd23f09128329015f4031c999f7243a"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261123_113410_5e00ec/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "f8e4948700003b475dc446e8c582fdf41c5148c200af04d36723c7809ffc1861"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261128_075012_7b3c24/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "f8e4948700003b475dc446e8c582fdf41c5148c200af04d36723c7809ffc1861"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261129_140657_9c14ba/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "d5c01440c582b86c635f52ddbf1a912688ace92e1bf8cb80ee03fd3376002e23"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_20261130_084325_bb34ac/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "aee5ae8325e24805a44fba0f1b457cc1c9e4b62f69305d83c2ba936256f8bc15"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_dp_20261120_114659_6a370a/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "a9ef2c6d1de8c9b1619624c88c91c60ce927791e7ae87a364631730432d4c7b9"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_dp_20261120_114701_972432/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "970419eb83a303e8b7825f05d364c4183834ef977734a6c2aea75d4e475b1a77"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_dp_20261120_114704_765ee6/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "850779e5d62dfb4a9181ec2a061de1e1aacb2b9d2ed81ab583195091033b9562"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_dp_20261120_114705_1525ed/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "06c36f17a17a13fd71b10b9703d5aff5f681975d0cc6d443f1085c9552724808"
+    },
+    {
+      "path": "backend/ml-service/models/fedavg_nn_20261130_084329_c37692/pipeline.joblib",
+      "bytes": 2797,
+      "sha256": "45f2e50f66d295c9a29f39ae8907c510f6da25f871cf4584fd8eab783e4fd02a"
+    },
+    {
+      "path": "backend/ml-service/models/fedprox_20261130_084326_427f16/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "a6a45127f668a59dfd31f258806f456d5b110e0515af4568b76192615a1e8349"
+    },
+    {
+      "path": "backend/ml-service/models/improved_clinical_fedavg_binned_lbfgs_20261203/pipeline.joblib",
+      "bytes": 1812,
+      "sha256": "c6ed49dc9bc2d8e138bf8009eef4042233d5428a34cbc4fc02584ec63509a086"
+    },
+    {
+      "path": "backend/ml-service/models/iraqi_final_fedavg_fold0_v1/pipeline.joblib",
+      "bytes": 50942,
+      "sha256": "79f89e9d96cd6e3ac84e24200a7d9fb8d3bbdb3bc57367a4666b9c49ce6dcada"
+    },
+    {
+      "path": "backend/ml-service/models/network_fedavg_2f1ca9e1b25448fabdf0bedfef1abcc1/pipeline.joblib",
+      "bytes": 1092,
+      "sha256": "803c5b1ff32d214f694f4e63e20a88da9513e243c060d12dfca65d37d50ba69f"
+    },
+    {
+      "path": "backend/ml-service/models/network_fedavg_d7e3588db82e412fac15d8958a5b2e7b/pipeline.joblib",
+      "bytes": 1853,
+      "sha256": "b276b9eb7a75cd799bb862df581e00d0bf22a5adf00a4b41f2d1c00f2754da0d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/final-one-shot-v1/equal_probability_top_two.joblib",
+      "bytes": 296448,
+      "sha256": "31a8cc72ea5f8c7f3b1850741b2f084fa8fe062f5dfe6f38a89a9aa8d84f95e8"
+    },
+    {
+      "path": "backend/ml-service/research/runs/final-one-shot-v1/two_stage_catboost.joblib",
+      "bytes": 160502,
+      "sha256": "4586d384201ea18ba590d473b102c0aa2fcb793b7df1389bdd7402e930b43879"
+    },
+    {
+      "path": "backend/ml-service/research/runs/final-one-shot-v1/two_stage_lightgbm.joblib",
+      "bytes": 138046,
+      "sha256": "25db1d90935d5aa5b93b31435082321100a621819e4764a064f4fb7a2465ed89"
+    },
+    {
+      "path": "backend/ml-service/research/runs/final-one-shot-v1/two_stage_mlp.joblib",
+      "bytes": 105706,
+      "sha256": "2c55c8a04443aab8436d3254cfe6d5f7088e0ddfbdff84be73cd82d5474a4caa"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/baseline-fold0.joblib",
+      "bytes": 6195,
+      "sha256": "14161a94ff39ebf74188aeb6d3e53a0c848cfbea5ad883886c46eb4428fbfea4"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/baseline-fold1.joblib",
+      "bytes": 6195,
+      "sha256": "10736b8445d81f8e349828640d8b43f124addd5f943c34c9fa977687aefa5b2a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/baseline-fold2.joblib",
+      "bytes": 6195,
+      "sha256": "daaa19cfa3a6bda23c6cd27afd5a7f79cc2e3c39891608679225bc439a15cb31"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/baseline-fold3.joblib",
+      "bytes": 6195,
+      "sha256": "69376396b866e0be72e7cf694e670a041f31065a19b9864ccb0ab426e5b536d9"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/baseline-fold4.joblib",
+      "bytes": 6195,
+      "sha256": "7739b6dabb7448db358d396b26c25dcbde4b0fc846117379abe51340faf9c112"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/central-fold0.joblib",
+      "bytes": 281585,
+      "sha256": "a34f8d8ad31a90747cdda53a83137a1c315bfe18fc1113a27c0155805159c8b1"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/central-fold1.joblib",
+      "bytes": 249809,
+      "sha256": "459f7d3f36284fca23b7b7bef6c97fb33d5817e3ba86e4fe8569c7d140008f5d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/central-fold2.joblib",
+      "bytes": 264337,
+      "sha256": "f4f431b79b7a5619a11820eaa9c61702a6964b8bd4ca565e7617938734280a33"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/central-fold3.joblib",
+      "bytes": 289793,
+      "sha256": "683e0d2c2aa6dfcf364ba4261ab5895f1340b227f5992c4d05f292b3d64b3b2a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/central-fold4.joblib",
+      "bytes": 235761,
+      "sha256": "7c4fb521150f28033c7d9e5c0e0e4a80ce6494dbacb4e06a52aaaceef0822b39"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-baseline-fold0.joblib",
+      "bytes": 6195,
+      "sha256": "9c5b72b356cab33befe8b3c71cbee3e54953d63d6a52e1a75fb1ab48c754855a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-baseline-fold1.joblib",
+      "bytes": 6195,
+      "sha256": "4a4a6c03d206f68151aef570ed4fd1a44af63dc377d87aef2dcc4f721851e781"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-baseline-fold2.joblib",
+      "bytes": 6195,
+      "sha256": "52b625f9b37d36f8eacbd7f18ecbc016cefc2f926fe0d2c3058be3585d9a33e4"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-baseline-fold3.joblib",
+      "bytes": 6195,
+      "sha256": "f6113b6ff1d3dfa804af39a4e141b48c0beb175270fc0c07a912e66f024f4a1c"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-baseline-fold4.joblib",
+      "bytes": 6195,
+      "sha256": "04f65409a80081b0fd48b4c818bc7298e43073a2d3f8580832a5f807aa648b34"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-class_weighted-fold0.joblib",
+      "bytes": 6195,
+      "sha256": "94a643dd11e8a87228ec36253669168bbfbc4218848a11baf204e32c661109b5"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-class_weighted-fold1.joblib",
+      "bytes": 6195,
+      "sha256": "ab28d3e5f1932110306b7b366e2f9157b79f7923f02e3d823b63b82e5c7eb1e2"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-class_weighted-fold2.joblib",
+      "bytes": 6195,
+      "sha256": "33723580b922197b1aec4283d5950f04ad3c61b10ca1ff81510ec5e9ec496688"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-class_weighted-fold3.joblib",
+      "bytes": 6195,
+      "sha256": "cc193f6cdb11eed47f0c51e429d16f5140ff3390b14c7383d74fdb9f9d6cc06a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-class_weighted-fold4.joblib",
+      "bytes": 6195,
+      "sha256": "16dcd7688e7b501b6a73693f804191e04b77fe026640d4b318eadc68fea5247d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-compact_regularized-fold0.joblib",
+      "bytes": 3827,
+      "sha256": "8a635d3f06616051b7bdb4a93ed08fe54f0f14c5b25673717bc4f4a1e38f7c7d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-compact_regularized-fold1.joblib",
+      "bytes": 3827,
+      "sha256": "610b5d1c599e9da137bab21698dfd9e3778818755c130767df87247805d2f2af"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-compact_regularized-fold2.joblib",
+      "bytes": 3827,
+      "sha256": "c44f9fc05d60ff515e2d1ee73053da88a62fc31c5c27c30e015ab12faef59fe5"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-compact_regularized-fold3.joblib",
+      "bytes": 3827,
+      "sha256": "d7cbcb835c07443a6a2b2c828979c1b52db665a1115243c40f8a2f2d27af0380"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-compact_regularized-fold4.joblib",
+      "bytes": 3827,
+      "sha256": "ef7e08b185588cf32cd9efc8423b7e142b9be8057e54fc8a50d55889758d2e3c"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-fedavg_hinges-fold0.joblib",
+      "bytes": 26803,
+      "sha256": "34c40b3c3f53b2db7332e5dd0702137824c931e6155fc2c9de2c9b4e24330ab1"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-fedavg_hinges-fold1.joblib",
+      "bytes": 26803,
+      "sha256": "63ea612dfff1a5d0959948e346c8002b70cad88d2e1ba8688322afadcce04e81"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-fedavg_hinges-fold2.joblib",
+      "bytes": 26803,
+      "sha256": "c15b2430966febafe66edecb628810550ae99e71e8fe4662a7db61dfe2c7ae9d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-fedavg_hinges-fold3.joblib",
+      "bytes": 26803,
+      "sha256": "c0cc3bab63b214a8c2d3f32247f87f61057825443b550c1682b4d93a50a12cd7"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/inner-fedavg_hinges-fold4.joblib",
+      "bytes": 26803,
+      "sha256": "20f1405e743679fb4b376d4df9d83b697ea6d0d6bd14d0cc491679e9e8f72240"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/selected-fold0.joblib",
+      "bytes": 26824,
+      "sha256": "09b3f7d336efac27c1f7d4ecb08a14a78081897508487cc51ece8f47b9d886fe"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/selected-fold1.joblib",
+      "bytes": 26824,
+      "sha256": "984cd2f207b5eae360f7abbe3465dfeb1f74629f009092fcb22ee8563a26cd8a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/selected-fold2.joblib",
+      "bytes": 3848,
+      "sha256": "7c27e9ba0d24341e393568ced5e1b3d13fad3fa413c769b9502c68c9ed4da559"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/selected-fold3.joblib",
+      "bytes": 6287,
+      "sha256": "8ba2a8ad27e6571b8f0c04a438ef1fff2bde55eb320fbca5a74b8f4d67b15702"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/with_hba1c/selected-fold4.joblib",
+      "bytes": 6287,
+      "sha256": "dd253290da835089513a18c2497b8efaeb9614efb95596df8f73c97fc6f36e3f"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/baseline-fold0.joblib",
+      "bytes": 6035,
+      "sha256": "749d88e8500af8700b164b826a694b76740a8e59665838777832b9ba45d6170d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/baseline-fold1.joblib",
+      "bytes": 6035,
+      "sha256": "202fcc0b4c207cae06eeed8569e319614332efa7e8692ebf89fccdae8d777d60"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/baseline-fold2.joblib",
+      "bytes": 6035,
+      "sha256": "29fcb450dac8bfa22b78292d1822c6d80e635d506b2326bc5795aaad52ee8768"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/baseline-fold3.joblib",
+      "bytes": 6035,
+      "sha256": "f7caf0bc63d7658354501670ed68e542c1f680bef221cb300117819201f00f01"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/baseline-fold4.joblib",
+      "bytes": 6035,
+      "sha256": "3dda6e30acf623761757ac24cc63790a9c76aad04bdad7280a7d86b5604b786c"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/central-fold0.joblib",
+      "bytes": 314897,
+      "sha256": "84f00d281fe508663d317c60fe7af51a420e37c342e3edcf65e47264694ebfff"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/central-fold1.joblib",
+      "bytes": 320321,
+      "sha256": "9047f5ab7a56f6f0db69eb359cfb55d3859cde46794475523f3784cf6755fc3c"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/central-fold2.joblib",
+      "bytes": 316529,
+      "sha256": "36efc764d2449d41e5c0c7500af2c1f71860cd893c653a11c754c0af9798afb2"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/central-fold3.joblib",
+      "bytes": 315393,
+      "sha256": "fb41192bc07f6d52116594f977a0fbb9d7a262bdca78279132144dbeb0dcec41"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/central-fold4.joblib",
+      "bytes": 291489,
+      "sha256": "2ce68f95cd6be79df1b97f4aeeeaf4a5612a67cbb99a6f8be3675b523208464a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-baseline-fold0.joblib",
+      "bytes": 6035,
+      "sha256": "c9ef3eba6bb799a80784ac120cb530468c245802084d06e09dfefade25b0eb99"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-baseline-fold1.joblib",
+      "bytes": 6035,
+      "sha256": "156c312612bb6611e843c9fd82e79755999b2a2852fd6a947bebfd82e6bc3728"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-baseline-fold2.joblib",
+      "bytes": 6035,
+      "sha256": "b436a5b084a4e585d3bef2eafe03fec68bfa9176dc2b4f6b9c873f57407c153f"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-baseline-fold3.joblib",
+      "bytes": 6035,
+      "sha256": "cf6a7605186104590917b719049c19fc9400e20ae1dbf95735d428cc23f779be"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-baseline-fold4.joblib",
+      "bytes": 6035,
+      "sha256": "51cc5fab2aa1d74a59505235f8aa6f38f975e83a345c4813aca4c4ada1140ae9"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-class_weighted-fold0.joblib",
+      "bytes": 6035,
+      "sha256": "b4f3ea00522ec27f54171d4990fd49bac6c076c524f31c2fbbbb7579c3d15e1a"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-class_weighted-fold1.joblib",
+      "bytes": 6035,
+      "sha256": "0ed9f7de9c70b71346b8677cafd0027b6ef2118f06db22ffeadde803ed3631bb"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-class_weighted-fold2.joblib",
+      "bytes": 6035,
+      "sha256": "e1b52b600a49d6ba2ee5bb0fbd9707e0c3b5dd860189e1cd535ae68b7a3a53dd"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-class_weighted-fold3.joblib",
+      "bytes": 6035,
+      "sha256": "5984d02c4e75c2c0c105b3db0d832d3c549e40d1dc3e47c5f7845c37a9dd3715"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-class_weighted-fold4.joblib",
+      "bytes": 6035,
+      "sha256": "7e9342a367d48c9d2dbe1ae18fdf0baf3888c6b78aa9d84686b9177213d46e61"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-compact_regularized-fold0.joblib",
+      "bytes": 3731,
+      "sha256": "3cf1967dcd9fba24979075038197174dac6fe2ec6ec8ff984a347f7776a6e8c4"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-compact_regularized-fold1.joblib",
+      "bytes": 3731,
+      "sha256": "51fd21c63ddf16a05e61a977b812f3091f28d4e370df9f5f4c912a3b0340f7d8"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-compact_regularized-fold2.joblib",
+      "bytes": 3731,
+      "sha256": "0df79e3e95384191d478f2d187efc3701f372cdaa22e605ff49ad48079397070"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-compact_regularized-fold3.joblib",
+      "bytes": 3731,
+      "sha256": "9b09de874c6116c69b1afcc026084aceccd38b1f0fb856c895848d2de371cc0d"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-compact_regularized-fold4.joblib",
+      "bytes": 3731,
+      "sha256": "c309f5beba57654e45f6e33d43badec2fa93fb4be51b7d114d2416e53d308720"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-fedavg_hinges-fold0.joblib",
+      "bytes": 25235,
+      "sha256": "5770b2abd2b4ea7e1cd42abd76ae10a6c07906ea973647a875cb55c5061e6092"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-fedavg_hinges-fold1.joblib",
+      "bytes": 25235,
+      "sha256": "ec94fae0b669594e3149333f883f0355fdb552af1f45d445650a2be50380a361"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-fedavg_hinges-fold2.joblib",
+      "bytes": 25235,
+      "sha256": "75bd493975c7a8b393c9d0200c0a37232d4931fdc96916ca64d51ab0422b7bf0"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-fedavg_hinges-fold3.joblib",
+      "bytes": 25235,
+      "sha256": "f097252cf1d87f086c59793de7148ab670203f8dca05e0da7b8fac45256e5724"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/inner-fedavg_hinges-fold4.joblib",
+      "bytes": 25235,
+      "sha256": "f259f940a36bf0708a6ba5339725cfc67535554c4f81c765bd82e3284fa56e24"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/selected-fold0.joblib",
+      "bytes": 3752,
+      "sha256": "0bc08eef68a59514bc9f3f862d8ab514ecaf5f13d59395d449a7b7b511fdebef"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/selected-fold1.joblib",
+      "bytes": 25256,
+      "sha256": "ef5a54317097543939dc7dc527bfd7ba5504206bafec051121dc035273f41da5"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/selected-fold2.joblib",
+      "bytes": 6111,
+      "sha256": "8d7eddf148eed46602e9bebbd4a9d53cd1796bf7fd0305a66b622c567dd04944"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/selected-fold3.joblib",
+      "bytes": 6111,
+      "sha256": "c1deaaa29e7bd9ae5e3bf21a2a9e18c2a5734002a773eee6dec6bdc1b3aad955"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-bounded-v1/without_hba1c/selected-fold4.joblib",
+      "bytes": 6111,
+      "sha256": "020b8c4cfe447505e2c5d50532eb9682aa341083ebaace56e7f7ad11613f3e0b"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-dp-v1-20261206/dp-noise-0.8.pt",
+      "bytes": 28369,
+      "sha256": "d120cdd1e6b1311768a2365e34dbb95370f15e01a539c6d0d6d5951be95cb5f1"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-dp-v1-20261206/dp-noise-1.2.pt",
+      "bytes": 28369,
+      "sha256": "f82003f4e5a7b08f590dd7b20cc070413d4b1bc66d5fee570c1e0d5033cc9588"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-dp-v1-20261206/dp-noise-2.0.pt",
+      "bytes": 28369,
+      "sha256": "549b7f521ade19d332ab9d0a84e466eb9b98ec062ee85e150109bceafa55cf98"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-final-v1/pipeline.joblib",
+      "bytes": 50942,
+      "sha256": "79f89e9d96cd6e3ac84e24200a7d9fb8d3bbdb3bc57367a4666b9c49ce6dcada"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/centralized-20261205-parameters.npy",
+      "bytes": 48776,
+      "sha256": "90724e0c0e4f5732bab37a50a5d0ea1cbaa456b7c089cb1158970a1fd8e6276b"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/centralized-20261206-parameters.npy",
+      "bytes": 48776,
+      "sha256": "bbf2bb253f08dc9eb50fac91ae7a3cea5878e18855b46ce8ffab37b090dcbe69"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/centralized-20261207-parameters.npy",
+      "bytes": 48776,
+      "sha256": "4bab3077438443bad9f856d8a657aaedb38f3189fc296e3fcfd0ace20c810f27"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/iid_fedavg-20261205-parameters.npy",
+      "bytes": 48776,
+      "sha256": "40e1f180eafda010f8092b65449feb3456acbef9f1518fb6912ad9f1262c1126"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/iid_fedavg-20261206-parameters.npy",
+      "bytes": 48776,
+      "sha256": "4acd170818ce88fb95b0e239ca2cc4121721da71d52664c6c09c6b68dd2ae4bb"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/iid_fedavg-20261207-parameters.npy",
+      "bytes": 48776,
+      "sha256": "230a1a0e2673a16d4fb881cd95a927a7796a89231d3c0eb7c3e7e7ee4d01e5b7"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/local_only-20261205-parameters.npy",
+      "bytes": 194720,
+      "sha256": "f0dab863c7ebd868a61ce215529fd63019a9dc1811229d55a73278409a7f2451"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/local_only-20261206-parameters.npy",
+      "bytes": 194720,
+      "sha256": "4b48f997cc5ca9516037e86c0436002bca0c949c7410fe86535dc71fb7718987"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/local_only-20261207-parameters.npy",
+      "bytes": 194720,
+      "sha256": "af4cc6263866fc4da6850be3bcac099aab24451e53271455330743bcb27eb6a0"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/non_iid_fedavg-20261205-parameters.npy",
+      "bytes": 48776,
+      "sha256": "2abfcb9ddd078dae5797bda01292daa3f1be70ecc63f298df28f6b9cf47d9935"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/non_iid_fedavg-20261206-parameters.npy",
+      "bytes": 48776,
+      "sha256": "4b1c20ce3d3ae647d9169aa9b231ad95f49aa3c587fd5d9cc8e891af83d62188"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/non_iid_fedavg-20261207-parameters.npy",
+      "bytes": 48776,
+      "sha256": "4f62309848b5d77f873043ecfa5585396da23dd7515318748371a105b89bb122"
+    },
+    {
+      "path": "backend/ml-service/research/runs/iraqi-matched-v1-20261206/selected_http-20261205-parameters.npy",
+      "bytes": 48776,
+      "sha256": "40e1f180eafda010f8092b65449feb3456acbef9f1518fb6912ad9f1262c1126"
+    },
+    {
+      "path": "tmp/iraqi-real-stack-EPO6ti/models/network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb/pipeline.joblib",
+      "bytes": 51906,
+      "sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc"
+    }
+  ]
+}

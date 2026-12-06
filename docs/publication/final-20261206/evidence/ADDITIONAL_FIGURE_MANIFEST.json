@@ -1,0 +1,34 @@
+[
+  {
+    "name": "13-dp-privacy-utility",
+    "caption": "Three predetermined runs. Non-private encoder differs; utility differences do not isolate Gaussian noise. No test-based selection."
+  },
+  {
+    "name": "14-dp-privacy-expenditure",
+    "caption": "Accountants persist over13rounds. All-three release uses sequential composition of histories and parallel composition across fixed disjoint public clients, conditional on public metadata."
+  },
+  {
+    "name": "15-dp-convergence",
+    "caption": "No private training loss released. Public held-out convergence plotted after fixed configurations;no model/round/threshold selection."
+  },
+  {
+    "name": "16-system-architecture",
+    "caption": "Actual implemented services. Browser upload simulations and batch inference receive raw inputs;independent training routes do not send raw CSV rows."
+  },
+  {
+    "name": "17-hospital-workflow",
+    "caption": "Versioned encoder/architecture and base-model hashes must match;sample counts determine parameter averaging weights. Final candidate is not automatically activated."
+  },
+  {
+    "name": "18-application-federation",
+    "caption": "Actual isolated local application:completed13-round federation and aggregation inspector. Raster screenshot embedded in SVG;not an invented vector reconstruction. Test data only,not a public release screenshot."
+  },
+  {
+    "name": "19-application-shap",
+    "caption": "Actual isolated local application:owned assessment,KernelSHAP attribution and provenance/export. Raster screenshot embedded in SVG;not an invented vector reconstruction. Test data only,not a public release screenshot."
+  },
+  {
+    "name": "20-application-zip",
+    "caption": "Actual isolated local application:ZIP batch inference and class-wise results. Raster screenshot embedded in SVG;not an invented vector reconstruction. Test data only,not a public release screenshot."
+  }
+]

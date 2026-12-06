@@ -1,0 +1,132 @@
+{
+  "complete": true,
+  "model_id": "network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb",
+  "model_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+  "reference_sha256": "03f539eab2611a60782329e29e6f11168eef9187255be6b970b1503bbd1300f1",
+  "method": "Kernel SHAP, raw clinical coalitions with deterministic re-encoding; 512 samples, identity probability link, no L1 feature selection",
+  "global_scope": "All 199 frozen held-out records; explanation evaluation only, not model selection",
+  "global_importance": [
+    {
+      "feature": "HbA1c",
+      "mean_absolute_shap": 0.13931070623077654
+    },
+    {
+      "feature": "BMI",
+      "mean_absolute_shap": 0.13008783147749986
+    },
+    {
+      "feature": "Chol",
+      "mean_absolute_shap": 0.04163443477759241
+    },
+    {
+      "feature": "AGE",
+      "mean_absolute_shap": 0.04090707443313626
+    },
+    {
+      "feature": "TG",
+      "mean_absolute_shap": 0.015804644270634154
+    },
+    {
+      "feature": "LDL",
+      "mean_absolute_shap": 0.012101544827722069
+    },
+    {
+      "feature": "Urea",
+      "mean_absolute_shap": 0.010845782921589558
+    },
+    {
+      "feature": "HDL",
+      "mean_absolute_shap": 0.008458470730360336
+    },
+    {
+      "feature": "Gender",
+      "mean_absolute_shap": 0.007849329899221403
+    },
+    {
+      "feature": "Cr",
+      "mean_absolute_shap": 0.005438399617799034
+    },
+    {
+      "feature": "VLDL",
+      "mean_absolute_shap": 0.004060350802978264
+    }
+  ],
+  "base_value": 0.7795705044089976,
+  "max_additivity_error": 2.5934115965853266e-16,
+  "background_train_only_verified": true,
+  "duration_seconds": 29.27981379999983,
+  "examples": {
+    "true_positive": {
+      "available": true,
+      "source_row": 160,
+      "known_label": 1,
+      "prediction": 1,
+      "probability": 0.9999999997152174,
+      "base_value": 0.7795705044089976,
+      "shap_values": {
+        "Gender": -0.00039872638386952305,
+        "AGE": 0.000310387199367942,
+        "Urea": 0.004272154178666318,
+        "Cr": -0.002877871616853085,
+        "HbA1c": 0.15215131474452898,
+        "Chol": -0.03572429905620395,
+        "TG": -0.004487480014645121,
+        "HDL": 0.004789943889776666,
+        "LDL": -0.006674943949566979,
+        "VLDL": 0.029983618060614663,
+        "BMI": 0.07908539825440389
+      },
+      "additivity_error": 0.0
+    },
+    "false_negative": {
+      "available": true,
+      "source_row": 172,
+      "known_label": 1,
+      "prediction": 0,
+      "probability": 0.21810298915578377,
+      "base_value": 0.7795705044089976,
+      "shap_values": {
+        "Gender": 0.04612991925810148,
+        "AGE": -0.07746626885750853,
+        "Urea": -0.016327895046776748,
+        "Cr": 0.030191912456787113,
+        "HbA1c": -0.2486890043251616,
+        "Chol": -0.07802536103746,
+        "TG": 0.02177751180184585,
+        "HDL": 0.021550669582078286,
+        "LDL": -0.02267978386576692,
+        "VLDL": -0.0030279911985117438,
+        "BMI": -0.23490122402084096
+      },
+      "additivity_error": 2.7755575615628914e-17
+    },
+    "false_positive": {
+      "available": true,
+      "source_row": 95,
+      "known_label": 0,
+      "prediction": 1,
+      "probability": 0.9928050296527011,
+      "base_value": 0.7795705044089976,
+      "shap_values": {
+        "Gender": -0.0016782875710395777,
+        "AGE": -0.03260739503615939,
+        "Urea": 0.5492625305378861,
+        "Cr": -0.010248662873924357,
+        "HbA1c": -0.1305635756526409,
+        "Chol": -0.05549842393005212,
+        "TG": -0.010096944382102707,
+        "HDL": 0.0019599558543078126,
+        "LDL": -0.020703833939802987,
+        "VLDL": 0.0011626024778362545,
+        "BMI": -0.07775344024060454
+      },
+      "additivity_error": 0.0
+    }
+  },
+  "limitations": [
+    "Approximate coalition sampling; additive reconstruction does not prove attribution stability.",
+    "Correlated clinical variables and background distribution affect attribution.",
+    "No causal or clinical conclusions."
+  ],
+  "publication_filter": "Clinical input fields omitted; original immutable research artifact retained locally. SHAP CSV contains attributions, not patient measurements."
+}

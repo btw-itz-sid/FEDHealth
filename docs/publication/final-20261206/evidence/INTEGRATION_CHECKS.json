@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "checks": {
+    "migrations": true,
+    "browser_login": true,
+    "frontend_session_creation": true,
+    "cross_language_initialization": true,
+    "invalid_hospital_key_rejected": true,
+    "vite_client_route_proxy": true,
+    "inflight_api_restart_recovery": true,
+    "local_backpropagation": true,
+    "all_6081_parameters_aggregation": true,
+    "global_redistribution": true,
+    "postgres_rounds_persisted": 13,
+    "frontend_aggregation_inspector": true,
+    "inactive_candidate_database_artifact": true,
+    "postgres_ml_api_restart_prediction_parity": true,
+    "frontend_all_parameter_inspector": true,
+    "frontend_registry_provenance": true,
+    "frontend_iraqi_assessment": true,
+    "frontend_csv_batch_classwise_metrics": true,
+    "frontend_zip_batch_classwise_metrics": true,
+    "browser_uncaught_errors": 0,
+    "final_candidate_inactive": true
+  },
+  "model_id": "network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb",
+  "network_metrics": {
+    "accuracy": 0.9447236180904522,
+    "precision": 0.9757575757575757,
+    "recall": 0.9583333333333334,
+    "f1": 0.9669669669669669,
+    "specificity": 0.8709677419354839,
+    "balanced_accuracy": 0.9146505376344086,
+    "roc_auc": 0.983678955453149,
+    "average_precision": 0.9970956297551272,
+    "log_loss": 0.1474367197742863,
+    "confusion_matrix": [
+      [
+        27,
+        4
+      ],
+      [
+        7,
+        161
+      ]
+    ],
+    "per_class": {
+      "N_or_P": {
+        "precision": 0.7941176470588235,
+        "recall": 0.8709677419354839,
+        "f1-score": 0.8307692307692308,
+        "support": 31
+      },
+      "Y": {
+        "precision": 0.9757575757575757,
+        "recall": 0.9583333333333334,
+        "f1-score": 0.9669669669669669,
+        "support": 168
+      },
+      "accuracy": 0.9447236180904522,
+      "macro avg": {
+        "precision": 0.8849376114081996,
+        "recall": 0.9146505376344086,
+        "f1-score": 0.8988680988680988,
+        "support": 199
+      },
+      "weighted avg": {
+        "precision": 0.9474619084728454,
+        "recall": 0.9447236180904522,
+        "f1-score": 0.9457502341924452,
+        "support": 199
+      }
+    },
+    "samples": 199,
+    "threshold": 0.5,
+    "evaluation_scope": "Actual four-process HTTP FedAvg; frozen outer fold-0 groups; public reference development encoder; no test selection",
+    "model_id": "network_fedavg_fc6e1a60c1e14609b95db03da41dc5cb",
+    "protocol_id": "iraqi-research-mlp-fedavg-v2",
+    "prediction_reload_parity": true,
+    "encoder_exact_parity": true
+  }
+}

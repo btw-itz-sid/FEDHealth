@@ -1,0 +1,10 @@
+{
+  "dataset_sha256": "c1ea1cdd46f83eaac2eb1236fc2eed0629a0249e1e62ad5cd3289bd5804c715a",
+  "protocol_sha256": "d4413b40e7bc5d4a546934e752720ea07f1f2cc6046c1ac20b01b17615a004dd",
+  "split_sha256": "997d97767e638db1aa86df2deed30501f89e043b0a31e5898b4c42efe5d1df50",
+  "checkpoint_source": "with_hba1c/selected-fold0.joblib",
+  "freeze_record_sha256": "7774e224f88dbbfcd10e589b33ced02be12e0d8fc31ec48197980cb104b5b967",
+  "fold": 0,
+  "test_indices_sha256": "f25ce9cedc1d6f69a741c14bd42c7c87ac0df2b83f6d740b86f246bf7e769e39",
+  "metrics_scope": "fold-0 held-out groups only; do not substitute pooled five-fold procedure metrics"
+}

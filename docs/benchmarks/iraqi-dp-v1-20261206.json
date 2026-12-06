@@ -1,0 +1,554 @@
+{
+  "complete": true,
+  "results": [
+    {
+      "method": "dp_fedavg_noise_0.8",
+      "noise_multiplier": 0.8,
+      "metrics": {
+        "accuracy": 0.8442211055276382,
+        "precision": 0.8442211055276382,
+        "recall": 1.0,
+        "f1": 0.9155313351498637,
+        "specificity": 0.0,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.9775345622119817,
+        "average_precision": 0.9960181252007694,
+        "log_loss": 0.27523077464338763,
+        "confusion_matrix": [
+          [
+            0,
+            31
+          ],
+          [
+            0,
+            168
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.8442211055276382,
+            "recall": 1.0,
+            "f1-score": 0.9155313351498637,
+            "support": 168.0
+          },
+          "accuracy": 0.8442211055276382,
+          "macro avg": {
+            "precision": 0.4221105527638191,
+            "recall": 0.5,
+            "f1-score": 0.45776566757493187,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.7127092750183077,
+            "recall": 0.8442211055276382,
+            "f1-score": 0.7729108759054125,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9155313351498637,
+        "minority_f1": 0.0,
+        "macro_f1": 0.45776566757493187,
+        "pr_auc_trapezoid": 0.9960034646327807
+      },
+      "epsilon": 23.58006560237989,
+      "delta": 1e-05,
+      "training_seconds": 39.979944100000466,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "scope": "Logical float64 serialization budget equivalent to network protocol; offline run does not send HTTP traffic."
+      },
+      "client_accounting": [
+        {
+          "hospital": "A",
+          "records": 199,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 23.58006560237989,
+          "history": [
+            [
+              0.8,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "B",
+          "records": 200,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 23.58006560237989,
+          "history": [
+            [
+              0.8,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "C",
+          "records": 203,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 23.58006560237989,
+          "history": [
+            [
+              0.8,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "D",
+          "records": 199,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 23.58006560237989,
+          "history": [
+            [
+              0.8,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        }
+      ],
+      "checkpoint": "backend\\ml-service\\research\\runs\\iraqi-dp-v1-20261206\\dp-noise-0.8.pt",
+      "checkpoint_sha256": "d120cdd1e6b1311768a2365e34dbb95370f15e01a539c6d0d6d5951be95cb5f1",
+      "prediction_reload_max_error": 0.0,
+      "aggregation_max_error": 0.0,
+      "status": "inactive_offline_research_candidate"
+    },
+    {
+      "method": "dp_fedavg_noise_1.2",
+      "noise_multiplier": 1.2,
+      "metrics": {
+        "accuracy": 0.8442211055276382,
+        "precision": 0.8442211055276382,
+        "recall": 1.0,
+        "f1": 0.9155313351498637,
+        "specificity": 0.0,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.9731182795698925,
+        "average_precision": 0.9951289704770508,
+        "log_loss": 0.3296429631721728,
+        "confusion_matrix": [
+          [
+            0,
+            31
+          ],
+          [
+            0,
+            168
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.8442211055276382,
+            "recall": 1.0,
+            "f1-score": 0.9155313351498637,
+            "support": 168.0
+          },
+          "accuracy": 0.8442211055276382,
+          "macro avg": {
+            "precision": 0.4221105527638191,
+            "recall": 0.5,
+            "f1-score": 0.45776566757493187,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.7127092750183077,
+            "recall": 0.8442211055276382,
+            "f1-score": 0.7729108759054125,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9155313351498637,
+        "minority_f1": 0.0,
+        "macro_f1": 0.45776566757493187,
+        "pr_auc_trapezoid": 0.9951094111548889
+      },
+      "epsilon": 11.18134519419304,
+      "delta": 1e-05,
+      "training_seconds": 22.226115699999355,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "scope": "Logical float64 serialization budget equivalent to network protocol; offline run does not send HTTP traffic."
+      },
+      "client_accounting": [
+        {
+          "hospital": "A",
+          "records": 199,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 11.18134519419304,
+          "history": [
+            [
+              1.2,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "B",
+          "records": 200,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 11.18134519419304,
+          "history": [
+            [
+              1.2,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "C",
+          "records": 203,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 11.18134519419304,
+          "history": [
+            [
+              1.2,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "D",
+          "records": 199,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 11.18134519419304,
+          "history": [
+            [
+              1.2,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        }
+      ],
+      "checkpoint": "backend\\ml-service\\research\\runs\\iraqi-dp-v1-20261206\\dp-noise-1.2.pt",
+      "checkpoint_sha256": "f82003f4e5a7b08f590dd7b20cc070413d4b1bc66d5fee570c1e0d5033cc9588",
+      "prediction_reload_max_error": 0.0,
+      "aggregation_max_error": 0.0,
+      "status": "inactive_offline_research_candidate"
+    },
+    {
+      "method": "dp_fedavg_noise_2.0",
+      "noise_multiplier": 2.0,
+      "metrics": {
+        "accuracy": 0.8442211055276382,
+        "precision": 0.8442211055276382,
+        "recall": 1.0,
+        "f1": 0.9155313351498637,
+        "specificity": 0.0,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.973310291858679,
+        "average_precision": 0.9952837518523847,
+        "log_loss": 0.3771909241774799,
+        "confusion_matrix": [
+          [
+            0,
+            31
+          ],
+          [
+            0,
+            168
+          ]
+        ],
+        "per_class": {
+          "N_or_P": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 31.0
+          },
+          "Y": {
+            "precision": 0.8442211055276382,
+            "recall": 1.0,
+            "f1-score": 0.9155313351498637,
+            "support": 168.0
+          },
+          "accuracy": 0.8442211055276382,
+          "macro avg": {
+            "precision": 0.4221105527638191,
+            "recall": 0.5,
+            "f1-score": 0.45776566757493187,
+            "support": 199.0
+          },
+          "weighted avg": {
+            "precision": 0.7127092750183077,
+            "recall": 0.8442211055276382,
+            "f1-score": 0.7729108759054125,
+            "support": 199.0
+          }
+        },
+        "samples": 199,
+        "threshold": 0.5,
+        "positive_f1": 0.9155313351498637,
+        "minority_f1": 0.0,
+        "macro_f1": 0.45776566757493187,
+        "pr_auc_trapezoid": 0.9952655271814146
+      },
+      "epsilon": 5.203827852357495,
+      "delta": 1e-05,
+      "training_seconds": 14.372516100000212,
+      "communication": {
+        "training_parameter_bytes": 5059392,
+        "scope": "Logical float64 serialization budget equivalent to network protocol; offline run does not send HTTP traffic."
+      },
+      "client_accounting": [
+        {
+          "hospital": "A",
+          "records": 199,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 5.203827852357495,
+          "history": [
+            [
+              2.0,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "B",
+          "records": 200,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 5.203827852357495,
+          "history": [
+            [
+              2.0,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "C",
+          "records": 203,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 5.203827852357495,
+          "history": [
+            [
+              2.0,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        },
+        {
+          "hospital": "D",
+          "records": 199,
+          "sample_rate": 0.14285714285714285,
+          "steps": 182,
+          "epsilon": 5.203827852357495,
+          "history": [
+            [
+              2.0,
+              0.14285714285714285,
+              182
+            ]
+          ]
+        }
+      ],
+      "checkpoint": "backend\\ml-service\\research\\runs\\iraqi-dp-v1-20261206\\dp-noise-2.0.pt",
+      "checkpoint_sha256": "549b7f521ade19d332ab9d0a84e466eb9b98ec062ee85e150109bceafa55cf98",
+      "prediction_reload_max_error": 0.0,
+      "aggregation_max_error": 0.0,
+      "status": "inactive_offline_research_candidate"
+    }
+  ],
+  "combined_three_runs": {
+    "epsilon": 28.03177307735585,
+    "delta": 1e-05,
+    "clients": [
+      {
+        "hospital": "A",
+        "epsilon": 28.03177307735585,
+        "delta": 1e-05,
+        "steps": 546
+      },
+      {
+        "hospital": "B",
+        "epsilon": 28.03177307735585,
+        "delta": 1e-05,
+        "steps": 546
+      },
+      {
+        "hospital": "C",
+        "epsilon": 28.03177307735585,
+        "delta": 1e-05,
+        "steps": 546
+      },
+      {
+        "hospital": "D",
+        "epsilon": 28.03177307735585,
+        "delta": 1e-05,
+        "steps": 546
+      }
+    ]
+  },
+  "grouped_bootstrap_95ci": {
+    "dp_fedavg_noise_0.8": {
+      "accuracy": {
+        "lower": 0.7863217703349282,
+        "upper": 0.9045070224719101
+      },
+      "precision": {
+        "lower": 0.7863217703349282,
+        "upper": 0.9045070224719101
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "specificity": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "positive_f1": {
+        "lower": 0.8803808607740008,
+        "upper": 0.9498594755301605
+      },
+      "minority_f1": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "macro_f1": {
+        "lower": 0.4401904303870004,
+        "upper": 0.47492973776508024
+      },
+      "balanced_accuracy": {
+        "lower": 0.5,
+        "upper": 0.5
+      },
+      "roc_auc": {
+        "lower": 0.9552100113316965,
+        "upper": 0.9939316822912823
+      },
+      "average_precision": {
+        "lower": 0.9916556487692839,
+        "upper": 0.9991796203801067
+      }
+    },
+    "dp_fedavg_noise_1.2": {
+      "accuracy": {
+        "lower": 0.7863217703349282,
+        "upper": 0.9045070224719101
+      },
+      "precision": {
+        "lower": 0.7863217703349282,
+        "upper": 0.9045070224719101
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "specificity": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "positive_f1": {
+        "lower": 0.8803808607740008,
+        "upper": 0.9498594755301605
+      },
+      "minority_f1": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "macro_f1": {
+        "lower": 0.4401904303870004,
+        "upper": 0.47492973776508024
+      },
+      "balanced_accuracy": {
+        "lower": 0.5,
+        "upper": 0.5
+      },
+      "roc_auc": {
+        "lower": 0.9467235873450989,
+        "upper": 0.9930331772638407
+      },
+      "average_precision": {
+        "lower": 0.9896143921432312,
+        "upper": 0.9990943427326361
+      }
+    },
+    "dp_fedavg_noise_2.0": {
+      "accuracy": {
+        "lower": 0.7863217703349282,
+        "upper": 0.9045070224719101
+      },
+      "precision": {
+        "lower": 0.7863217703349282,
+        "upper": 0.9045070224719101
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "specificity": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "positive_f1": {
+        "lower": 0.8803808607740008,
+        "upper": 0.9498594755301605
+      },
+      "minority_f1": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "macro_f1": {
+        "lower": 0.4401904303870004,
+        "upper": 0.47492973776508024
+      },
+      "balanced_accuracy": {
+        "lower": 0.5,
+        "upper": 0.5
+      },
+      "roc_auc": {
+        "lower": 0.952763067061144,
+        "upper": 0.9927434863523572
+      },
+      "average_precision": {
+        "lower": 0.9905462499966198,
+        "upper": 0.9990120904535007
+      }
+    }
+  },
+  "privacy_claim": "Conditional mechanism accounting / noise-utility study; no end-to-end private data pipeline or cryptographic security guarantee",
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "opacus": "1.5.4",
+    "numpy": "2.5.4"
+  },
+  "protocol_sha256": "5a3c57ebc6a5074269f0fe2608f2a1104325be86b7860a04a34773b62868b471"
+}

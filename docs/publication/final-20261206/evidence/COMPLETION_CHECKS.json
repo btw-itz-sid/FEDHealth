@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "source_run": "result.json",
+  "no_retraining": true,
+  "checks": {
+    "real_login": true,
+    "valid_invalid_csv_and_preserved_bytes": true,
+    "dataset_after_logout_login": true,
+    "personal_role_isolation_and_no_self_promotion": true,
+    "isolated_custom_backup_restore": {
+      "counts": {
+        "users": 6,
+        "datasets": 6,
+        "ml_models": 1,
+        "federation_sessions": 1,
+        "predictions": 9,
+        "migrations": 6
+      },
+      "dump_sha256": "19657dd4eeae65e4d932c9e15b839a7534466add73398adf02467b46dc5053e5",
+      "verified_csv_bytes": true,
+      "production_backup": false
+    }
+  }
+}

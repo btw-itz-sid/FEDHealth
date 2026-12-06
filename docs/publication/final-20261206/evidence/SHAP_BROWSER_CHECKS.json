@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "source_run": "result.json",
+  "no_retraining": true,
+  "checks": {
+    "saved_assessment_shap_http": true,
+    "eleven_raw_clinical_groups": true,
+    "training_reference_size": 16,
+    "additivity_error": 7.28583859910259e-17,
+    "model_sha256": "2b42da81d65c7e8b10e3757ec6909eca106b4b90f59c46b33c64c699dd525edc",
+    "browser_export": true,
+    "browser_uncaught_errors": 0,
+    "candidate_returned_inactive": true,
+    "no_retraining": true
+  },
+  "windows_service_memory": [
+    {
+      "Id": 19824,
+      "ProcessName": "conhost",
+      "WorkingSet64": 7434240,
+      "PeakWorkingSet64": 7438336
+    },
+    {
+      "Id": 20024,
+      "ProcessName": "conhost",
+      "WorkingSet64": 7483392,
+      "PeakWorkingSet64": 7483392
+    },
+    {
+      "Id": 20392,
+      "ProcessName": "node",
+      "WorkingSet64": 103366656,
+      "PeakWorkingSet64": 157548544
+    },
+    {
+      "Id": 18844,
+      "ProcessName": "python",
+      "WorkingSet64": 229126144,
+      "PeakWorkingSet64": 231112704
+    },
+    {
+      "Id": 21304,
+      "ProcessName": "python",
+      "WorkingSet64": 4386816,
+      "PeakWorkingSet64": 4386816
+    }
+  ]
+}
