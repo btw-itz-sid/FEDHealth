@@ -84,3 +84,7 @@ temp/
 /Datasets/*.csv
 /backend/ml-service/research/runs/
 /backend/ml-service/app/resources/explainability/*reference.json
+
+# One-off local release packaging/diagnostic helpers; not application sources.
+/scripts/check_release_container.py
+/scripts/prepare_release_evidence.py

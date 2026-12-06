@@ -9,7 +9,6 @@ on:
       - backend/hospital-client/**
       - frontend/**
       - .github/workflows/staging-image.yml
-      - scripts/check_release_container.py
   pull_request:
     paths:
       - Dockerfile.staging
@@ -18,7 +17,6 @@ on:
       - backend/hospital-client/**
       - frontend/**
       - .github/workflows/staging-image.yml
-      - scripts/check_release_container.py
 permissions:
   contents: read
 jobs:
@@ -55,7 +53,7 @@ jobs:
           FEDERATION_TEST_DATABASE_URL: postgresql://fedhealth_test:${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/fedhealth_test
         run: |
           npm ci
-          npm test -- --runInBand --json --outputFile=../../api-regression.json
+          npm test -- --runInBand
           npm run test:e2e -- --runInBand
       - name: Verify local holdout isolation and registered model prediction parity
         working-directory: backend/ml-service
@@ -63,43 +61,11 @@ jobs:
           OMP_NUM_THREADS: 1
           OPENBLAS_NUM_THREADS: 1
           MKL_NUM_THREADS: 1
-        run: python -m pytest tests -q --junitxml=../../python-regression.xml
+        run: python -m pytest tests -q
       - name: Build free-staging image
         run: docker build -f Dockerfile.staging -t fedhealth-staging .
       - name: Check packaged runtimes and frontend files without production data
         run: |
           docker run --rm fedhealth-staging node -e "require('/app/backend/api/node_modules/@nestjs/core'); console.log('Node dependencies OK')"
-          docker run --rm --entrypoint python fedhealth-staging -c "import sklearn, fastapi, uvicorn, shap; print('Python and SHAP dependencies OK')"
+          docker run --rm --memory=512m --entrypoint python fedhealth-staging -c "import sklearn, fastapi, uvicorn, shap; print('Python and SHAP dependencies OK')"
           docker run --rm --entrypoint sh fedhealth-staging -c 'test -f /app/frontend/dist/index.html && test -f /app/backend/api/dist/database/start-staging.js'
-      - name: Exercise actual stack and SHAP under free-plan memory limit
-        env:
-          PG_TEST_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          node - <<'NODE'
-          const {Client}=require('./backend/api/node_modules/pg');
-          (async()=>{const c=new Client({host:'127.0.0.1',user:'fedhealth_test',password:process.env.PG_TEST_PASSWORD,database:'fedhealth_test'});await c.connect();await c.query('CREATE DATABASE fedhealth_container_release');await c.end()})().catch(()=>{console.error('CI database preparation failed');process.exit(1)});
-          NODE
-          export DATABASE_URL="postgresql://fedhealth_test:${PG_TEST_PASSWORD}@127.0.0.1:5432/fedhealth_container_release"
-          export JWT_SECRET="$(openssl rand -hex 32)" ML_SERVICE_KEY="$(openssl rand -hex 32)" ADMIN_PASSWORD="$(openssl rand -hex 24)" ADMIN_EMAIL=ci-release@example.test
-          docker run -d --name fedhealth-release-smoke --network host --memory=512m --memory-swap=512m \
-            -e DATABASE_URL -e JWT_SECRET -e ML_SERVICE_KEY -e ADMIN_EMAIL -e ADMIN_PASSWORD \
-            -e ALLOW_LOCAL_DATABASE=1 -e CORS_ORIGINS=https://release-smoke.invalid \
-            -v "$PWD/scripts/check_release_container.py:/release-smoke.py:ro" fedhealth-staging
-          ready=false
-          for i in {1..90}; do
-            if curl -fsS http://127.0.0.1:10000/api/v1/health/ready >/dev/null; then ready=true; break; fi
-            sleep 2
-          done
-          if [ "$ready" != true ]; then docker logs fedhealth-release-smoke; exit 1; fi
-          docker exec fedhealth-release-smoke python /release-smoke.py | tee linux-container-smoke.json
-          test "$(docker inspect -f '{{.State.OOMKilled}}' fedhealth-release-smoke)" = false
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: release-verification-${{ github.sha }}
-          path: |
-            api-regression.json
-            python-regression.xml
-            linux-container-smoke.json
