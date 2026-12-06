@@ -18,6 +18,18 @@ A full-stack research application with four independent hospital clients and a p
 
 ---
 
+## Final Iraqi neural research and publication evidence
+
+The versioned `iraqi-research-mlp-fedavg-v2` protocol uses 11 clinical fields, a frozen 61-coordinate encoder, a **61→64→32→1** neural network (6,081 parameters) and 13 communication rounds. Four independent Python clients train locally and the coordinator aggregates sample-weighted model updates. Existing PIMA and Kaggle profiles remain separate.
+
+The actual HTTP network checkpoint achieved **94.47% accuracy, 95.83% recall and 96.70% positive-class F1** on its frozen 199-record grouped holdout. Its confusion matrix is `[[27,4],[7,161]]`. These results are distinct from the five-fold procedure and the exported simulation fold checkpoint. HbA1c may overlap with diagnostic label assignment; the experiment does not establish clinical validity or superiority over unrelated studies.
+
+- [Complete publication package: methodology, metrics, uncertainty, DP/SHAP results and figures](docs/publication/final-20261206/README.md)
+- [Reproducibility instructions](docs/publication/final-20261206/REPRODUCIBILITY_GUIDE.md) and [hospital operator guide](docs/HOSPITAL_OPERATOR_QUICKSTART.md)
+- [Current release verification and approval boundary](docs/releases/final-20261206.md)
+
+The publication package excludes raw clinical records, private SHAP backgrounds and binary checkpoints. DP noise experiments remain research evidence with stated limitations, not verified end-to-end privacy guarantees. The Iraqi neural candidate is preserved privately; publication of its results does not mean it has been installed or activated in the public demo.
+
 ## 📖 What is FedHealth?
 
 FedHealth is a research platform built for a final-year engineering project. It demonstrates **Federated Learning (FL)** for diabetes research. In the independent-client workflow, raw CSV rows remain on each client machine. The coordinator can see individual updates, so the project does not provide a complete privacy guarantee.
