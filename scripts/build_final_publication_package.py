@@ -348,7 +348,7 @@ No raw datasets,patient reference rows,credentials,checkpoints,dependencies or d
             kwargs={'dpi':dpi} if dpi else {}
             if ext=='jpg':kwargs['pil_kwargs']={'quality':93}
             fig.savefig(OUT/'figures'/f'{name}.{ext}',bbox_inches='tight',**kwargs)
-        pdf.savefig(fig,bbox_inches='tight');plt.close(fig);new_manifest.append(dict(name=name,caption=caption))
+        pdf.savefig(fig,bbox_inches='tight',dpi=300);plt.close(fig);new_manifest.append(dict(name=name,caption=caption))
     fig,ax=plt.subplots(1,3,figsize=(12,3.6),layout='constrained');eps=[r['epsilon'] for r in dp['results']]
     for a,key,title in zip(ax,['accuracy','minority_f1','roc_auc'],['Accuracy','Minority F1','ROC-AUC']):
         a.plot(eps,[r['metrics'][key]*100 for r in dp['results']],'o-',color='#365e67')
