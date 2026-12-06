@@ -1,6 +1,6 @@
 # Public research release — current status, 6 December 2026
 
-The owner-approved release `f716d3b00625eb0b43400f9ca98500c309113382` is deployed at **https://fedhealth-demo.onrender.com**. The separately approved Iraqi neural model is now released and active: `iraqi-network-61-fc6e1a60c1e1`, protocol `iraqi-research-mlp-fedavg-v2`, architecture 61→64→32→1 (6,081 parameters).
+The current application commit `4998779a9f250250ae8cbee5ae2e509d4817995c` is deployed at **https://fedhealth-demo.onrender.com**. Render deployment `dep-dcadu3u8bjmc739pllk0` succeeded; both Linux CI runs for this commit passed. The separately approved Iraqi neural model is released and active: `iraqi-network-61-fc6e1a60c1e1`, protocol `iraqi-research-mlp-fedavg-v2`, architecture 61→64→32→1 (6,081 parameters).
 
 Its frozen 199-record grouped holdout yielded **94.47% accuracy, 97.58% precision, 95.83% recall, 96.70% positive F1 and 98.37% ROC-AUC**, confusion matrix `[[27,4],[7,161]]`. These are saved checkpoint results, not the five-fold procedure or a newly collected public clinical evaluation. [Current release and backup verification](releases/final-20261206.md) records the exact scope and remaining limits.
 
