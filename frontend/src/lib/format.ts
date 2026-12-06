@@ -54,7 +54,7 @@ export function modelMethodLabel(method?: string): string {
 export function modelLabel(model: { trainingMethod?: string; modelType?: string }): string {
   const type = model.modelType ?? '';
   const family =
-    type === 'federated_mlp' ? 'Neural network'
+    type === 'federated_mlp' || type === 'fedavg_iraqi_mlp' ? 'Neural network'
     : type === 'fixed_binned_logistic_regression' ? 'Binned logistic regression'
     : type === 'fixed_spline_logistic_regression' ? 'Spline logistic regression'
     : /logistic/i.test(type) ? 'Logistic regression'

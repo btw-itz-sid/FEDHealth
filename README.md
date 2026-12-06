@@ -28,7 +28,7 @@ The actual HTTP network checkpoint achieved **94.47% accuracy, 95.83% recall and
 - [Reproducibility instructions](docs/publication/final-20261206/REPRODUCIBILITY_GUIDE.md) and [hospital operator guide](docs/HOSPITAL_OPERATOR_QUICKSTART.md)
 - [Current release verification and approval boundary](docs/releases/final-20261206.md)
 
-The publication package excludes raw clinical records, private SHAP backgrounds and binary checkpoints. DP noise experiments remain research evidence with stated limitations, not verified end-to-end privacy guarantees. The Iraqi neural candidate is preserved privately; publication of its results does not mean it has been installed or activated in the public demo.
+The publication package excludes raw clinical records, private SHAP backgrounds and binary checkpoints. DP noise experiments remain research evidence with stated limitations, not verified end-to-end privacy guarantees. After separate owner approval on 6 December 2026, the hash-verified Iraqi checkpoint was imported, released and activated in the public demo as `iraqi-network-61-fc6e1a60c1e1`. Its prediction and SHAP outputs were checked against the saved pipeline using fictional inputs, including CSV/ZIP inference and restart recovery. All 14 previous production models remain preserved; their historical metrics are separate.
 
 ## 📖 What is FedHealth?
 
