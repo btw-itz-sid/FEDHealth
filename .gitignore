@@ -88,3 +88,14 @@ temp/
 # One-off local release packaging/diagnostic helpers; not application sources.
 /scripts/check_release_container.py
 /scripts/prepare_release_evidence.py
+
+# Downloaded reference notebooks and superseded local working notes.
+/Datasets/*.ipynb
+/docs/PLAN.md
+/docs/UI_UX_REVAMP.md
+/docs/DEMO_VERIFICATION.md
+/docs/LOCAL_NETWORK_VERIFICATION.md
+/docs/MOCK_DEMO_PACK.md
+/examples/mock-hospitals/verification.json
+/frontend/src/assets/typescript.svg
+/frontend/src/assets/vite.svg

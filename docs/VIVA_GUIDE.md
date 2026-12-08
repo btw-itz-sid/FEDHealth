@@ -1,7 +1,7 @@
 # FedHealth — application demo and viva guide
 
 ## Latest architecture and measured results
-Use [LOCAL_NETWORK_VERIFICATION.md](LOCAL_NETWORK_VERIFICATION.md) for the 29 November four-process HTTP client run, actual results and local app path. [network-hospital-clients.md](network-hospital-clients.md) explains its data flow and operation. The older guide below describes previous simulation/baseline runs; its “current serving model” references are historical. Check the live local registry before presenting a model/version.
+Use the [current architecture](architecture.md) and [verified publication results](publication/final-20261206/README.md) for the Iraqi neural model. [network-hospital-clients.md](network-hospital-clients.md) explains the client protocol. The older guide below describes previous PIMA simulation/baseline runs; its “current serving model” references are historical. Check the registry before presenting a model/version.
 
 Use this alongside the working app. Report and PPT preparation are handled separately.
 

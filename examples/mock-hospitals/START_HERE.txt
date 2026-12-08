@@ -26,7 +26,7 @@ python backend/hospital-client/agent.py --server http://127.0.0.1:5173 --session
 The session page also shows the secure PowerShell prompt that sets FEDHEALTH_CLIENT_KEY. Do not put actual keys in these files. Choose the Python interpreter where the hospital-client dependencies are installed. Repeat in the other terminals using B, C and D paths and their matching keys.
 
 5. Watch all four clients submit updates. The coordinator waits for all four per round. Open the numerical round inspector to show the calculation.
-6. Each client keeps a separate train/validation/test split. FedAvg weights use TRAINING counts, not each file's total rows. Final testing uses held-out rows only. See verification.json for the exact split counts and weights.
+6. Each client keeps a separate train/validation/test split. FedAvg weights use TRAINING counts, not each file's total rows. Final testing uses held-out rows only. The recorded split counts and weights appear at the end of this guide.
 
 EXPLAIN IT TO THE GUIDE
 "Ye four fictional hospital datasets hain. Har client apni local CSV se same architecture ka model train karta hai. All four start from the same global model weights. Client nine parameter changes aur training sample count server ko bhejta hai. FedAvg un changes ka sample-weighted average add karke next global model banata hai. Raw CSV rows client machine par rehti hain. Is laptop demo mein four separate processes chal rahe hain."
@@ -55,7 +55,7 @@ DiabetesPedigreeFunction: dimensionless synthetic numeric feature
 Age: years
 Outcome: artificial training label, 0 or 1
 
-Files are UTF-8 comma-separated numeric data. No names, patient identifiers or extra columns are included. Feature ranges are generation bounds, not recommended clinical thresholds. manifest.json records provenance and SHA-256 hashes. verification.json records checks using the app's actual CSV validator and hospital client.
+Files are UTF-8 comma-separated numeric data. No names, patient identifiers or extra columns are included. Feature ranges are generation bounds, not recommended clinical thresholds. manifest.json records provenance and SHA-256 hashes. These files use the PIMA profile; select that profile rather than the Iraqi neural schema.
 
 VERIFIED LOCAL CLIENT SPLITS (seed 42)
 01_Hospital_A_MOCK.csv: 102 train / 26 validation / 32 held-out test. FedAvg training weight: 102/562 = 18.1495%.

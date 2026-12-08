@@ -1,6 +1,6 @@
 # Free staging on Render
 
-Status: [the public research demo](https://fedhealth-demo.onrender.com) is deployed and its four-client training, activation, assessment/history and real service restart were verified on 30 November 2026. See [PUBLIC_RELEASE_VERIFICATION.md](PUBLIC_RELEASE_VERIFICATION.md) for the exact commit, model and recovery point. This is not a clinically validated or always-on production service.
+Status: the [public research demo](https://fedhealth-demo.onrender.com) serves the selected Iraqi neural model following the verified 6 December 2026 release. See the [release record](releases/final-20261206.md) for the exact runtime, model, checks and recovery point. This is not a clinically validated or always-on production service.
 
 ## What runs
 
@@ -42,10 +42,8 @@ Only public/example or synthetic measurements should be used. Do not collect ide
 
 ## Validation scope
 
-Latest acceptance: see [PUBLIC_RELEASE_VERIFICATION.md](PUBLIC_RELEASE_VERIFICATION.md) for the 30 November public four-process HTTP run, reviewed clinical model, saved assessment and restart checks. The [local network verification](LOCAL_NETWORK_VERIFICATION.md) also records the isolated encrypted restore rehearsal and its disclosed missing historical artifacts. These checks do not establish clinical validity, off-site backup coverage or sustained production capacity.
+See the [release record](releases/final-20261206.md) for the exact Linux/PostgreSQL/Docker CI runs, backup verification, deployed commit and model activation. [Public verification](PUBLIC_RELEASE_VERIFICATION.md) preserves the measured scope and limitations. Older PIMA and clinical benchmark results are historical; the registry identifies the model serving new assessments.
 
-On 28 November 2026, both production builds and 140 local automated checks passed. The four-hospital rehearsal covered model activation, synthetic assessments, saved history and a later local restart. See `DEMO_VERIFICATION.md` for exact scope and model IDs.
-
-The development machine has no Docker runtime. The current merged release passed [Linux/PostgreSQL/Docker CI](https://github.com/btw-itz-sid/FEDHealth/actions/runs/46360755469) and actual Render startup with four applied Neon migrations. Acceptance was limited to the checks recorded in the public report; account password-change/deletion flows, long idle cold-start timing and sustained load were not rerun as part of this release.
+Release checks do not establish clinical validity, off-site backup coverage or sustained production capacity. Admin-only public UI coverage and free-tier capacity limitations are recorded in the release report.
 
 For a paid single-server deployment with persistent volumes, use `DEPLOYMENT.md` instead. Do not combine the two profiles' environment and storage assumptions.

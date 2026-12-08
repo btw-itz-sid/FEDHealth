@@ -1,8 +1,26 @@
 # Datasets — FedHealth diabetes research
 
-## Primary: existing large diabetes cohort
+## Selected neural profile: Iraqi Dataset of Diabetes
 
-The primary research cohort, confirmed on 4 December 2026, is the existing
+The selected `iraqi-research-mlp-fedavg-v2` model uses the 1,000-record
+Dataset of Diabetes, published by Ahlam Rashid (2020), Mendeley Data v1,
+[DOI 10.17632/wj9rwkp9c2.1](https://doi.org/10.17632/wj9rwkp9c2.1).
+Keep the source CSV local at `Datasets/Dataset of Diabetes .csv`.
+
+Its 11 predictors are `Gender`, `AGE`, `Urea`, `Cr`, `HbA1c`, `Chol`, `TG`,
+`HDL`, `LDL`, `VLDL` and `BMI`. `ID` and `No_Pation` are excluded from prediction.
+Normalize whitespace in `CLASS` and gender categories. Y is positive; N/P
+mean not currently classified diabetic. Repeated patient identifiers and
+identical profiles remain grouped during evaluation. Preserve valid records.
+
+See the frozen [dataset and preprocessing methodology](../docs/publication/final-20261206/DATASET_AND_PREPROCESSING.md)
+for provenance, grouping, encoder fitting and the HbA1c limitation. The current
+HTTP checkpoint's evaluation scope is separate from five-fold procedure scores.
+The source CSV and binary checkpoints are not redistributed in Git.
+
+## Separate historical profile: Kaggle clinical cohort
+
+The earlier large-cohort research profile uses the existing
 [Kaggle Diabetes Prediction Dataset, iammustafatz, version 1](https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset).
 Keep the downloaded CSV at `data/kaggle_diabetes_prediction.csv`. Source metadata,
 version and SHA-256 are recorded in `data/kaggle_diabetes_prediction.json`.
