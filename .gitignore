@@ -99,3 +99,11 @@ temp/
 /examples/mock-hospitals/verification.json
 /frontend/src/assets/typescript.svg
 /frontend/src/assets/vite.svg
+
+# Large publication exports and optional mock uploads stay in local handoff packs.
+/docs/publication/*/figures/
+/docs/publication/*/screenshots/
+/docs/publication/**/*.pdf
+/examples/mock-hospitals/**/*.csv
+/examples/mock-hospitals/*.csv
+/frontend/src/assets/hero.png

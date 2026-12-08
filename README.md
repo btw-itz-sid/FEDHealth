@@ -38,7 +38,7 @@ Confusion matrix (rows = actual, columns = predicted; negative then positive): `
 
 These are checkpoint results. Five-fold procedure results and the exported simulation checkpoint have separate evaluation scopes. PIMA and Kaggle profiles are also preserved separately. HbA1c may overlap with diagnostic label assignment; these measurements do not establish performance in new hospitals or superiority over unrelated studies.
 
-The [publication package](docs/publication/final-20261206/README.md) contains matched comparisons, class-wise metrics, uncertainty, methodology, SHAP, DP experiment limitations, publication figures and reproducibility instructions. Frozen evidence remains unchanged.
+The [research evidence index](docs/publication/final-20261206/README.md) contains matched comparisons, class-wise metrics, uncertainty, methodology, SHAP, DP experiment limitations and reproducibility instructions. Large figures, PDFs and optional mock uploads are kept outside the current source tree; the index links their preserved archive. Research metrics remain unchanged.
 
 ## Architecture
 

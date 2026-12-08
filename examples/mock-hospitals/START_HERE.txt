@@ -1,5 +1,10 @@
 FEDHEALTH MOCK DEMO FILES
 
+OPTIONAL LOCAL FILES
+Generated CSV uploads are excluded from the current source download. Existing local copies are preserved. To reproduce this specific example, obtain the individual CSVs from the preserved snapshot below and save them at the paths listed in this guide:
+https://github.com/btw-itz-sid/FEDHealth/tree/cafa96266766cd5d601e51eaceb770f095b3d5fa/examples/mock-hospitals
+The retained manifest.json records their original checksums. These files are optional; the application does not load them automatically.
+
 All records are fictional, generated with seed 20261129. These files demonstrate the software workflow. They are not real records from four hospitals. Scores on them do not establish clinical performance or improve the evidence for the production model.
 
 FOUR TRAINING FILES
